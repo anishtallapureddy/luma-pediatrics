@@ -1,10 +1,26 @@
+import { copyFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import { isIndexedCity } from './src/data/cities.ts';
+import { resolveLaunchState } from './src/site.config.ts';
 
 const cityPagePattern = /\/pediatrician\/([^/]+)\/$/;
+
+const syncSocialImageAliases = {
+  name: 'sync-social-image-aliases',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const { socialImage } = resolveLaunchState();
+      const activePath = fileURLToPath(new URL(socialImage.replace(/^\//, ''), dir));
+      for (const alias of ['og-default.png', 'og-luma-pediatrics-2026-09.png', 'og-luma-pediatrics-2026-09-15.png']) {
+        copyFileSync(activePath, fileURLToPath(new URL(alias, dir)));
+      }
+    },
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,6 +36,7 @@ export default defineConfig({
         return !city || isIndexedCity(city);
       },
     }),
+    syncSocialImageAliases,
     icon({
       include: {
         lucide: [

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SITE } from '../site.config.ts';
+import { AFTER_HOURS_CUTOVER_ISO, OPENING_CUTOVER_ISO, resolveLaunchState, SITE } from '../site.config.ts';
 import { renderDiscoverySummary } from './discoverySummary.ts';
 
 test('discovery summary follows the service pages and pre-opening care boundaries', () => {
@@ -45,8 +45,13 @@ test('clinical discovery groups hospital information under newborn care and keep
 });
 
 test('public summary announces the approved opening while keeping scheduling targets internal', () => {
-  const text = renderDiscoverySummary(SITE);
-  assert(text.includes(`**Status:** ${SITE.status}`));
+  const preOpenSite = {
+    ...SITE,
+    isOpen: false,
+    status: `Opening ${SITE.openingWindow} in McKinney`,
+  };
+  const text = renderDiscoverySummary(preOpenSite);
+  assert(text.includes(`**Status:** ${preOpenSite.status}`));
   assert(text.includes(SITE.openingWindow));
   assert(text.includes(`[Phreesia](${SITE.appointmentScheduling.url})`));
   assert(text.includes('newborn, behavioral, sick, and well-child checks from November 30 onward'));
@@ -58,6 +63,39 @@ test('public summary announces the approved opening while keeping scheduling tar
   }
   assert(!text.includes('Target launch:'));
   assert(!text.includes('**Opening target:**'));
+});
+
+test('launch cutover switches status at midnight CST and after-hours at 7:30 am CST on opening day', () => {
+  const preOpen = resolveLaunchState('2026-11-30T05:59:59Z');
+  assert.equal(preOpen.isOpen, false);
+  assert.equal(preOpen.onCallActive, false);
+  assert.equal(preOpen.status, 'Opening November 30 in McKinney');
+  assert.equal(preOpen.showStartNote, true);
+  assert.equal(preOpen.publishOpeningHours, false);
+  assert.equal(preOpen.socialImage, '/og-luma-pediatrics-opening-november-30.png');
+
+  const midnightOpen = resolveLaunchState(OPENING_CUTOVER_ISO);
+  assert.equal(midnightOpen.isOpen, true);
+  assert.equal(midnightOpen.onCallActive, false);
+  assert.equal(midnightOpen.status, 'Now Open in McKinney');
+  assert.equal(midnightOpen.showStartNote, false);
+  assert.equal(midnightOpen.publishOpeningHours, true);
+  assert.equal(midnightOpen.socialImage, '/og-luma-pediatrics-now-open.png');
+
+  const morningOpen = resolveLaunchState(AFTER_HOURS_CUTOVER_ISO);
+  assert.equal(morningOpen.isOpen, true);
+  assert.equal(morningOpen.onCallActive, true);
+
+  const openSummary = renderDiscoverySummary({
+    ...SITE,
+    isOpen: true,
+    status: midnightOpen.status,
+    description:
+      'Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Now Open in McKinney, with evidence-based care for newborns, children, and teens. Book an appointment online through Phreesia.',
+  });
+  assert(openSummary.includes('**Status:** Now Open in McKinney'));
+  assert(!openSummary.includes('from November 30 onward'));
+  assert(!openSummary.includes('opening as described above'));
 });
 
 test('insurance summary includes major insurers, additional plans, and plan-specific verification', () => {
@@ -106,6 +144,7 @@ test('contact choices include asynchronous texting without changing urgent-care 
 test('changed business facts and hours propagate without editing a second summary', () => {
   const site = {
     ...SITE,
+    isOpen: false,
     name: 'Example Pediatrics',
     domain: 'https://clinic.example.test',
     openingWindow: 'April 1, 2027',

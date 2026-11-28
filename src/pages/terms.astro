@@ -34,12 +34,14 @@ const lastUpdated = 'November 1, 2026';
         communication channels. By using the website, you agree to these terms.
       </p>
 
-      <h2>Opening and appointment status</h2>
+      <h2>{SITE.isOpen ? 'Appointment status' : 'Opening and appointment status'}</h2>
       <p>
         Luma Pediatrics is an independent pediatric practice in McKinney, Texas.{' '}
-        <strong>{SITE.status}.</strong>{' '}
+        <strong data-opening-status data-suffix=".">{SITE.status}.</strong>{' '}
         {medicalScheduling.enabled
-          ? 'Clinical care begins on opening day; online scheduling is available for selected medical visits.'
+          ? SITE.isOpen
+            ? 'Online scheduling is available for selected medical visits.'
+            : 'Clinical care begins on opening day; online scheduling is available for selected medical visits.'
           : 'The practice is not currently open, accepting patients, or scheduling appointments.'}{' '}
         Descriptions of services, hours, and availability may change.
       </p>
@@ -47,8 +49,10 @@ const lastUpdated = 'November 1, 2026';
       {medicalScheduling.appointments.enabled && (
         <p>
           Book appointments through <a href={medicalScheduling.appointments.href}>Phreesia</a>.
-          Confirm the visit type, appointment date, insurance, and costs before booking.
-          Online booking does not provide medical advice or make clinical care available before opening.
+          Confirm the visit type, appointment date, insurance, and costs before booking.{' '}
+          {SITE.isOpen
+            ? 'Online booking does not provide medical advice or emergency care.'
+            : 'Online booking does not provide medical advice or make clinical care available before opening.'}
         </p>
       )}
 

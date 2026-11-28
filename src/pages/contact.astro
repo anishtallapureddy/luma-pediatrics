@@ -29,7 +29,11 @@ const { appointments } = getMedicalScheduling(SITE);
       {appointments.enabled && (
         <div class="mt-6">
           <Button href={appointments.href}>{appointments.label}</Button>
-          <p class="mt-4 text-sm text-[var(--color-muted-foreground)]">Book newborn, behavioral, sick, and well-child visits online for {SITE.openingWindow} onward.</p>
+          <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-opening-booking-note>
+            {SITE.isOpen
+              ? 'Book newborn, behavioral, sick, and well-child visits online anytime.'
+              : `Book newborn, behavioral, sick, and well-child visits online for ${SITE.openingWindow} onward.`}
+          </p>
         </div>
       )}
     </div>
@@ -144,7 +148,7 @@ const { appointments } = getMedicalScheduling(SITE);
               <strong>{SITE.address.street}</strong>
               <span>{SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span>
             </address>
-            <span class="contact-opening-status">{SITE.status}</span>
+            <span class="contact-opening-status" data-opening-status>{SITE.status}</span>
           </div>
 
           <div id="office-hours" class="contact-hours scroll-mt-32">

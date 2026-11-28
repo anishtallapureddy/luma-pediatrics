@@ -49,17 +49,24 @@ const faqItems = [
     {
       question: 'Which appointments can I book online?',
       answer: medicalScheduling.appointments.enabled
-        ? `Phreesia supports newborn, behavioral, sick, and well-child visits from ${SITE.openingWindow} onward. For sports physicals or telehealth, call or text about arrangements. Families still choosing a pediatrician can schedule a free, nonclinical Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.`
+        ? SITE.isOpen
+          ? 'Phreesia supports newborn, behavioral, sick, and well-child visits. For sports physicals or telehealth, call or text about arrangements. Families still choosing a pediatrician can schedule a free, nonclinical Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.'
+          : `Phreesia supports newborn, behavioral, sick, and well-child visits from ${SITE.openingWindow} onward. For sports physicals or telehealth, call or text about arrangements. Families still choosing a pediatrician can schedule a free, nonclinical Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.`
         : 'Check the Newborn Care and Well-Child Visits pages for currently available booking options. Call or text with general questions about other visit types.',
     },
     {
       question: 'Does Luma accept insurance or offer self-pay visits?',
       answer: `Review the accepted commercial insurance list and verify your specific plan before your visit. For self-pay families, patient visits (sick or well-child) are ${selfPayPricing.officeVisit}. ${selfPayPricing.additionalCharges} Call or text for an estimate before your visit.`,
     },
-    {
-      question: 'What if my child is sick before Luma opens?',
-      answer: `Clinical care begins ${SITE.openingWindow}, with same-day sick visits when capacity allows. Until then, contact your child’s current healthcare provider. For emergencies, call 911.`,
-    },
+    SITE.isOpen
+      ? {
+          question: 'Does Luma offer same-day sick visits?',
+          answer: 'Same-day sick visits are available in our McKinney clinic when capacity allows. Book online through Phreesia or call our office during business hours. For emergencies, call 911.',
+        }
+      : {
+          question: 'What if my child is sick before Luma opens?',
+          answer: `Clinical care begins ${SITE.openingWindow}, with same-day sick visits when capacity allows. Until then, contact your child’s current healthcare provider. For emergencies, call 911.`,
+        },
     {
       question: 'Can I call or text the McKinney office?',
       answer: `Call or text ${SITE.contact.phone} for general questions, insurance verification, or a self-pay estimate. ${SITE.contact.textingNote}`,
@@ -68,7 +75,9 @@ const faqItems = [
   {
     question: 'Is Luma Pediatrics open and scheduling appointments?',
     answer: medicalScheduling.enabled
-      ? `${SITE.status}. Book available medical appointments online through Phreesia; clinical care begins on opening day. Review the New Patients guide for insurance, fees, and preparation.`
+      ? SITE.isOpen
+        ? `${SITE.status} and accepting new patients. Book available medical appointments online through Phreesia, and review the New Patients guide for insurance, fees, and preparation.`
+        : `${SITE.status}. Book available medical appointments online through Phreesia; clinical care begins on opening day. Review the New Patients guide for insurance, fees, and preparation.`
       : `${SITE.status}. The practice is not currently open, accepting patients, or scheduling appointments.`,
   },
 ];
@@ -203,8 +212,8 @@ const faqSchema = {
           </div>
           {isMcKinney && (
             <div>
-              <dt class="font-semibold text-[var(--color-foreground)]">Clinical care begins</dt>
-              <dd class="mt-1 text-[var(--color-foreground)]/75">{SITE.openingWindow}</dd>
+              <dt class="font-semibold text-[var(--color-foreground)]" data-opening-label>{SITE.isOpen ? 'Practice status' : 'Clinical care begins'}</dt>
+              <dd class="mt-1 text-[var(--color-foreground)]/75" data-opening-status>{SITE.isOpen ? SITE.status : SITE.openingWindow}</dd>
             </div>
           )}
         </dl>

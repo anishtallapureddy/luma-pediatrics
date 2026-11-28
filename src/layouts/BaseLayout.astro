@@ -375,6 +375,41 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
     <Footer />
     <MobileCTABar />
 
+    {(!SITE.isOpen || !SITE.afterHours.onCallActive) && (
+      <script
+        is:inline
+        define:vars={{
+          openingCutoverMs: Date.parse(SITE.openingCutoverIso),
+          afterHoursCutoverMs: Date.parse(SITE.afterHoursCutoverIso),
+          openStatus: SITE.openStatus,
+        }}
+      >
+        (function () {
+          var now = Date.now();
+          if (now >= openingCutoverMs) {
+            document.querySelectorAll('[data-opening-status]').forEach(function (el) {
+              var suffix = el.getAttribute('data-suffix') || '';
+              el.textContent = openStatus + suffix;
+            });
+            document.querySelectorAll('[data-opening-label]').forEach(function (el) {
+              el.textContent = 'Practice status';
+            });
+            document.querySelectorAll('[data-appointments-start-note],[data-pre-opening-only]').forEach(function (el) {
+              el.setAttribute('hidden', '');
+            });
+            document.querySelectorAll('[data-opening-booking-note]').forEach(function (el) {
+              el.textContent = el.getAttribute('data-open-text') || 'Book newborn, behavioral, sick, and well-child visits online anytime.';
+            });
+          }
+          if (now >= afterHoursCutoverMs) {
+            document.querySelectorAll('[data-after-hours-opening-note]').forEach(function (el) {
+              el.setAttribute('hidden', '');
+            });
+          }
+        })();
+      </script>
+    )}
+
     <!-- Motion: scroll-driven reveal via IntersectionObserver (Jakub Krehel's enter recipe).
          Plus sticky-nav shadow-on-scroll toggle. Respects prefers-reduced-motion. -->
     <script is:inline>

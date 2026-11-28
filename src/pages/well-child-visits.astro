@@ -32,11 +32,15 @@ const stages = [
 ---
 <ServicePageLayout
   title="Well-Child Visits & Checkups in McKinney, TX | Luma Pediatrics"
-  description={`Well-child visits in McKinney begin ${SITE.openingWindow}. Learn about routine checkups and preventive care${primary.enabled ? ', and book online' : ''}.`}
+  description={SITE.isOpen
+    ? `Well-child visits and routine checkups in McKinney, TX. Learn about preventive care${primary.enabled ? ', and book online' : ''}.`
+    : `Well-child visits in McKinney begin ${SITE.openingWindow}. Learn about routine checkups and preventive care${primary.enabled ? ', and book online' : ''}.`}
   path="/well-child-visits/"
   eyebrow="Preventive Pediatric Care"
   heading="Well-Child Visits in McKinney, TX"
-  intro={`Checkups are a chance to follow your child's growth, talk through concerns, and keep preventive care on track. Age-appropriate well-child visits from infancy through adolescence begin when Luma opens ${SITE.openingWindow}.`}
+  intro={SITE.isOpen
+    ? `Checkups are a chance to follow your child's growth, talk through concerns, and keep preventive care on track. Age-appropriate well-child visits from infancy through adolescence are available at Luma in McKinney.`
+    : `Checkups are a chance to follow your child's growth, talk through concerns, and keep preventive care on track. Age-appropriate well-child visits from infancy through adolescence begin when Luma opens ${SITE.openingWindow}.`}
   primary={primary}
 >
   <ScenarioPhoto

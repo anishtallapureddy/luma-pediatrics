@@ -9,9 +9,14 @@ on:
   repository_dispatch:
     types: [pulse-snapshot-updated]
   schedule:
-    # Daily rebuild at 14:00 UTC (9am CDT / 8am CST) — picks up any drift
+    # Opening-day static rebuilds on Nov 30 (midnight CST, 2:27am CST, 7:33am CST)
+    # using off-peak minutes to minimize GitHub Actions cron queue latency.
+    - cron: '3 6 30 11 *'
+    - cron: '27 8 30 11 *'
+    - cron: '33 13 30 11 *'
+    # Daily rebuild at 14:17 UTC (~8:17am CST) — picks up any drift
     # from the Luma Pulse snapshot even without an explicit dispatch.
-    - cron: '0 14 * * *'
+    - cron: '17 14 * * *'
 
 permissions:
   contents: read
@@ -43,6 +48,14 @@ jobs:
 
       - name: Verify calculator safety gates
         run: npm run test:run
+
+      - name: Rehearse post-opening build and SEO contract
+        env:
+          LUMA_SITE_NOW: '2026-11-30T14:00:00Z'
+        run: |
+          npm run build
+          npm run check:seo
+          rm -rf dist
 
       - name: Build Astro site
         env:
