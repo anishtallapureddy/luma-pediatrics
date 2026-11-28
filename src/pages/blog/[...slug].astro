@@ -1,11 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE, STRUCTURED_DATA_IDS } from '../../site.config';
+import { isBlogPostPublished, SITE, STRUCTURED_DATA_IDS } from '../../site.config';
 import './article.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data }) => isBlogPostPublished(data));
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -84,7 +84,7 @@ const articleSchema = {
 };
 ---
 <BaseLayout
-  title={post.data.title}
+  title={post.data.seoTitle ?? post.data.title}
   description={post.data.description}
   path={`/blog/${post.id}/`}
   ogImage={post.data.hero}
@@ -162,6 +162,27 @@ const articleSchema = {
         <p class="mt-5 text-sm">
           <a href="/newborn-care/" class="inline-flex min-h-11 items-center font-semibold">
             Explore newborn care at Luma →
+          </a>
+        </p>
+      )}
+      {['well-visits-why-they-matter', 'picky-eating-in-children', 'bedtime-routines-for-children', 'toilet-training-readiness'].includes(post.id) && (
+        <p class="mt-5 text-sm">
+          <a href="/well-child-visits/" class="inline-flex min-h-11 items-center font-semibold">
+            Explore well-child visits at Luma →
+          </a>
+        </p>
+      )}
+      {['does-my-child-need-antibiotics', 'colds-coughs-congestion', 'fever-when-to-call'].includes(post.id) && (
+        <p class="mt-5 text-sm">
+          <a href="/services/#sick-visits" class="inline-flex min-h-11 items-center font-semibold">
+            Explore same-day sick visits at Luma →
+          </a>
+        </p>
+      )}
+      {post.id === 'constipation-in-children' && (
+        <p class="mt-5 text-sm">
+          <a href="/services/" class="inline-flex min-h-11 items-center font-semibold">
+            Explore pediatric primary care at Luma →
           </a>
         </p>
       )}

@@ -14,8 +14,11 @@ on:
     - cron: '2 6 30 11 *'
     - cron: '27 7 30 11 *'
     - cron: '33 13 30 11 *'
-    # Daily rebuild at 14:17 UTC (~8:17am CST) — picks up any drift
-    # from the Luma Pulse snapshot even without an explicit dispatch.
+    # Early-morning Tue/Thu rebuild at 12:07 UTC (6:07am CST) to publish
+    # scheduled parent guides right after their 12:00 UTC publishDate.
+    - cron: '7 12 * * 2,4'
+    # Daily rebuild at 14:17 UTC (~8:17am CST) — backup scheduled-blog publish
+    # plus picks up any drift from the Luma Pulse snapshot.
     - cron: '17 14 * * *'
 
 permissions:
@@ -52,6 +55,14 @@ jobs:
       - name: Rehearse 12:00 AM CST Nov 30 opening build and SEO contract
         env:
           LUMA_SITE_NOW: '2026-11-30T06:00:00Z'
+        run: |
+          npm run build
+          npm run check:seo
+          rm -rf dist
+
+      - name: Rehearse full scheduled blog queue build and SEO contract
+        env:
+          LUMA_SITE_NOW: '2027-01-01T15:00:00Z'
         run: |
           npm run build
           npm run check:seo

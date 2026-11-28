@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SITE } from '../site.config';
+import { isBlogPostPublished, SITE } from '../site.config';
 
 export const prerender = true;
 
@@ -14,7 +14,7 @@ function escapeXml(value: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  const posts = (await getCollection('blog', ({ data }) => isBlogPostPublished(data)))
     .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
   const latestDate = posts[0]?.data.updatedDate ?? posts[0]?.data.publishDate ?? new Date();
 

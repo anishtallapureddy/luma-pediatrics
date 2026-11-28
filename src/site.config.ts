@@ -11,9 +11,9 @@ const OPENING_WINDOW = new Date(`${OPENING_DATE}T00:00:00Z`).toLocaleDateString(
 export const OPENING_CUTOVER_ISO = `${OPENING_DATE}T06:00:00Z`;
 export const AFTER_HOURS_CUTOVER_ISO = OPENING_CUTOVER_ISO;
 
-export function resolveLaunchState(
+export function resolveNowMs(
   nowInput: string | number | Date | undefined = process.env.LUMA_SITE_NOW,
-) {
+): number {
   const parsed =
     nowInput instanceof Date
       ? nowInput.getTime()
@@ -22,7 +22,20 @@ export function resolveLaunchState(
         : typeof nowInput === 'string' && nowInput.trim() !== ''
           ? Date.parse(nowInput)
           : Date.now();
-  const nowMs = Number.isFinite(parsed) ? parsed : Date.now();
+  return Number.isFinite(parsed) ? parsed : Date.now();
+}
+
+export function isBlogPostPublished(
+  data: { draft?: boolean; publishDate: Date },
+  nowInput: string | number | Date | undefined = process.env.LUMA_SITE_NOW,
+): boolean {
+  return !data.draft && data.publishDate.getTime() <= resolveNowMs(nowInput);
+}
+
+export function resolveLaunchState(
+  nowInput: string | number | Date | undefined = process.env.LUMA_SITE_NOW,
+) {
+  const nowMs = resolveNowMs(nowInput);
   const isOpen = nowMs >= Date.parse(OPENING_CUTOVER_ISO);
   const onCallActive = nowMs >= Date.parse(AFTER_HOURS_CUTOVER_ISO);
   return {
