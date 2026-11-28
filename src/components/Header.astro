@@ -123,6 +123,17 @@ const isActive = (href: string) => {
               {label}
             </a>
           ))}
+          {SITE.afterHours.patientPortalUrl && (
+            <a
+              href={SITE.afterHours.patientPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1 pt-3 border-t border-[var(--color-border-soft)] px-2 py-2.5 rounded-lg text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] no-underline font-medium inline-flex items-center justify-between"
+            >
+              <span>Established Patients: Patient Portal</span>
+              <Icon name="lucide:arrow-up-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
+            </a>
+          )}
         </nav>
       </div>
     </div>

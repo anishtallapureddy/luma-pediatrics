@@ -275,7 +275,7 @@ export const SITE = {
    */
   afterHours: {
     onCallActive: LAUNCH_STATE.onCallActive,
-    patientPortalUrl: '',
+    patientPortalUrl: 'https://patient.athenahealth.com/35852-1/',
     consultationFee: '$50',
     symptomChecker: {
       name: "Children's Health Symptom Checker",

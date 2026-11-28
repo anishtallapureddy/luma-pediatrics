@@ -93,6 +93,25 @@ const { appointments } = getMedicalScheduling(SITE);
           </span>
           <Icon name="lucide:arrow-up-right" class="contact-email-arrow w-4 h-4" stroke-width="1.8" aria-hidden="true" />
         </a>
+
+        {SITE.afterHours.patientPortalUrl && (
+          <a
+            href={SITE.afterHours.patientPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-email-action"
+            aria-label={`Open the ${SITE.name} Patient Portal for established patients`}
+          >
+            <span class="contact-email-icon" aria-hidden="true">
+              <Icon name="lucide:shield-check" class="w-5 h-5" stroke-width="1.7" />
+            </span>
+            <span class="contact-email-copy">
+              <span>Established patients</span>
+              <strong>Patient Portal</strong>
+            </span>
+            <Icon name="lucide:arrow-up-right" class="contact-email-arrow w-4 h-4" stroke-width="1.8" aria-hidden="true" />
+          </a>
+        )}
       </div>
 
       <p class="mt-4 text-sm text-[var(--color-muted-foreground)] leading-relaxed">{SITE.contact.textingNote}</p>
@@ -305,6 +324,8 @@ const { appointments } = getMedicalScheduling(SITE);
   }
 
   .contact-secondary-actions {
+    display: grid;
+    gap: 1rem;
     margin-top: 1rem;
   }
 
@@ -604,7 +625,8 @@ const { appointments } = getMedicalScheduling(SITE);
   }
 
   @media (min-width: 720px) {
-    .contact-primary-actions {
+    .contact-primary-actions,
+    .contact-secondary-actions {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
