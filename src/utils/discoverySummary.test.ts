@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { AFTER_HOURS_CUTOVER_ISO, OPENING_CUTOVER_ISO, resolveLaunchState, SITE } from '../site.config.ts';
+import { AFTER_HOURS_CUTOVER_ISO, isBlogPostPublished, OPENING_CUTOVER_ISO, resolveLaunchState, SITE } from '../site.config.ts';
 import { renderDiscoverySummary } from './discoverySummary.ts';
 
 test('discovery summary follows the service pages and pre-opening care boundaries', () => {
@@ -98,6 +98,16 @@ test('launch cutover unifies opening status, hours, social image, and after-hour
   assert(!openSummary.includes('[Phreesia]') && !/through phreesia|on phreesia|use phreesia/i.test(openSummary));
   assert(!openSummary.includes('from November 30 onward'));
   assert(!openSummary.includes('opening as described above'));
+});
+
+test('scheduled blog posts stay queued until their publishDate and respect draft flags', () => {
+  const scheduledPost = { draft: false, publishDate: new Date('2026-12-03T12:00:00Z') };
+  const draftPost = { draft: true, publishDate: new Date('2026-09-01T00:00:00Z') };
+
+  assert.equal(isBlogPostPublished(scheduledPost, '2026-12-03T11:59:59Z'), false);
+  assert.equal(isBlogPostPublished(scheduledPost, '2026-12-03T12:00:00Z'), true);
+  assert.equal(isBlogPostPublished(scheduledPost, '2026-12-10T00:00:00Z'), true);
+  assert.equal(isBlogPostPublished(draftPost, '2026-12-10T00:00:00Z'), false);
 });
 
 test('insurance summary includes major insurers, additional plans, and plan-specific verification', () => {

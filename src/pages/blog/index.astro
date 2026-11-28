@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageDecor from '../../components/PageDecor.astro';
 import BlogCard from '../../components/BlogCard.astro';
+import { isBlogPostPublished } from '../../site.config';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const posts = (await getCollection('blog', ({ data }) => isBlogPostPublished(data)))
   .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 
 const description =

@@ -278,6 +278,10 @@ with no people, brands, labels, or medicines, in the same 4:3, 16:9, and 1:1 set
 The antibiotics guide's `blog-antibiotics` cover is an AI-generated pediatric exam
 counter still life (stethoscope, otoscope, and teddy bear) with no people, brands,
 labels, or medicines, in the same 4:3, 16:9, and 1:1 set.
+Future-dated parent guides (`blog-well-visits`, `blog-bedtime-routines`,
+`blog-picky-eating`, `blog-constipation`, and `blog-toilet-training`) use distinct
+still-life covers in the same 4:3, 16:9, and 1:1 set and publish automatically via
+`isBlogPostPublished()` during scheduled morning GitHub Actions builds.
 
 - **No PHI on this site.** The email-updates form collects only optional name, email, explicit consent, source page, and timestamps.
 - **External medical booking only.** Phreesia handles appointment selection and approved intake; the static website, updates form, email, and SMS are not patient-intake or clinical-messaging channels.

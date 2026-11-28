@@ -1716,6 +1716,28 @@ expect(
     blogIndex.html.includes('href="/blog/does-my-child-need-antibiotics/"'),
   'The antibiotics guide must be published, clean of tracking parameters, and discoverable with its cover and AAP references',
 );
+const scheduledGuides = [
+  ['2026-12-03T12:00:00Z', '/well-visits-why-they-matter/'],
+  ['2026-12-08T12:00:00Z', '/bedtime-routines-for-children/'],
+  ['2026-12-15T12:00:00Z', '/picky-eating-in-children/'],
+  ['2026-12-22T12:00:00Z', '/constipation-in-children/'],
+  ['2026-12-29T12:00:00Z', '/toilet-training-readiness/'],
+];
+const verifyNowMs = process.env.LUMA_SITE_NOW ? Date.parse(process.env.LUMA_SITE_NOW) : Date.now();
+for (const [releaseIso, slugSuffix] of scheduledGuides) {
+  const scheduledArticle = articlePages.find((page) => page.canonical.endsWith(slugSuffix));
+  if (verifyNowMs >= Date.parse(releaseIso)) {
+    expect(
+      scheduledArticle && !scheduledArticle.html.includes('utm_source=') && blogIndex.html.includes(`/blog${slugSuffix}`),
+      `Scheduled guide must publish cleanly once due (${releaseIso}): ${slugSuffix}`,
+    );
+  } else {
+    expect(
+      !scheduledArticle && !blogIndex.html.includes(`/blog${slugSuffix}`),
+      `Scheduled guide must remain queued before ${releaseIso}: ${slugSuffix}`,
+    );
+  }
+}
 expect(
   !/physician-reviewed/i.test(blogIndex.html),
   'Blog discovery metadata must not claim an undocumented physician review of every listed article',
