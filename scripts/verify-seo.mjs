@@ -31,6 +31,10 @@ const dedicatedServicePaths = {
   'newborn-care': '/newborn-care/',
   'well-child-visits': '/well-child-visits/',
 };
+const expectedStatus = SITE.isOpen ? 'Now Open in McKinney' : 'Opening November 30 in McKinney';
+const expectedSocialImage = SITE.isOpen
+  ? '/og-luma-pediatrics-now-open.png'
+  : '/og-luma-pediatrics-opening-november-30.png';
 const contract = {
   name: 'Luma Pediatrics',
   legalName: 'Luma Physician Group PLLC',
@@ -45,15 +49,15 @@ const contract = {
   physicianName: 'Praveena Tallapureddy',
   physicianHonorificPrefix: 'Dr.',
   physicianHonorificSuffix: 'M.D., F.A.A.P.',
-  status: 'Opening November 30 in McKinney',
+  status: expectedStatus,
   ga4: 'G-QL30ZJXMW8',
   googleAds: 'AW-18548997925',
-  socialImage: '/og-luma-pediatrics-opening-november-30.png',
+  socialImage: expectedSocialImage,
   homeSocialTitle: 'Luma Pediatrics | McKinney, TX',
   homeDescription:
-    'Board-certified pediatric care for newborns through teens in McKinney, TX. Opening November 30 in McKinney. Book newborn, well-child, and sick visits online through Phreesia.',
+    `Board-certified pediatric care for newborns through teens in McKinney, TX. ${expectedStatus}. Book newborn, well-child, and sick visits online through Phreesia.`,
   homeSocialDescription:
-    'Helping kids thrive and parents feel confident. Thoughtful pediatric care in McKinney, Texas. Opening November 30 in McKinney. Book an appointment online.',
+    `Helping kids thrive and parents feel confident. Thoughtful pediatric care in McKinney, Texas. ${expectedStatus}. Book an appointment online.`,
 };
 const serviceSlugs = [
   'well-child-visits',
@@ -326,7 +330,14 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
     clinic.additionalProperty?.value === contract.status,
     `${fileLabel}: structured opening status does not match`,
   );
-  expect(!clinic.openingHoursSpecification, `${fileLabel}: planned hours must not publish before opening`);
+  if (SITE.isOpen) {
+    expect(
+      Array.isArray(clinic.openingHoursSpecification) && clinic.openingHoursSpecification.length === 3,
+      `${fileLabel}: open practice must publish OpeningHoursSpecification`,
+    );
+  } else {
+    expect(!clinic.openingHoursSpecification, `${fileLabel}: planned hours must not publish before opening`);
+  }
   expect(website.publisher?.['@id'] === clinic['@id'], `${fileLabel}: website publisher is not linked`);
   expect(physician.worksFor?.['@id'] === clinic['@id'], `${fileLabel}: physician is not linked to clinic`);
   expect(clinic.founder?.['@id'] === physician['@id'], `${fileLabel}: clinic founder is not linked`);
@@ -361,7 +372,16 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
     `${fileLabel}: the visible physician portrait belongs only on About`,
   );
   expect(!text.includes('Opening late 2026'), `${fileLabel}: the old opening window must not override the announced date`);
-  expect(!/\bnow open\b/i.test(text), `${fileLabel}: advance booking must not claim current clinical operation`);
+  if (SITE.isOpen) {
+    expect(
+      !text.includes('Opening November 30') &&
+        !text.includes('Appointments available beginning') &&
+        !text.includes('Due before our opening day'),
+      `${fileLabel}: open practice must not publish pre-opening countdown copy`,
+    );
+  } else {
+    expect(!/\bnow open\b/i.test(text), `${fileLabel}: advance booking must not claim current clinical operation`);
+  }
   if (medicalBookingEnabled) {
     expect(!text.includes('Not currently open or scheduling appointments.') && !text.includes('Appointments are not available yet.'), `${fileLabel}: stale disabled medical-booking claim`);
   }
@@ -561,8 +581,8 @@ expect(
     normalizedText(homeHero).includes(SITE.address.city) &&
     !homeHero.includes('data-home-location') &&
     !normalizedText(homeHero).includes('ACCEPTING NEW PATIENTS') &&
-    normalizedText(homeHero).includes(SITE.openingWindow),
-  'Header and hero must carry the approved opening announcement without implying the clinic is already open',
+    normalizedText(homeHero).includes(SITE.isOpen ? SITE.status : SITE.openingWindow),
+  'Header and hero must carry the approved practice status',
 );
 expect(
   normalizedText(homeHero).includes('personalized, evidence-based care for children from birth through age 21.'),
@@ -1208,17 +1228,17 @@ for (const priorityPath of [
 }
 
 const currentSocialImage = readFileSync(
-  join(root, 'public', contract.socialImage.replace(/^\//, '')),
+  join(dist, contract.socialImage.replace(/^\//, '')),
 );
 expect(currentSocialImage.readUInt32BE(16) === 1200, 'Current social image must be 1200px wide');
 expect(currentSocialImage.readUInt32BE(20) === 630, 'Current social image must be 630px tall');
-const compatibilitySocialImage = readFileSync(join(root, 'public', 'og-default.png'));
+const compatibilitySocialImage = readFileSync(join(dist, 'og-default.png'));
 expect(
   currentSocialImage.equals(compatibilitySocialImage),
   'og-default.png must remain a current-brand compatibility alias',
 );
 const previousVersionSocialImage = readFileSync(
-  join(root, 'public', 'og-luma-pediatrics-2026-09.png'),
+  join(dist, 'og-luma-pediatrics-2026-09.png'),
 );
 expect(
   currentSocialImage.equals(previousVersionSocialImage),
@@ -1766,8 +1786,10 @@ for (const [path, heading, config, fallbackLabel, enabledLabel, faqCount] of [
   expect(!service.offers, `${path}: do not publish unconfirmed offers or availability`);
   expect(path === '/meet-and-greet/'
     ? service.description.includes('Schedule a complimentary Meet & Greet')
-    : service.description.includes(`when Luma opens ${SITE.openingWindow}`),
-    `${path}: Service schema must retain its opening-date or unconfirmed-service qualification`);
+    : SITE.isOpen
+      ? !service.description.includes('when Luma opens') && service.description.includes('McKinney')
+      : service.description.includes(`when Luma opens ${SITE.openingWindow}`),
+    `${path}: Service schema must match current practice status`);
   const serviceFaq = schemas.find((value) => hasType(value['@type'], 'FAQPage'));
   const visibleAnswers = [...page.html.matchAll(/<details\b[^>]*data-service-faq[^>]*>([\s\S]*?)<\/details>/g)]
     .map((match) => ({

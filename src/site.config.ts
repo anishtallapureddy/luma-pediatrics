@@ -7,6 +7,38 @@ const OPENING_DATE = '2026-11-30';
 const OPENING_WINDOW = new Date(`${OPENING_DATE}T00:00:00Z`).toLocaleDateString('en-US', {
   month: 'long', day: 'numeric', timeZone: 'UTC',
 });
+/** Midnight Central Time (CST, UTC-6) on opening day — matches paid-search cutover. */
+export const OPENING_CUTOVER_ISO = `${OPENING_DATE}T06:00:00Z`;
+/** First clinic morning doors-open time (7:30 am CST, UTC-6) on opening day. */
+export const AFTER_HOURS_CUTOVER_ISO = `${OPENING_DATE}T13:30:00Z`;
+
+export function resolveLaunchState(
+  nowInput: string | number | Date | undefined = process.env.LUMA_SITE_NOW,
+) {
+  const parsed =
+    nowInput instanceof Date
+      ? nowInput.getTime()
+      : typeof nowInput === 'number'
+        ? nowInput
+        : typeof nowInput === 'string' && nowInput.trim() !== ''
+          ? Date.parse(nowInput)
+          : Date.now();
+  const nowMs = Number.isFinite(parsed) ? parsed : Date.now();
+  const isOpen = nowMs >= Date.parse(OPENING_CUTOVER_ISO);
+  const onCallActive = nowMs >= Date.parse(AFTER_HOURS_CUTOVER_ISO);
+  return {
+    isOpen,
+    onCallActive,
+    status: isOpen ? 'Now Open in McKinney' : `Opening ${OPENING_WINDOW} in McKinney`,
+    socialImage: isOpen
+      ? '/og-luma-pediatrics-now-open.png'
+      : '/og-luma-pediatrics-opening-november-30.png',
+    showStartNote: !isOpen,
+    publishOpeningHours: isOpen,
+  };
+}
+
+const LAUNCH_STATE = resolveLaunchState();
 const PHREESIA_URL = 'https://phreesia.me/LumaPediatricsSelfScheduling';
 const MEET_AND_GREET_URL = 'https://phreesia.me/LumaPediatricsMeetandGreet';
 
@@ -16,17 +48,21 @@ export const SITE = {
   organizationNpi: '1689504292',
   tagline: "Where your child's health shines.",
   subtagline: 'Bright beginnings. Healthy futures.',
-  status: `Opening ${OPENING_WINDOW} in McKinney`,
-  /** Opening timeframe phrase - appears in "Opening {openingWindow} in McKinney" copy. */
+  isOpen: LAUNCH_STATE.isOpen,
+  openStatus: 'Now Open in McKinney',
+  openingCutoverIso: OPENING_CUTOVER_ISO,
+  afterHoursCutoverIso: AFTER_HOURS_CUTOVER_ISO,
+  status: LAUNCH_STATE.status,
+  /** Opening timeframe phrase - appears in pre-opening copy. */
   openingWindow: OPENING_WINDOW,
-  /** Announced opening date; never automatically activates clinical care or hours. */
+  /** Opening date in ISO YYYY-MM-DD format. */
   openingDate: OPENING_DATE,
   appointmentScheduling: {
     /** Approved shared portal: newborn, behavioral, sick, and well-child checks. */
     enabled: true,
     url: PHREESIA_URL,
-    /** Shows "Appointments available beginning {openingDate}" under the homepage scheduling button; set false on opening day. */
-    showStartNote: true,
+    /** Shows "Appointments available beginning {openingDate}" before opening; automatically hides on opening day. */
+    showStartNote: LAUNCH_STATE.showStartNote,
   },
   newbornScheduling: {
     /** Explicit manual activation; appointment dates must be checked before publishing. */
@@ -47,12 +83,13 @@ export const SITE = {
     url: MEET_AND_GREET_URL,
   },
   locationShort: 'McKinney, Texas',
-  description:
-    `Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Opening ${OPENING_WINDOW}, with evidence-based care for newborns, children, and teens. Book an appointment online through Phreesia.`,
+  description: LAUNCH_STATE.isOpen
+    ? 'Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Now Open in McKinney, with evidence-based care for newborns, children, and teens. Book an appointment online through Phreesia.'
+    : `Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Opening ${OPENING_WINDOW}, with evidence-based care for newborns, children, and teens. Book an appointment online through Phreesia.`,
   disambiguatingDescription:
     'Independent pediatric primary care practice in McKinney, Texas, operated by Luma Physician Group PLLC.',
   domain: 'https://www.lumapediatrics.com',
-  socialImage: '/og-luma-pediatrics-opening-november-30.png',
+  socialImage: LAUNCH_STATE.socialImage,
 
   /**
    * Provider-detail visibility flag.
@@ -168,8 +205,8 @@ export const SITE = {
   ],
 
   schema: {
-    /** Flip only after the practice is open and these hours are operational. */
-    publishOpeningHours: false,
+    /** Publishes OpeningHoursSpecification once the practice opens. */
+    publishOpeningHours: LAUNCH_STATE.publishOpeningHours,
   },
 
   /** Surrounding cities the practice serves. Feeds areaServed JSON-LD on every page. */
@@ -234,11 +271,11 @@ export const SITE = {
 
   /**
    * After-hours guidance (/after-hours/). The on-call physician line and Patient
-   * Portal messaging start on opening day; flip `onCallActive` manually then.
+   * Portal messaging activate on the first clinic morning (7:30 am CST).
    * Add `patientPortalUrl` once the portal sign-in link is confirmed.
    */
   afterHours: {
-    onCallActive: false,
+    onCallActive: LAUNCH_STATE.onCallActive,
     patientPortalUrl: '',
     consultationFee: '$50',
     symptomChecker: {

@@ -9,6 +9,7 @@ interface DiscoverySite {
   legalName: string;
   organizationNpi: string;
   domain: string;
+  isOpen?: boolean;
   status: string;
   openingWindow: string;
   locationShort: string;
@@ -50,7 +51,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     ['Well-Child Visits', '/well-child-visits/', 'Preventive pediatric care and visit preparation.'],
     ['New Patients', '/new-patients/', 'Onboarding, insurance and approved scheduling information.'],
     ['After-Hours Care', '/after-hours/', 'Patient Portal, on-call physician, nurse line, symptom checker, and 911 guidance.'],
-    ['FAQ', '/faq/', 'Answers about the practice, visits and pre-opening availability.'],
+    ['FAQ', '/faq/', site.isOpen ? 'Answers about the practice, visits, insurance, and scheduling.' : 'Answers about the practice, visits and pre-opening availability.'],
     ['Parent Resources', '/resources/', 'Parent guides and educational tools.'],
     ['Parent Guides / Blog', '/blog/', 'Published pediatric articles.'],
     ['Vaccine Reference', '/vaccines/', 'Parent reference; individualized timing requires clinical review.'],
@@ -95,7 +96,9 @@ export function renderDiscoverySummary(site: DiscoverySite) {
       ? 'Online booking is available for the visit types listed below.'
       : 'Online medical appointment booking is not available yet. Scheduling details will be shared closer to opening.',
     ...(scheduling.appointments.enabled ? [
-      `- **Book an appointment:** [Phreesia](${scheduling.appointments.href}). The practice-approved shared portal supports newborn, behavioral, sick, and well-child checks from ${site.openingWindow} onward. Clinical care begins on opening day; confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`,
+      site.isOpen
+        ? `- **Book an appointment:** [Phreesia](${scheduling.appointments.href}). The practice-approved shared portal supports newborn, behavioral, sick, and well-child checks. Confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`
+        : `- **Book an appointment:** [Phreesia](${scheduling.appointments.href}). The practice-approved shared portal supports newborn, behavioral, sick, and well-child checks from ${site.openingWindow} onward. Clinical care begins on opening day; confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`,
     ] : []),
     `- **Newborn booking:** ${scheduling.newborn.enabled ? 'Available' : 'Not available yet'}. See [Newborn Care](${link('/newborn-care/')}).`,
     `- **Well-child booking:** ${scheduling.wellChild.enabled ? 'Available' : 'Not available yet'}. See [Well-Child Visits](${link('/well-child-visits/')}).`,
@@ -130,7 +133,9 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     '## Entity and location',
     '',
     `${site.name} is the public-facing practice name of ${site.legalName}.`,
-    `${site.name} has one physical clinic in ${site.locationShort}, opening as described above. Service-area pages describe travel to that clinic and do not represent separate ${site.name} offices.`,
+    site.isOpen
+      ? `${site.name} has one physical clinic in ${site.locationShort}. Service-area pages describe travel to that clinic and do not represent separate ${site.name} offices.`
+      : `${site.name} has one physical clinic in ${site.locationShort}, opening as described above. Service-area pages describe travel to that clinic and do not represent separate ${site.name} offices.`,
     `Nearby communities: ${site.areasServed.join(', ')}.`,
     '',
     '## Pages',

@@ -29,11 +29,15 @@ const topics = [
 ---
 <ServicePageLayout
   title="Newborn Pediatric Care in McKinney, TX | Luma Pediatrics"
-  description={`Newborn care in McKinney with ${physician} begins ${SITE.openingWindow}. Learn about first visits${primary.enabled ? ' and book online' : ''}.`}
+  description={SITE.isOpen
+    ? `Newborn care in McKinney with ${physician}. Learn about first visits${primary.enabled ? ' and book online' : ''}.`
+    : `Newborn care in McKinney with ${physician} begins ${SITE.openingWindow}. Learn about first visits${primary.enabled ? ' and book online' : ''}.`}
   path="/newborn-care/"
   eyebrow="Newborn Care"
   heading="Newborn Pediatric Care in McKinney, TX"
-  intro={`Your baby's first days bring questions about feeding, weight, and what is normal. Newborn care with ${physician} begins when Luma opens ${SITE.openingWindow}, helping you understand your baby's needs and next steps.`}
+  intro={SITE.isOpen
+    ? `Your baby's first days bring questions about feeding, weight, and what is normal. Newborn care with ${physician} in McKinney helps you understand your baby's needs and next steps.`
+    : `Your baby's first days bring questions about feeding, weight, and what is normal. Newborn care with ${physician} begins when Luma opens ${SITE.openingWindow}, helping you understand your baby's needs and next steps.`}
   primary={primary}
 >
   <ScenarioPhoto
@@ -55,7 +59,14 @@ const topics = [
         <li>General newborn health and developmental guidance</li>
         <li>Follow-up visits when needed</li>
       </ul>
-      <p class="service-copy mt-5"><strong>Due before our opening day?</strong> Arrange your baby's first follow-up with your discharge team or another pediatrician. Do not delay recommended newborn care.</p>
+      <p class="service-copy mt-5">
+        {!SITE.isOpen && (
+          <span data-pre-opening-only>
+            <strong>Due before our opening day?</strong> Arrange your baby's first follow-up with your discharge team or another pediatrician.{' '}
+          </span>
+        )}
+        Do not delay recommended newborn care.
+      </p>
     </div>
   </section>
 

@@ -24,8 +24,10 @@ const faqs: FaqItem[] = [
   {
     id: 'opening',
     group: 'start',
-    q: 'When are you opening?',
-    a: `${SITE.status}. Clinical care begins on opening day. Before then, contact your existing healthcare provider for medical concerns.`,
+    q: SITE.isOpen ? 'Are you accepting new patients?' : 'When are you opening?',
+    a: SITE.isOpen
+      ? `Yes. ${SITE.status} and welcoming new patients from birth through age 21. Schedule online through Phreesia, or call or text with general questions.`
+      : `${SITE.status}. Clinical care begins on opening day. Before then, contact your existing healthcare provider for medical concerns.`,
     link: { href: '/new-patients/', label: 'Prepare for your first visit' },
   },
   {
@@ -33,7 +35,9 @@ const faqs: FaqItem[] = [
     group: 'start',
     q: "How do I schedule my child's first checkup?",
     a: medicalScheduling.appointments.enabled
-      ? `Book newborn, behavioral, sick, and well-child checks through Phreesia for ${SITE.openingWindow} or later. Confirm your appointment date, visit type, insurance, and costs before booking. Call or text with general questions about other visit types.`
+      ? SITE.isOpen
+        ? 'Book newborn, behavioral, sick, and well-child checks online through Phreesia. Confirm your appointment date, visit type, insurance, and costs before booking. Call or text with general questions about other visit types.'
+        : `Book newborn, behavioral, sick, and well-child checks through Phreesia for ${SITE.openingWindow} or later. Confirm your appointment date, visit type, insurance, and costs before booking. Call or text with general questions about other visit types.`
       : medicalScheduling.enabled
         ? 'Online booking is available for selected medical visit types through the New Patients guide. Clinical care begins on opening day; confirm your appointment date, insurance, and costs before booking.'
         : 'Appointments are not available yet. Scheduling details will be shared closer to opening. The New Patients guide explains how to prepare for a first checkup.',
@@ -179,7 +183,9 @@ const faqJsonLd = {
 <BaseLayout
   title="FAQ | Luma Pediatrics McKinney"
   path="/faq"
-  description={`Common questions about ${SITE.name} in McKinney, TX: insurance, same-day sick visits, first appointments, ages we see, and our opening. ${SITE.status}.`}
+  description={SITE.isOpen
+    ? `Common questions about ${SITE.name} in McKinney, TX: insurance, same-day sick visits, first appointments, and ages we see. ${SITE.status}.`
+    : `Common questions about ${SITE.name} in McKinney, TX: insurance, same-day sick visits, first appointments, ages we see, and our opening. ${SITE.status}.`}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'FAQ', path: '/faq' },
@@ -194,7 +200,7 @@ const faqJsonLd = {
         Questions before choosing Luma
       </h1>
       <p class="mt-6 tagline-italic-sage text-lg md:text-xl">
-        Opening, insurance, appointments, and what to expect.
+        {SITE.isOpen ? 'Insurance, appointments, visits, and what to expect.' : 'Opening, insurance, appointments, and what to expect.'}
       </p>
       <p class="mt-7 text-lg text-[var(--color-foreground)]/80 leading-relaxed">
         Don't see your question here? <a href="/contact/">Call or text us</a> for general information.

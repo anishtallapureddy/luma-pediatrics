@@ -131,7 +131,7 @@ const isActive = (href: string) => {
     <div class="site-container py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs sm:text-sm text-[var(--color-foreground)]/85">
       <span class="inline-flex items-center gap-1.5">
         <Icon name="lucide:sparkles" class="w-3.5 h-3.5 text-[var(--color-sun)]" stroke-width="1.8" aria-hidden="true" />
-        <strong>{SITE.status}.</strong>
+        <strong data-opening-status data-suffix=".">{SITE.status}.</strong>
       </span>
       <span>{medicalScheduling.enabled ? 'Now booking online.' : 'Not currently open or scheduling appointments.'}</span>
     </div>

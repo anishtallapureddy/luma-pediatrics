@@ -24,7 +24,9 @@ const steps = [
     n: '1',
     t: medicalScheduling.enabled ? 'Schedule an available visit type' : 'Schedule when appointments open',
     d: medicalScheduling.appointments.enabled
-      ? `Use Phreesia to choose a newborn, behavioral, sick, or well-child appointment from ${SITE.openingWindow} onward. Confirm your appointment date, insurance, and costs before booking. Call or text with general questions about other visit types.`
+      ? SITE.isOpen
+        ? 'Use Phreesia to choose a newborn, behavioral, sick, or well-child appointment online. Confirm your appointment date, insurance, and costs before booking. Call or text with general questions about other visit types.'
+        : `Use Phreesia to choose a newborn, behavioral, sick, or well-child appointment from ${SITE.openingWindow} onward. Confirm your appointment date, insurance, and costs before booking. Call or text with general questions about other visit types.`
       : medicalScheduling.enabled
         ? 'Use the approved service links below to choose an available appointment. Clinical care begins on opening day; confirm your appointment date, insurance, and costs before booking.'
         : 'Scheduling is not available yet. We’ll share appointment details closer to opening.',
