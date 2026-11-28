@@ -51,7 +51,7 @@ const linkClass = 'font-semibold text-[var(--color-primary)] underline underline
         <p class="mt-4 text-[var(--color-foreground)]/85 leading-relaxed">
           For questions, prescription refill requests, or other concerns that can wait until the next business day, please send us a message through the{' '}
           {patientPortalUrl
-            ? <a href={patientPortalUrl} class={linkClass}>Patient Portal</a>
+            ? <a href={patientPortalUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>Patient Portal</a>
             : <strong>Patient Portal</strong>}.
           Our team will review and respond during regular business hours.
         </p>

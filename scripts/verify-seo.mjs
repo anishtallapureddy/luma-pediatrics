@@ -17,6 +17,7 @@ const domain = 'https://www.lumapediatrics.com';
 const scheduling = getMedicalScheduling(SITE);
 const medicalBookingEnabled = scheduling.enabled;
 const approvedBookingUrl = 'https://phreesia.me/LumaPediatricsSelfScheduling';
+const approvedPatientPortalUrl = 'https://patient.athenahealth.com/35852-1/';
 const meetAndGreetScheduling = getMeetAndGreetScheduling(SITE.meetAndGreetScheduling);
 const approvedMeetAndGreetUrl = 'https://phreesia.me/LumaPediatricsMeetandGreet';
 const meetAndGreetBookingPaths = ['/new-patients/', '/meet-and-greet/'];
@@ -385,7 +386,7 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
   if (medicalBookingEnabled) {
     expect(!text.includes('Not currently open or scheduling appointments.') && !text.includes('Appointments are not available yet.'), `${fileLabel}: stale disabled medical-booking claim`);
   }
-  expect(!/\bphreesia\b/i.test(text), `${fileLabel}: customer-facing copy must not expose scheduling vendor name`);
+  expect(!/\b(?:phreesia|athenahealth)\b/i.test(text), `${fileLabel}: customer-facing copy must not expose scheduling or portal vendor names`);
   for (const match of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
     const label = normalizedText(match[1]);
     if (/^(?:Book (?:now|online(?: →)?|an appointment|a sick visit|a behavioral visit)|Schedule(?: an Appointment)?|Schedule a (?:Newborn|Well-Child) Visit)$/i.test(label)) {
@@ -943,8 +944,9 @@ for (const value of [
 expect(
   afterHoursPage.html.includes(`href="${SITE.afterHours.symptomChecker.url}"`) &&
     afterHoursPage.html.includes(`href="${SITE.afterHours.nurseLine.phoneHref}"`) &&
-    afterHoursPage.html.includes(`href="${SITE.contact.phoneHref}"`),
-  'After-hours page must link the symptom checker, nurse line, and office phone',
+    afterHoursPage.html.includes(`href="${SITE.contact.phoneHref}"`) &&
+    (!SITE.afterHours.patientPortalUrl || afterHoursPage.html.includes(`href="${SITE.afterHours.patientPortalUrl}"`)),
+  'After-hours page must link the patient portal, symptom checker, nurse line, and office phone',
 );
 expect(
   SITE.afterHours.onCallActive !== afterHoursPage.html.includes('data-after-hours-opening-note'),
@@ -1337,6 +1339,7 @@ expect(
 for (const match of llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
   const url = new URL(match[1]);
   if (scheduling.appointments.enabled && url.href === approvedBookingUrl) continue;
+  if (SITE.afterHours.patientPortalUrl && url.href === approvedPatientPortalUrl) continue;
   expect(url.origin === domain, `llms.txt link must use the canonical host: ${url.href}`);
   if (['/rss.xml', '/sitemap-index.xml'].includes(url.pathname)) {
     expect(existsSync(join(dist, url.pathname.slice(1))), `llms.txt asset is missing: ${url.href}`);
@@ -1703,6 +1706,16 @@ for (const [slug, path] of Object.entries(dedicatedServicePaths)) {
 }
 const newbornArticle = articlePages.find((page) => page.canonical.endsWith('/newborn-first-week/'));
 const feverArticle = articlePages.find((page) => page.canonical.endsWith('/fever-when-to-call/'));
+const antibioticsArticle = articlePages.find((page) => page.canonical.endsWith('/does-my-child-need-antibiotics/'));
+expect(
+  antibioticsArticle &&
+    normalizedText(antibioticsArticle.html).includes('Does my child need antibiotics?') &&
+    antibioticsArticle.html.includes('Antibiotic-Prescriptions-for-Children.aspx') &&
+    !antibioticsArticle.html.includes('utm_source=') &&
+    antibioticsArticle.html.includes('/images/blog-antibiotics-16x9.jpg') &&
+    blogIndex.html.includes('href="/blog/does-my-child-need-antibiotics/"'),
+  'The antibiotics guide must be published, clean of tracking parameters, and discoverable with its cover and AAP references',
+);
 expect(
   !/physician-reviewed/i.test(blogIndex.html),
   'Blog discovery metadata must not claim an undocumented physician review of every listed article',

@@ -149,6 +149,9 @@ const socialLinks = [
           <li><a href="/services/" class="no-underline">Services</a></li>
           <li><a href="/new-patients/" class="no-underline">New Patients &amp; Insurance</a></li>
           <li><a href="/after-hours/" class="no-underline">After-Hours Care</a></li>
+          {SITE.afterHours.patientPortalUrl && (
+            <li><a href={SITE.afterHours.patientPortalUrl} target="_blank" rel="noopener noreferrer" class="no-underline">Patient Portal</a></li>
+          )}
           <li><a href="/resources/" class="no-underline">Resources</a></li>
           <li><a href="/faq/" class="no-underline">FAQ</a></li>
           <li><a href="/contact/" class="no-underline">Contact</a></li>

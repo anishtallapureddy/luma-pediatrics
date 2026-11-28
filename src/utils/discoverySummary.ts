@@ -29,6 +29,7 @@ interface DiscoverySite {
   contact: { phone: string; email: string; textingNote: string };
   schema: { publishOpeningHours: boolean };
   hours: ReadonlyArray<{ day: string; time: string }>;
+  afterHours?: { readonly patientPortalUrl: string };
   areasServed: readonly string[];
   appointmentScheduling: MedicalSchedulingConfig;
   newbornScheduling: MedicalSchedulingConfig;
@@ -105,7 +106,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     `- **Meet & Greet:** A free, no-obligation introduction to visit the clinic and meet the pediatrician. It is introductory only, does not include a medical evaluation or treatment, and does not establish a physician-patient relationship. ${meetAndGreet.enabled
       ? `Schedule a free Meet & Greet from the [New Patients page](${link('/new-patients/#meet-and-greet')}).`
       : `Meet & Greet appointments are not available yet; [ask about arrangements](${link('/contact/')}).`}`,
-    `- **After hours:** See [After-Hours Care](${link('/after-hours/')}) for Patient Portal messages, the on-call physician line, the Children's Health nurse line and symptom checker, and 911 guidance.`,
+    `- **After hours:** See [After-Hours Care](${link('/after-hours/')}) for ${site.afterHours?.patientPortalUrl ? `[Patient Portal](${site.afterHours.patientPortalUrl})` : 'Patient Portal'} messages, the on-call physician line, the Children's Health nurse line and symptom checker, and 911 guidance.`,
     '- **Current medical concerns:** Contact your child\'s current healthcare provider. For a medical emergency, call 911 or go to the nearest emergency room.',
     '- **Privacy:** Website inquiries are for general questions, not patient intake. Do not submit protected medical information.',
     '',

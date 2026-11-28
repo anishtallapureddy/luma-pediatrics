@@ -41,6 +41,7 @@ test('clinical discovery groups hospital information under newborn care and keep
   assert(!planned.includes('[Free Meet & Greet]'));
   assert(text.includes('**Meet & Greet:** A free, no-obligation introduction'));
   assert(text.includes(`Schedule a free Meet & Greet from the [New Patients page](${SITE.domain}/new-patients/#meet-and-greet)`));
+  assert(text.includes(`[Patient Portal](${SITE.afterHours.patientPortalUrl})`));
   assert(!text.includes('Meet & Greet appointments are not available yet'));
 });
 
