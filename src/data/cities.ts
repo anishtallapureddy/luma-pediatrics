@@ -47,7 +47,7 @@ export const CITIES: CityPage[] = [
       'Frisco families are a short drive east of Luma Pediatrics in McKinney, and appointments can be booked online.',
     landmarks: ['The Star', 'Stonebriar', 'Phillips Creek Ranch', 'Frisco ISD schools'],
     whyLuma:
-      'Frisco families get continuity with one pediatrician, longer appointment times, and same-day sick visits when capacity allows.',
+      'Frisco families get relationship-centered continuity, unrushed appointment times, and same-day sick visits—just book online or call or text our office.',
   },
   {
     slug: 'allen',
@@ -80,7 +80,7 @@ export const CITIES: CityPage[] = [
       'Melissa families can reach Luma Pediatrics with a short trip south on US-75 to McKinney.',
     landmarks: ['Liberty', 'North Creek', 'Melissa ISD schools', 'Zadow Park'],
     whyLuma:
-      'Luma is a nearby option for Melissa families who want one pediatrician for newborn care, routine checkups, sick visits, and care through adolescence.',
+      'Luma is a nearby option for Melissa families who want dedicated, physician-led care for newborn visits, routine checkups, sick care, and adolescence.',
   },
   {
     slug: 'anna',
@@ -91,7 +91,7 @@ export const CITIES: CityPage[] = [
       'Anna families can reach Luma Pediatrics by traveling south on US-75 to our McKinney location.',
     landmarks: ['Anna Town Square', 'Slayter Creek Park', 'Hurricane Creek', 'Anna ISD schools'],
     whyLuma:
-      'Luma gives Anna families a consistent relationship with one pediatrician and appointments with time for questions.',
+      'Luma gives Anna families a consistent relationship with a dedicated pediatrician and appointments with time for questions.',
   },
   {
     slug: 'princeton',
@@ -135,7 +135,7 @@ export const CITIES: CityPage[] = [
       'Fairview families can reach Luma Pediatrics with a convenient drive north to McKinney.',
     landmarks: ['Fairview Town Center', 'Heritage Ranch', 'Sloan Creek', 'Lovejoy ISD schools'],
     whyLuma:
-      'Luma suits Fairview families who value continuity with one pediatrician, evidence-based guidance, and visits with enough time to discuss questions and concerns.',
+      'Luma suits Fairview families who value continuity with a dedicated pediatrician, evidence-based guidance, and visits with enough time to discuss questions and concerns.',
   },
   {
     slug: 'lucas',
@@ -157,7 +157,7 @@ export const CITIES: CityPage[] = [
       'Sherman and southern Grayson County families who travel to McKinney for care are welcome at Luma Pediatrics.',
     landmarks: ['Sherman Town Center', 'Austin College', 'Pecan Grove Park', 'Sherman ISD schools'],
     whyLuma:
-      'Luma gives Sherman-area families another physician-led pediatric option along US-75, with continuity and a long-term relationship with one pediatrician.',
+      'Luma gives Sherman-area families another physician-led pediatric option along US-75, with continuity and a long-term relationship with a dedicated pediatrician.',
   },
   {
     slug: 'howe',

@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
     group: 'start',
     q: SITE.isOpen ? 'Are you accepting new patients?' : 'When are you opening?',
     a: SITE.isOpen
-      ? `Yes. ${SITE.status} and welcoming new patients from birth through age 21. Schedule online through Phreesia, or call or text with general questions.`
+      ? `Yes. ${SITE.status} and welcoming new patients from birth through age 21. Book your visit online 24/7, or call or text our office with general questions.`
       : `${SITE.status}. Clinical care begins on opening day. Before then, contact your existing healthcare provider for medical concerns.`,
     link: { href: '/new-patients/', label: 'Prepare for your first visit' },
   },
@@ -36,8 +36,8 @@ const faqs: FaqItem[] = [
     q: "How do I schedule my child's first checkup?",
     a: medicalScheduling.appointments.enabled
       ? SITE.isOpen
-        ? 'Book newborn, behavioral, sick, and well-child checks online through Phreesia. Confirm your appointment date, visit type, insurance, and costs before booking. Call or text with general questions about other visit types.'
-        : `Book newborn, behavioral, sick, and well-child checks through Phreesia for ${SITE.openingWindow} or later. Confirm your appointment date, visit type, insurance, and costs before booking. Call or text with general questions about other visit types.`
+        ? 'Book newborn, well-child, sick, and behavioral visits online anytime—just choose a date and time that works for your family. Have questions about coverage or another visit type? Call or text our office.'
+        : `Book newborn, well-child, sick, and behavioral visits online anytime for ${SITE.openingWindow} or later. Have questions about coverage or another visit type? Call or text our office.`
       : medicalScheduling.enabled
         ? 'Online booking is available for selected medical visit types through the New Patients guide. Clinical care begins on opening day; confirm your appointment date, insurance, and costs before booking.'
         : 'Appointments are not available yet. Scheduling details will be shared closer to opening. The New Patients guide explains how to prepare for a first checkup.',
@@ -88,14 +88,16 @@ const faqs: FaqItem[] = [
     id: 'texting',
     group: 'office',
     q: 'Can I text the office instead of calling?',
-    a: `Yes. Call or text ${SITE.contact.phone} for general questions, insurance verification, or self-pay estimates. ${SITE.contact.textingNote} Texting does not book an appointment or establish care. For current medical concerns, contact your existing healthcare provider; for an emergency, call 911.`,
+    a: SITE.isOpen
+      ? `Yes. Call or text ${SITE.contact.phone} for scheduling help, same-day appointment requests, insurance verification, or self-pay estimates. ${SITE.contact.textingNote} For a medical emergency, call 911.`
+      : `Yes. Call or text ${SITE.contact.phone} for general questions, insurance verification, or self-pay estimates. ${SITE.contact.textingNote} Texting does not book an appointment or establish care. For current medical concerns, contact your existing healthcare provider; for an emergency, call 911.`,
     link: { href: '/contact/', label: 'Choose call, text, or email' },
   },
   {
     id: 'same-day-visits',
     group: 'visits',
     q: 'Do you offer same-day sick visits?',
-    a: `Yes, when capacity allows, for fevers, infections, and minor injuries. ${medicalScheduling.appointments.enabled ? 'Check Phreesia for available appointments. Online booking is not urgent medical advice; do not wait for an appointment if your child needs care sooner.' : 'Scheduling details will be shared closer to opening.'}`,
+    a: `Yes—we hold room each day for fevers, coughs, ear pain, rashes, and minor injuries. ${medicalScheduling.appointments.enabled ? 'Book an available time online 24/7, or call or text our office and we’ll work to accommodate your child. Online booking and texting are not urgent medical advice; do not wait if your child needs emergency care.' : 'Scheduling details will be shared closer to opening.'}`,
     link: medicalScheduling.appointments.enabled ? { href: medicalScheduling.appointments.href, label: 'Book a sick visit' } : { href: '/new-patients/#first-visit', label: 'Read the first-visit guide' },
   },
   {

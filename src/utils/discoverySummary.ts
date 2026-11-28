@@ -97,8 +97,8 @@ export function renderDiscoverySummary(site: DiscoverySite) {
       : 'Online medical appointment booking is not available yet. Scheduling details will be shared closer to opening.',
     ...(scheduling.appointments.enabled ? [
       site.isOpen
-        ? `- **Book an appointment:** [Phreesia](${scheduling.appointments.href}). The practice-approved shared portal supports newborn, behavioral, sick, and well-child checks. Confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`
-        : `- **Book an appointment:** [Phreesia](${scheduling.appointments.href}). The practice-approved shared portal supports newborn, behavioral, sick, and well-child checks from ${site.openingWindow} onward. Clinical care begins on opening day; confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`,
+        ? `- **Book an appointment:** [Book online](${scheduling.appointments.href}). Supports newborn, behavioral, sick, and well-child checks. Confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`
+        : `- **Book an appointment:** [Book online](${scheduling.appointments.href}). Supports newborn, behavioral, sick, and well-child checks from ${site.openingWindow} onward. Clinical care begins on opening day; confirm your appointment date, visit type, insurance, and costs. Call or text with general questions about other visit types.`,
     ] : []),
     `- **Newborn booking:** ${scheduling.newborn.enabled ? 'Available' : 'Not available yet'}. See [Newborn Care](${link('/newborn-care/')}).`,
     `- **Well-child booking:** ${scheduling.wellChild.enabled ? 'Available' : 'Not available yet'}. See [Well-Child Visits](${link('/well-child-visits/')}).`,

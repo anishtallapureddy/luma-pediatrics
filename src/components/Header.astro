@@ -128,12 +128,19 @@ const isActive = (href: string) => {
     </div>
   </div>
   <div class="border-t border-[var(--color-border-soft)] bg-[var(--color-muted)]">
-    <div class="site-container py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs sm:text-sm text-[var(--color-foreground)]/85">
+    <div class="site-container py-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-xs sm:text-sm text-[var(--color-foreground)]/90">
       <span class="inline-flex items-center gap-1.5">
         <Icon name="lucide:sparkles" class="w-3.5 h-3.5 text-[var(--color-sun)]" stroke-width="1.8" aria-hidden="true" />
-        <strong data-opening-status data-suffix=".">{SITE.status}.</strong>
+        <strong data-opening-status>{SITE.status}</strong>
       </span>
-      <span>{medicalScheduling.enabled ? 'Now booking online.' : 'Not currently open or scheduling appointments.'}</span>
+      <span aria-hidden="true" class="hidden xl:inline text-[var(--color-foreground)]/35">·</span>
+      <span data-ribbon-detail>
+        {medicalScheduling.enabled
+          ? SITE.isOpen
+            ? 'Need a same-day visit? Book online, or call or text—we’ll work to get you in.'
+            : 'Welcoming new patients · Book your visit online 24/7'
+          : 'Not currently open or scheduling appointments.'}
+      </span>
     </div>
   </div>
 </header>

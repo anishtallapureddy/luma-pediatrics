@@ -24,14 +24,16 @@ const { appointments } = getMedicalScheduling(SITE);
       <span class="eyebrow">Contact</span>
       <h1 class="contact-hero-title mt-5 text-4xl md:text-5xl tracking-tight">Get in touch.</h1>
       <p class="mt-6 text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto">
-        Call or text for general questions, insurance verification, or a self-pay estimate. You can also email us.
+        {SITE.isOpen
+          ? 'Need a same-day appointment, insurance verification, or a self-pay estimate? Call or text us and we’ll work to get your child in—or email us anytime.'
+          : 'Call or text for general questions, insurance verification, or a self-pay estimate. You can also email us.'}
       </p>
       {appointments.enabled && (
         <div class="mt-6">
           <Button href={appointments.href}>{appointments.label}</Button>
-          <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-opening-booking-note>
+          <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-opening-booking-note data-open-text="Book online 24/7, or call or text us for a same-day visit.">
             {SITE.isOpen
-              ? 'Book newborn, behavioral, sick, and well-child visits online anytime.'
+              ? 'Book online 24/7, or call or text us for a same-day visit.'
               : `Book newborn, behavioral, sick, and well-child visits online for ${SITE.openingWindow} onward.`}
           </p>
         </div>
@@ -98,8 +100,16 @@ const { appointments } = getMedicalScheduling(SITE);
         <p class="contact-medical-note">
           <Icon name="lucide:shield-check" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
           <span>
-            <strong>For current medical care,</strong> contact your existing healthcare provider.
-            Please don't send medical information by email or text.
+            {SITE.isOpen ? (
+              <>
+                <strong>For medical emergencies, call 911.</strong> To protect your child’s privacy, please don’t include detailed medical symptoms or records in email or text—just reach out and our team will help get you scheduled.
+              </>
+            ) : (
+              <>
+                <strong>For current medical care,</strong> contact your existing healthcare provider.
+                Please don't send medical information by email or text.
+              </>
+            )}
           </span>
         </p>
         <details
