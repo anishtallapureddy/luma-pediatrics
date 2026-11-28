@@ -50,8 +50,8 @@ const faqItems = [
       question: 'Which appointments can I book online?',
       answer: medicalScheduling.appointments.enabled
         ? SITE.isOpen
-          ? 'Phreesia supports newborn, behavioral, sick, and well-child visits. For sports physicals or telehealth, call or text about arrangements. Families still choosing a pediatrician can schedule a free, nonclinical Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.'
-          : `Phreesia supports newborn, behavioral, sick, and well-child visits from ${SITE.openingWindow} onward. For sports physicals or telehealth, call or text about arrangements. Families still choosing a pediatrician can schedule a free, nonclinical Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.`
+          ? 'You can book newborn, well-child, sick, and behavioral visits online 24/7. For sports physicals or telehealth follow-ups, call or text our office. Expecting and prospective families can also schedule a free, no-obligation Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.'
+          : `You can book newborn, well-child, sick, and behavioral visits online 24/7 for ${SITE.openingWindow} onward. For sports physicals or telehealth follow-ups, call or text our office. Expecting and prospective families can also schedule a free, no-obligation Meet & Greet from the New Patients page. Online booking does not provide urgent medical advice.`
         : 'Check the Newborn Care and Well-Child Visits pages for currently available booking options. Call or text with general questions about other visit types.',
     },
     {
@@ -61,7 +61,7 @@ const faqItems = [
     SITE.isOpen
       ? {
           question: 'Does Luma offer same-day sick visits?',
-          answer: 'Same-day sick visits are available in our McKinney clinic when capacity allows. Book online through Phreesia or call our office during business hours. For emergencies, call 911.',
+          answer: 'Yes. Book online 24/7, or call or text our McKinney office for a same-day appointment and we’ll work to accommodate your child. For emergencies, call 911.',
         }
       : {
           question: 'What if my child is sick before Luma opens?',
@@ -76,8 +76,8 @@ const faqItems = [
     question: 'Is Luma Pediatrics open and scheduling appointments?',
     answer: medicalScheduling.enabled
       ? SITE.isOpen
-        ? `${SITE.status} and accepting new patients. Book available medical appointments online through Phreesia, and review the New Patients guide for insurance, fees, and preparation.`
-        : `${SITE.status}. Book available medical appointments online through Phreesia; clinical care begins on opening day. Review the New Patients guide for insurance, fees, and preparation.`
+        ? `${SITE.status} and welcoming new patients. Book your appointment online 24/7, and review the New Patients guide for accepted insurance, self-pay pricing, and preparation.`
+        : `${SITE.status}. Book available medical appointments online 24/7; clinical care begins on opening day. Review the New Patients guide for accepted insurance, self-pay pricing, and preparation.`
       : `${SITE.status}. The practice is not currently open, accepting patients, or scheduling appointments.`,
   },
 ];

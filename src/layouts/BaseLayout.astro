@@ -391,6 +391,9 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
               var suffix = el.getAttribute('data-suffix') || '';
               el.textContent = openStatus + suffix;
             });
+            document.querySelectorAll('[data-ribbon-detail]').forEach(function (el) {
+              el.textContent = 'Need a same-day visit? Book online, or call or text—we’ll work to get you in.';
+            });
             document.querySelectorAll('[data-opening-label]').forEach(function (el) {
               el.textContent = 'Practice status';
             });
@@ -398,7 +401,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
               el.setAttribute('hidden', '');
             });
             document.querySelectorAll('[data-opening-booking-note]').forEach(function (el) {
-              el.textContent = el.getAttribute('data-open-text') || 'Book newborn, behavioral, sick, and well-child visits online anytime.';
+              el.textContent = el.getAttribute('data-open-text') || 'Book newborn, well-child, sick, and behavioral visits online 24/7.';
             });
           }
           if (now >= afterHoursCutoverMs) {

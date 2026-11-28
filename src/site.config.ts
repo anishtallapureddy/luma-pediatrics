@@ -7,10 +7,9 @@ const OPENING_DATE = '2026-11-30';
 const OPENING_WINDOW = new Date(`${OPENING_DATE}T00:00:00Z`).toLocaleDateString('en-US', {
   month: 'long', day: 'numeric', timeZone: 'UTC',
 });
-/** Midnight Central Time (CST, UTC-6) on opening day — matches paid-search cutover. */
+/** Midnight Central Time (CST, UTC-6) on opening day — unified cutover across ads & website. */
 export const OPENING_CUTOVER_ISO = `${OPENING_DATE}T06:00:00Z`;
-/** First clinic morning doors-open time (7:30 am CST, UTC-6) on opening day. */
-export const AFTER_HOURS_CUTOVER_ISO = `${OPENING_DATE}T13:30:00Z`;
+export const AFTER_HOURS_CUTOVER_ISO = OPENING_CUTOVER_ISO;
 
 export function resolveLaunchState(
   nowInput: string | number | Date | undefined = process.env.LUMA_SITE_NOW,
@@ -84,8 +83,8 @@ export const SITE = {
   },
   locationShort: 'McKinney, Texas',
   description: LAUNCH_STATE.isOpen
-    ? 'Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Now Open in McKinney, with evidence-based care for newborns, children, and teens. Book an appointment online through Phreesia.'
-    : `Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Opening ${OPENING_WINDOW}, with evidence-based care for newborns, children, and teens. Book an appointment online through Phreesia.`,
+    ? 'Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Now Open in McKinney, with unrushed, evidence-based care for newborns, children, and teens. Book an appointment online 24/7.'
+    : `Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Opening ${OPENING_WINDOW}, with evidence-based care for newborns, children, and teens. Book an appointment online 24/7.`,
   disambiguatingDescription:
     'Independent pediatric primary care practice in McKinney, Texas, operated by Luma Physician Group PLLC.',
   domain: 'https://www.lumapediatrics.com',

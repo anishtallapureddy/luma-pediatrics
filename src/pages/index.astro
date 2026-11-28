@@ -41,7 +41,7 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
 <BaseLayout
   title="Luma Pediatrics | Pediatric Primary Care in McKinney, TX"
   path="/"
-  description={`Board-certified pediatric care for newborns through teens in McKinney, TX. ${SITE.status}. Book newborn, well-child, and sick visits online through Phreesia.`}
+  description={`Board-certified pediatric care for newborns through teens in McKinney, TX. ${SITE.status}. Book newborn, well-child, and sick visits online 24/7.`}
   socialTitle="Luma Pediatrics | McKinney, TX"
   socialDescription={`Helping kids thrive and parents feel confident. Thoughtful pediatric care in McKinney, Texas. ${SITE.status}. Book an appointment online.`}
   ogImageAlt={`Luma Pediatrics logo. ${SITE.status}.`}
@@ -70,10 +70,13 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
           <div class="mt-3 lg:max-w-xs">
             <StarDivider span="4rem" />
           </div>
-          <p class="mt-3 text-sm md:text-base text-[var(--color-foreground)]/80 mx-auto lg:mx-0 leading-relaxed">
-            {SITE.showProviderProfile ? 'Board-certified pediatrician Dr. Praveena Tallapureddy provides' : 'Our board-certified pediatrician provides'} personalized, evidence-based care for children from birth through age 21. <span data-opening-status data-suffix=".">{SITE.status}.</span>
+          <p class="mt-3.5 text-base md:text-lg text-[var(--color-foreground)]/88 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Thoughtful, unrushed care from newborn days through age 21—with a board-certified pediatrician who knows your child.
+            {!SITE.isOpen && (
+              <span data-pre-opening-only>{' '}{SITE.status}.</span>
+            )}
           </p>
-          <p class="mt-3 text-sm md:text-base font-semibold text-[var(--color-primary)]">
+          <p class="mt-3.5 text-sm md:text-base font-semibold text-[var(--color-primary)]">
             Insurance accepted. No membership fee.
           </p>
 
@@ -128,8 +131,25 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
               </span>
             </Button>
           </div>
+          <p class="mt-5 text-sm md:text-base text-[var(--color-foreground)]/82 leading-relaxed">
+            {SITE.isOpen ? (
+              <>
+                Need a same-day visit or don’t see a time that works?{' '}
+                <a href={SITE.contact.phoneHref} class="font-semibold text-[var(--color-primary)] underline underline-offset-4">Call</a>{' '}
+                or{' '}
+                <a href={SITE.contact.smsHref} class="font-semibold text-[var(--color-primary)] underline underline-offset-4">text us</a>—we’ll work to fit your child in.
+              </>
+            ) : (
+              <>
+                Have a question or don’t see a time that works for {SITE.openingWindow} onward?{' '}
+                <a href={SITE.contact.phoneHref} class="font-semibold text-[var(--color-primary)] underline underline-offset-4">Call</a>{' '}
+                or{' '}
+                <a href={SITE.contact.smsHref} class="font-semibold text-[var(--color-primary)] underline underline-offset-4">text us</a>—we’re happy to help.
+              </>
+            )}
+          </p>
           {SITE.appointmentScheduling.showStartNote && (
-            <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-appointments-start-note>
+            <p class="mt-3 text-sm text-[var(--color-muted-foreground)]" data-appointments-start-note>
               Appointments available beginning {appointmentsStartDate}.
             </p>
           )}

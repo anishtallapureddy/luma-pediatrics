@@ -55,7 +55,7 @@ const contract = {
   socialImage: expectedSocialImage,
   homeSocialTitle: 'Luma Pediatrics | McKinney, TX',
   homeDescription:
-    `Board-certified pediatric care for newborns through teens in McKinney, TX. ${expectedStatus}. Book newborn, well-child, and sick visits online through Phreesia.`,
+    `Board-certified pediatric care for newborns through teens in McKinney, TX. ${expectedStatus}. Book newborn, well-child, and sick visits online 24/7.`,
   homeSocialDescription:
     `Helping kids thrive and parents feel confident. Thoughtful pediatric care in McKinney, Texas. ${expectedStatus}. Book an appointment online.`,
 };
@@ -385,9 +385,10 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
   if (medicalBookingEnabled) {
     expect(!text.includes('Not currently open or scheduling appointments.') && !text.includes('Appointments are not available yet.'), `${fileLabel}: stale disabled medical-booking claim`);
   }
+  expect(!/\bphreesia\b/i.test(text), `${fileLabel}: customer-facing copy must not expose scheduling vendor name`);
   for (const match of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
     const label = normalizedText(match[1]);
-    if (/^(?:Book (?:now|an appointment|a sick visit|a behavioral visit)|Schedule(?: an Appointment)?|Schedule a (?:Newborn|Well-Child) Visit)$/i.test(label)) {
+    if (/^(?:Book (?:now|online(?: →)?|an appointment|a sick visit|a behavioral visit)|Schedule(?: an Appointment)?|Schedule a (?:Newborn|Well-Child) Visit)$/i.test(label)) {
       expect(findTags(match[0], 'a')[0].href === approvedBookingUrl, `${fileLabel}: medical booking CTA must use approved Phreesia destination: ${label}`);
     }
     if (label === 'Schedule a Free Meet & Greet') {
@@ -578,15 +579,16 @@ const homeHeader = home.html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?
 expect(
   normalizedText(homeHeader).includes(SITE.address.city) &&
     normalizedText(homeHeader).includes(SITE.status) &&
-    normalizedText(homeHero).includes(SITE.address.city) &&
     !homeHero.includes('data-home-location') &&
     !normalizedText(homeHero).includes('ACCEPTING NEW PATIENTS') &&
-    normalizedText(homeHero).includes(SITE.isOpen ? SITE.status : SITE.openingWindow),
-  'Header and hero must carry the approved practice status',
+    (SITE.isOpen
+      ? !normalizedText(homeHero).includes(SITE.status)
+      : normalizedText(homeHero).includes(SITE.openingWindow)),
+  'Header must carry the approved practice status without redundant repetition in the open hero',
 );
 expect(
-  normalizedText(homeHero).includes('personalized, evidence-based care for children from birth through age 21.'),
-  'Home hero must describe care from birth through age 21',
+  normalizedText(homeHero).includes('Thoughtful, unrushed care from newborn days through age 21'),
+  'Home hero must describe unrushed care through age 21',
 );
 expect(
   homeHero.includes(`href="${scheduling.appointments.href}"`) && normalizedText(homeHero).includes(scheduling.appointments.label),
@@ -882,7 +884,7 @@ expect(
 const firstVisitSteps = [...newPatientsPage.html.matchAll(/<li\b[^>]*class="[^"]*walkthrough-step[^"]*"[^>]*>([\s\S]*?)<\/li>/g)];
 expect(
   firstVisitSteps.length === 3 &&
-    normalizedText(firstVisitSteps[0][1]).includes(medicalBookingEnabled ? 'Schedule an available visit type' : 'Schedule when appointments open') &&
+    normalizedText(firstVisitSteps[0][1]).includes(medicalBookingEnabled ? 'Book your visit online' : 'Schedule when appointments open') &&
     !firstVisitSteps.some((step) => normalizedText(step[1]).includes('Get opening updates')),
   'Opening-news signup must not be a prerequisite in the first-visit walkthrough',
 );

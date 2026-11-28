@@ -48,7 +48,7 @@ const lastUpdated = 'November 1, 2026';
 
       {medicalScheduling.appointments.enabled && (
         <p>
-          Book appointments through <a href={medicalScheduling.appointments.href}>Phreesia</a>.
+          You can <a href={medicalScheduling.appointments.href}>{medicalScheduling.appointments.label}</a> online.
           Confirm the visit type, appointment date, insurance, and costs before booking.{' '}
           {SITE.isOpen
             ? 'Online booking does not provide medical advice or emergency care.'

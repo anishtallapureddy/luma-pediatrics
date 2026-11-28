@@ -22,11 +22,11 @@ const bookingOptions = medicalScheduling.appointments.enabled
 const steps = [
   {
     n: '1',
-    t: medicalScheduling.enabled ? 'Schedule an available visit type' : 'Schedule when appointments open',
+    t: medicalScheduling.enabled ? 'Book your visit online' : 'Schedule when appointments open',
     d: medicalScheduling.appointments.enabled
       ? SITE.isOpen
-        ? 'Use Phreesia to choose a newborn, behavioral, sick, or well-child appointment online. Confirm your appointment date, insurance, and costs before booking. Call or text with general questions about other visit types.'
-        : `Use Phreesia to choose a newborn, behavioral, sick, or well-child appointment from ${SITE.openingWindow} onward. Confirm your appointment date, insurance, and costs before booking. Call or text with general questions about other visit types.`
+        ? `Choose a newborn, well-child, sick, or behavioral visit online 24/7. Need a same-day appointment or don’t see a time that works? Call or text us at ${SITE.contact.phone} and we’ll work to accommodate your family. Before your visit, we’ll text a quick registration link and help transfer any past records.`
+        : `Choose a newborn, well-child, sick, or behavioral visit online for ${SITE.openingWindow} onward. Don’t see a time that works, or have a question about coverage? Call or text us at ${SITE.contact.phone} and we’ll help get your family set up. Before your visit, we’ll text a quick registration link and help transfer any past records.`
       : medicalScheduling.enabled
         ? 'Use the approved service links below to choose an available appointment. Clinical care begins on opening day; confirm your appointment date, insurance, and costs before booking.'
         : 'Scheduling is not available yet. We’ll share appointment details closer to opening.',
@@ -36,14 +36,16 @@ const steps = [
   {
     n: '2',
     t: 'Meet your pediatrician',
-    d: 'Your first visit includes time for an exam and your questions.',
+    d: SITE.showProviderProfile
+      ? 'Unrushed time with Dr. Tallapureddy for a thorough exam, your questions, and getting to know your child.'
+      : 'Your first visit includes unrushed time for a thorough exam and all of your questions.',
     img: '/images/journey-3.jpg',
     alt: 'A pediatrician meeting a child and parent at eye level in a calm exam room',
   },
   {
     n: '3',
     t: 'Leave with a clear plan',
-    d: 'We will explain the next steps and any follow-up your child needs.',
+    d: 'You’ll leave knowing what comes next, practical guidance for home, and any follow-up your child needs.',
     img: '/images/journey-4.jpg',
     alt: 'A parent reviewing a visit summary and telehealth follow-up on their phone',
   },

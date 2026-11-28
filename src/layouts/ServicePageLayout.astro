@@ -52,11 +52,11 @@ const serviceSchema = {
         </div>
         <div class="mt-5 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
           <slot name="hero-note">
-            <p data-opening-booking-note={primary.enabled ? '' : undefined} data-open-text="Book online anytime through Phreesia.">
+            <p data-opening-booking-note={primary.enabled ? '' : undefined} data-open-text="Book online 24/7—choose a date and time that works for your family.">
               {primary.enabled
                 ? SITE.isOpen
-                  ? 'Book online anytime through Phreesia.'
-                  : `Book online anytime for visits from ${SITE.openingWindow} onward.`
+                  ? 'Book online 24/7—choose a date and time that works for your family.'
+                  : `Book online 24/7 for visits from ${SITE.openingWindow} onward.`
                 : 'Appointments are not available yet. Scheduling details will be shared closer to opening.'}
             </p>
           </slot>
