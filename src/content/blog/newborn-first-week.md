@@ -2,7 +2,7 @@
 title: "The newborn's first week: a calm parent's guide"
 description: "A pediatrician's practical guide to feeding, sleep, diapering, and the warning signs that mean it's time to call, for parents in the first 7 days at home."
 publishDate: 2026-09-16
-updatedDate: 2026-11-15
+updatedDate: 2026-12-01
 hero: /images/blog-newborn.jpg
 heroWide: /images/blog-newborn-16x9.jpg
 heroSquare: /images/blog-newborn-1x1.jpg
@@ -11,7 +11,7 @@ tags: ["newborn", "first-week", "feeding", "sleep"]
 draft: false
 ---
 
-The first week brings feeding, diaper changes, short stretches of sleep, and questions about what to expect. This guide covers common newborn care topics and warning signs to discuss with your baby's current healthcare provider. Keep the follow-up instructions you received at hospital discharge, and ask for help when you are concerned.
+The first week brings feeding, diaper changes, short stretches of sleep, and questions about what to expect. This guide covers common newborn care topics and warning signs to discuss with your baby's pediatrician. Keep the follow-up instructions you received at hospital discharge, and ask for help when you are concerned.
 
 ## Feeding
 
@@ -55,7 +55,7 @@ Follow the discharge instructions for cord and circumcision care, and ask your b
 
 **Call 911** for trouble breathing, persistent blue color, seizure-like movements, or unresponsiveness.
 
-Contact your baby's current healthcare provider promptly for these warning signs. Do not wait for a routine appointment:
+Call your baby's pediatrician promptly for these warning signs. Do not wait for a routine appointment:
 
 - **A rectal temperature of 100.4°F (38°C) or higher** in a baby under 3 months. This one is always urgent, at any hour
 - Fewer than 4 wet diapers in 24 hours by day 5
@@ -67,8 +67,8 @@ Contact your baby's current healthcare provider promptly for these warning signs
 
 Trust your gut. You know your baby better than anyone else does, even at one week old. If something feels off, say so out loud to someone who can help. In the first week, there is no such thing as a question that is too small.
 
-Newborns are usually seen within the first 48–72 hours after hospital discharge, and again at 1–2 weeks. Your child's current pediatrician or the hospital's newborn follow-up clinic can arrange those visits.
+Newborns are usually seen within the first 48–72 hours after hospital discharge, and again at 1–2 weeks. Your baby's pediatrician or the hospital's newborn follow-up clinic can arrange those visits.
 
-Learn about [newborn care at Luma](/newborn-care/). If your baby's follow-up falls before our opening day, arrange it with the hospital's newborn clinic or another pediatrician. Don't delay newborn care.
+Learn about [newborn care at Luma](/newborn-care/), or book a newborn visit online anytime. Don't delay newborn care.
 
 *This article is for general educational purposes and is not a substitute for advice from your child's pediatrician.*

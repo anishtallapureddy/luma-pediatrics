@@ -19,10 +19,12 @@ const { variant = 'inline', title, blurb } = Astro.props;
  */
 const endpoint = (SITE.forms.waitlistEndpoint ?? '').trim();
 
-const headline = title ?? 'Get opening updates';
+const headline = title ?? (SITE.isOpen ? 'Get practice updates' : 'Get opening updates');
 const intro =
   blurb ??
-  `${SITE.status}. Sign up for opening news and occasional updates about our planned services.`;
+  (SITE.isOpen
+    ? `${SITE.status}. Sign up for occasional news and parent updates from our McKinney practice.`
+    : `${SITE.status}. Sign up for opening news and occasional updates about our services.`);
 
 const isHero = variant === 'hero';
 const inputClass =
@@ -70,9 +72,9 @@ const inputClass =
         class="mt-1 accent-[var(--color-primary)]"
       />
       <span class="text-[var(--color-foreground)]/85">
-        I agree to receive occasional email updates about Luma Pediatrics' planned opening and
-        general services. This is not patient registration and does not establish a
-        physician-patient relationship. I can unsubscribe at any time.
+        I agree to receive occasional email updates from Luma Pediatrics. This is not patient
+        registration and does not establish a physician-patient relationship. I can unsubscribe at
+        any time.
       </span>
     </label>
 
@@ -95,7 +97,7 @@ const inputClass =
 
   <noscript>
     <p class="mt-6 text-sm leading-relaxed">
-      Online signup requires JavaScript. For opening updates, email{' '}
+      Online signup requires JavaScript. For practice updates, email{' '}
       <a href={SITE.contact.emailHref}>{SITE.contact.email}</a>.
       Please do not send medical information.
     </p>

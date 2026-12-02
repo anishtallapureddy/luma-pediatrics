@@ -129,7 +129,11 @@ const topics = [
         <Button href={primary.href}>{primary.label}</Button>
         <Button href="/contact/" variant="secondary">Call or Text Our Office</Button>
       </div>
-      <p class="mt-4">Call or text {SITE.contact.phone} with general questions about the practice.</p>
+      <p class="mt-4">
+        {SITE.isOpen
+          ? `Need help scheduling your baby’s first visit? Call or text ${SITE.contact.phone} and our team will help get you set up.`
+          : `Call or text ${SITE.contact.phone} with general questions about the practice.`}
+      </p>
     </div>
   </section>
 </ServicePageLayout>

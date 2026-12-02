@@ -60,7 +60,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     ['Health Watch', '/health-watch/', 'Community respiratory trends with source dates and limitations.'],
     ['Service Area', '/pediatrician/', 'Nearby communities, not additional clinic locations.'],
     ['McKinney Location', '/pediatrician/mckinney/', 'Location and directions to the McKinney clinic.'],
-    ['Contact', '/contact/', 'General inquiries only; do not submit medical information.'],
+    ['Contact', '/contact/', site.isOpen ? 'Appointments, insurance verification, and nonurgent inquiries; do not submit medical information.' : 'General inquiries only; do not submit medical information.'],
     ['Privacy Policy', '/privacy/', 'Website privacy information.'],
     ['Terms & Conditions', '/terms/', 'Website terms.'],
     ['Notice of Privacy Practices', '/notice-of-privacy-practices/', 'Practice privacy notice.'],

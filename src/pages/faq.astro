@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
     group: 'start',
     q: SITE.isOpen ? 'Are you accepting new patients?' : 'When are you opening?',
     a: SITE.isOpen
-      ? `Yes. ${SITE.status} and welcoming new patients from birth through age 21. Book your visit online 24/7, or call or text our office with general questions.`
+      ? `Yes. ${SITE.status} and welcoming new patients from birth through age 21. Book your visit online 24/7, or call or text our office if you need help scheduling or have questions.`
       : `${SITE.status}. Clinical care begins on opening day. Before then, contact your existing healthcare provider for medical concerns.`,
     link: { href: '/new-patients/', label: 'Prepare for your first visit' },
   },
@@ -205,7 +205,7 @@ const faqJsonLd = {
         {SITE.isOpen ? 'Insurance, appointments, visits, and what to expect.' : 'Opening, insurance, appointments, and what to expect.'}
       </p>
       <p class="mt-7 text-lg text-[var(--color-foreground)]/80 leading-relaxed">
-        Don't see your question here? <a href="/contact/">Call or text us</a> for general information.
+        Don't see your question here? <a href="/contact/">Call or text us</a>—we’re happy to help.
       </p>
     </div>
   </section>

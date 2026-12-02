@@ -377,8 +377,16 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
     expect(
       !text.includes('Opening November 30') &&
         !text.includes('Appointments available beginning') &&
-        !text.includes('Due before our opening day'),
-      `${fileLabel}: open practice must not publish pre-opening countdown copy`,
+        !text.includes('Due before our opening day') &&
+        !text.includes('before our opening day') &&
+        !/\bplanned (?:pediatric |McKinney )?services\b/i.test(text) &&
+        !/\bplanned opening\b/i.test(text),
+      `${fileLabel}: open practice must not publish pre-opening countdown or planned-services copy`,
+    );
+    const metaDesc = singleMeta(html, 'name', 'description', fileLabel) ?? '';
+    expect(
+      !/\bplanned\b/i.test(metaDesc) && !/\bbefore our opening\b/i.test(metaDesc),
+      `${fileLabel}: open practice meta description must not contain planned/pre-opening copy`,
     );
   } else {
     expect(!/\bnow open\b/i.test(text), `${fileLabel}: advance booking must not claim current clinical operation`);
