@@ -12,7 +12,9 @@ const { appointments } = getMedicalScheduling(SITE);
 <BaseLayout
   title="Contact Luma Pediatrics | McKinney, TX"
   path="/contact"
-  description={`Call or text ${SITE.name} in McKinney, TX for general questions, insurance verification, and self-pay estimates. ${SITE.status}.`}
+  description={SITE.isOpen
+    ? `Call or text ${SITE.name} in McKinney, TX for appointments, same-day sick visits, insurance verification, and self-pay estimates. ${SITE.status}.`
+    : `Call or text ${SITE.name} in McKinney, TX for general questions, insurance verification, and self-pay estimates. ${SITE.status}.`}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Contact', path: '/contact' },

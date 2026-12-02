@@ -39,7 +39,7 @@ const faqItems = [
   },
   {
     question: 'How do I transfer records from another practice?',
-    answer: 'Review the New Patients checklist, and call or text with general questions about transferring records. Use only the practice-approved intake process for records; do not send them through website signup, email, or text.',
+    answer: 'Review the New Patients checklist, and call or text our office if you need help transferring records. Use only our secure intake process for medical records; do not send them by email or text.',
   },
   ...(isMcKinney ? [
     {
@@ -69,7 +69,9 @@ const faqItems = [
         },
     {
       question: 'Can I call or text the McKinney office?',
-      answer: `Call or text ${SITE.contact.phone} for general questions, insurance verification, or a self-pay estimate. ${SITE.contact.textingNote}`,
+      answer: SITE.isOpen
+        ? `Call or text ${SITE.contact.phone} for scheduling help, same-day sick visit requests, insurance verification, or a self-pay estimate. ${SITE.contact.textingNote}`
+        : `Call or text ${SITE.contact.phone} for general questions, insurance verification, or a self-pay estimate. ${SITE.contact.textingNote}`,
     },
   ] : []),
   {
