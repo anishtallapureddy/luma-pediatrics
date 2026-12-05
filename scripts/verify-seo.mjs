@@ -842,6 +842,7 @@ expect(
   'About page must clarify that the 2022 date refers to provider experience',
 );
 for (const value of [
+  'About Luma Pediatrics',
   'Praveena Tallapureddy, MD',
   'Board certified by the American Board of Pediatrics',
   'Outside the Office',
@@ -853,10 +854,15 @@ for (const value of [
   'Exceptional Care, Always',
   'Parents Are Partners',
   'Care Should Be Easy',
-  'A new chapter for your family’s care',
+  'Take a look inside our clinic.',
+  'Ready to meet our team?',
 ]) {
   expect(aboutText.includes(value), `About page is missing restructured content: ${value}`);
 }
+expect(
+  !aboutText.includes('Care that takes the time to know your family'),
+  'About page must not contain the removed awkward hero headline',
+);
 expect(
   aboutPage.html.indexOf('provider-spotlight') <
     aboutPage.html.indexOf('Luma Pediatrics Core Values'),

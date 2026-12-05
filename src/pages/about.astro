@@ -33,9 +33,6 @@ const boardCertification = SITE.provider.quickFacts.find(
 const credentialFacts = SITE.provider.quickFacts.filter(
   ({ label }) => !['Board Certified', 'Care Scope'].includes(label),
 );
-const careScope = SITE.provider.quickFacts.find(
-  ({ label }) => label === 'Care Scope',
-);
 ---
 <BaseLayout
   title="About Luma Pediatrics | McKinney Pediatrician"
@@ -49,16 +46,12 @@ const careScope = SITE.provider.quickFacts.find(
   <section class="page-hero py-12 md:py-16 overflow-hidden">
     <PageDecor />
     <div class="site-container relative z-10 text-center fade-up">
-      <span class="eyebrow">About</span>
-      <h1 class="mt-5 text-4xl md:text-5xl tracking-tight">
-        Care that takes the time to know your family.
+      <span class="eyebrow">McKinney, Texas</span>
+      <h1 class="mt-4 text-4xl md:text-5xl tracking-tight">
+        About Luma Pediatrics
       </h1>
-      <p class="mt-6 tagline-italic-sage text-lg md:text-xl">
-        {SITE.tagline}
-      </p>
-      <p class="mt-7 text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto">
-        Luma Pediatrics is an independent, physician-led practice in {SITE.locationShort},
-        designed for thoughtful pediatric care from the newborn years through young adulthood.
+      <p class="mt-5 text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto max-w-2xl">
+        An independent, physician-led pediatric practice caring for newborns through age 21.
       </p>
     </div>
   </section>
@@ -114,9 +107,9 @@ const careScope = SITE.provider.quickFacts.find(
           </div>
 
           <!-- Credentials and background -->
-          <div class="provider-divider mt-12 pt-12">
+          <div class="provider-divider mt-10 pt-10">
             <span class="eyebrow">Credentials &amp; background</span>
-            <dl class="provider-facts mt-6">
+            <dl class="provider-facts mt-5">
               {credentialFacts.map((fact) => (
                 <div class="provider-fact">
                   <dt>{fact.label}</dt>
@@ -124,14 +117,6 @@ const careScope = SITE.provider.quickFacts.find(
                 </div>
               ))}
             </dl>
-            {careScope && (
-              <dl class="mt-4">
-                <div class="provider-fact">
-                  <dt>{careScope.label}</dt>
-                  <dd>{careScope.value}</dd>
-                </div>
-              </dl>
-            )}
           </div>
         </div>
       ) : (
@@ -188,34 +173,30 @@ const careScope = SITE.provider.quickFacts.find(
     </div>
   </section>
 
-  {/* Inside Luma office gallery - hidden until real clinic photos (SITE.showOfficeGallery) */}
+  {/* Inside Luma office gallery */}
   {SITE.showOfficeGallery && (
-    <section class="py-16 md:py-20 reveal relative overflow-hidden">
+    <section class="py-14 md:py-18 reveal relative overflow-hidden">
       <PageDecor variant="minimal" sparkles={8} />
       <div class="site-container relative z-10">
-        <div class="text-center mx-auto mb-10">
+        <div class="text-center mx-auto mb-8">
           <span class="eyebrow eyebrow-sun">Inside Luma</span>
-          <h2 class="mt-5 text-3xl md:text-4xl tracking-tight">
-            A bright, calm place for kids to come.
+          <h2 class="mt-4 text-3xl md:text-4xl tracking-tight">
+            Take a look inside our clinic.
           </h2>
-          <p class="mt-5 text-[var(--color-foreground)]/80 leading-relaxed">
-            The clinic uses natural light, comfortable seating, and practical details for children and parents.
-          </p>
         </div>
         <OfficeGallery />
       </div>
     </section>
   )}
 
-  <section class="py-16 md:py-20 reveal relative overflow-hidden">
+  <section class="py-14 md:py-18 reveal relative overflow-hidden">
     <PageDecor variant="minimal" sparkles={5} />
     <div class="site-container relative z-10 text-center">
-      <span class="eyebrow">Questions about Luma?</span>
-      <h2 class="mt-5 text-3xl md:text-4xl tracking-tight">
-        A new chapter for your family’s care.
+      <h2 class="text-3xl md:text-4xl tracking-tight">
+        Ready to meet our team?
       </h2>
-      <p class="mx-auto mt-5 text-[var(--color-foreground)]/80 leading-relaxed">
-        Explore our <a href="/services/">pediatric services</a>, or call or text us with any questions before your visit.
+      <p class="mx-auto mt-4 text-[var(--color-foreground)]/80 leading-relaxed">
+        Book online, explore our <a href="/services/">pediatric services</a>, or call or text us with any questions.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <Button href={appointments.href} variant="primary">{appointments.label}</Button>
