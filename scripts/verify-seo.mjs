@@ -881,6 +881,20 @@ expect(
   aboutHeadshot?.width === '1003' && aboutHeadshot?.height === '1254',
   'About provider headshot must publish intrinsic dimensions',
 );
+expect(
+  aboutPage.html.includes('office-gallery') &&
+    !aboutText.includes('Illustrative images of the Luma clinic environment'),
+  'About page must display the real Inside Luma clinic photo gallery without placeholder copy',
+);
+for (let i = 1; i <= 6; i += 1) {
+  const galleryImg = findTags(aboutPage.html, 'img').find(
+    (attributes) => attributes.src === `/images/inside-luma-${i}.jpg`,
+  );
+  expect(
+    galleryImg?.width === '1200' && galleryImg?.height === '900',
+    `About Inside Luma gallery image ${i} must publish 1200x900 intrinsic dimensions`,
+  );
+}
 
 const newPatientsPage = pages.find(
   (page) => page.canonical === `${domain}/new-patients/`,

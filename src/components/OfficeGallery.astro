@@ -1,29 +1,44 @@
 ---
 /**
- * Inside Luma - office / clinical-feel photo gallery.
- * Uses the brand-photo library until real office photos exist post-opening.
+ * Inside Luma - real clinic interior photo gallery on the About page.
  */
 import Picture from './Picture.astro';
+
 const photos = [
-  { src: '/images/inside-luma-1.jpg', alt: 'A bright reception area with wood tones and natural light' },
-  { src: '/images/inside-luma-2.jpg', alt: 'A sunlit exam room with seating for children and parents' },
-  { src: '/images/inside-luma-3.jpg', alt: 'A waiting area with kid-friendly seating and soft lighting' },
-  { src: '/images/inside-luma-4.jpg', alt: 'A playful nook with books and toys for little ones to explore' },
-  { src: '/images/inside-luma-5.jpg', alt: 'A clean, light-filled hallway leading to private exam rooms' },
-  { src: '/images/inside-luma-6.jpg', alt: 'A family lounge with soft seating and natural textures' },
+  {
+    src: '/images/inside-luma-1.jpg',
+    alt: 'Luma Pediatrics waiting room in McKinney with natural light, colorful flower chandelier, kid-friendly stools, and parent seating',
+  },
+  {
+    src: '/images/inside-luma-2.jpg',
+    alt: 'Luma Pediatrics reception area with the illuminated logo arch, sage fluted check-in counter, and warm modern lighting',
+  },
+  {
+    src: '/images/inside-luma-3.jpg',
+    alt: 'Sunlit pediatric exam room at Luma Pediatrics with sage cabinetry, exam table, and seating for children and parents',
+  },
+  {
+    src: '/images/inside-luma-4.jpg',
+    alt: 'Warm fluted-wood and sage clinical care station leading to private pediatric exam rooms',
+  },
+  {
+    src: '/images/inside-luma-5.jpg',
+    alt: 'Dr. Praveena Tallapureddy, MD smiling beside the illuminated Luma Pediatrics logo arch in McKinney',
+  },
+  {
+    src: '/images/inside-luma-6.jpg',
+    alt: 'Family-friendly clinic restroom at Luma Pediatrics featuring a baby changing table, toddler toilet, and accessible amenities',
+  },
 ];
 ---
 <section class="office-gallery">
-  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {photos.map(({ src, alt }) => (
       <figure class="office-gallery-card">
-        <Picture src={src} alt={alt} loading="lazy" />
+        <Picture src={src} alt={alt} width={1200} height={900} loading="lazy" />
       </figure>
     ))}
   </div>
-  <p class="mt-5 text-xs text-[var(--color-muted-foreground)] text-center">
-    Illustrative images of the Luma clinic environment.
-  </p>
 </section>
 
 <style>
@@ -33,7 +48,7 @@ const photos = [
     border-radius: var(--radius-card);
     aspect-ratio: 4 / 3;
     box-shadow: var(--shadow-soft);
-    ring: 1px solid var(--color-border-soft);
+    border: 1px solid var(--color-border-soft);
   }
   .office-gallery-card img {
     width: 100%;
