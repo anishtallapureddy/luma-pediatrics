@@ -136,12 +136,9 @@ export const SITE = {
 
   /**
    * "Inside Luma" office gallery visibility (About page).
-   *
-   * Hidden until real clinic interior photos are available. Flip to `true`
-   * once real photos replace the placeholders in
-   * public/images/inside-luma-*.jpg.
+   * Enabled with real clinic photos in public/images/inside-luma-1..6.{jpg,webp}.
    */
-  showOfficeGallery: false,
+  showOfficeGallery: true,
 
   provider: {
     name: 'Praveena Tallapureddy, M.D., F.A.A.P.',
