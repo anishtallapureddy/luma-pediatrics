@@ -20,7 +20,7 @@ const approvedBookingUrl = 'https://phreesia.me/LumaPediatricsSelfScheduling';
 const approvedPatientPortalUrl = 'https://patient.athenahealth.com/35852-1/';
 const meetAndGreetScheduling = getMeetAndGreetScheduling(SITE.meetAndGreetScheduling);
 const approvedMeetAndGreetUrl = 'https://phreesia.me/LumaPediatricsMeetandGreet';
-const meetAndGreetBookingPaths = ['/new-patients/', '/meet-and-greet/'];
+const meetAndGreetBookingPaths = ['/new-patients/', '/meet-and-greet/', '/heb/'];
 const unannouncedDates = [...new Set([
   SITE.newbornScheduling.plannedLaunchDate, SITE.wellChildScheduling.plannedLaunchDate,
 ])].flatMap((date) => [
@@ -1369,18 +1369,20 @@ for (const path of Object.values(dedicatedServicePaths)) {
 }
 
 const hebPage = pages.find((page) => page.canonical === `${domain}/heb/`);
-expect(hebPage, 'H-E-B kiosk redirect page (/heb/) was not generated');
-expect(hebPage.noindex, '/heb/ kiosk redirect page must be noindex');
-expect(!sitemapUrls.has(`${domain}/heb/`), '/heb/ kiosk redirect page must be excluded from sitemap');
+expect(hebPage, 'H-E-B kiosk landing page (/heb/) was not generated');
+expect(hebPage.noindex, '/heb/ kiosk landing page must be noindex');
+expect(!sitemapUrls.has(`${domain}/heb/`), '/heb/ kiosk landing page must be excluded from sitemap');
 expect(
   hebPage.html.includes('kiosk_qr_scan') &&
     hebPage.html.includes("transport_type: 'beacon'") &&
-    hebPage.html.includes('data-skip-ads-conversion="true"'),
-  '/heb/ must record anonymous beacon-tracked kiosk_qr_scan without polluting Google Ads conversions',
+    hebPage.html.includes('data-skip-ads-conversion="true"') &&
+    !hebPage.html.includes('window.location.replace'),
+  '/heb/ must record anonymous beacon-tracked kiosk_qr_scan as a no-redirect landing page without polluting Google Ads conversions',
 );
 expect(
-  hebPage.html.includes(`${approvedBookingUrl}?utm_source=heb_kiosk`),
-  '/heb/ must redirect to the approved scheduling portal with heb_kiosk UTM parameters',
+  hebPage.html.includes(`${approvedBookingUrl}?utm_source=heb_kiosk`) &&
+    hebPage.html.includes(`${approvedMeetAndGreetUrl}?utm_source=heb_kiosk`),
+  '/heb/ must link to the approved self-scheduling and Meet & Greet portals with heb_kiosk UTM parameters',
 );
 
 const contactHtml = readFileSync(join(dist, 'contact', 'index.html'), 'utf8');
