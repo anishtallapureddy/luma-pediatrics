@@ -360,7 +360,10 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
               contact_method: contactMethod,
               page_path: window.location.pathname,
             });
-            if (contactMethod === 'phone' || contactMethod === 'sms') {
+            if (
+              (contactMethod === 'phone' || contactMethod === 'sms') &&
+              element.getAttribute('data-skip-ads-conversion') !== 'true'
+            ) {
               reportAdsConversion(adsLabels.contact);
             }
           });

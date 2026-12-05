@@ -3,66 +3,144 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import PageDecor from '../components/PageDecor.astro';
 import { Icon } from 'astro-icon/components';
-import { SITE } from '../site.config';
+import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
 
 const heb = SITE.kioskLinks.heb;
-const destinationUrl = heb.destinationUrl;
+
+const highlights = [
+  {
+    icon: 'lucide:clock',
+    title: 'Same-Day Sick Visits & Saturdays',
+    desc: 'Mon–Tue, Thu–Fri 7:30 am – 4:30 pm · Wed 7:30 – 11:30 am · Sat 8:30 am – 12:30 pm.',
+    href: '/services/',
+    linkLabel: 'Explore services',
+  },
+  {
+    icon: 'lucide:stethoscope',
+    title: SITE.provider.displayName,
+    desc: 'Board-certified pediatrician caring for McKinney families since 2022. Unrushed visits from newborn through age 21.',
+    href: '/about/',
+    linkLabel: 'Meet Dr. T',
+  },
+  {
+    icon: 'lucide:shield-check',
+    title: 'Insurance Accepted · No Membership Fee',
+    desc: 'Most major PPO insurance plans accepted, plus clear self-pay pricing with no monthly membership required.',
+    href: '/new-patients/',
+    linkLabel: 'Insurance & new patients',
+  },
+  {
+    icon: 'lucide:map-pin',
+    title: 'Just 3.5 Miles Down US-75',
+    desc: `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postalCode}.`,
+    href: GOOGLE_DIRECTIONS_URL,
+    linkLabel: 'Get directions',
+    external: true,
+  },
+];
 ---
 
 <BaseLayout
-  title="Book an Appointment — H-E-B Kiosk"
+  title="Welcome from H-E-B | Book a Visit"
   path={heb.path}
-  description="Schedule an appointment at Luma Pediatrics in McKinney, TX."
+  description="Your neighborhood pediatrician in McKinney, TX. Same-day appointments, open Saturdays, most insurance accepted, and free Meet & Greet visits."
   noindex={true}
 >
-  <noscript>
-    <meta http-equiv="refresh" content={`1;url=${destinationUrl}`} />
-  </noscript>
-
-  <section class="page-hero py-16 md:py-24 relative overflow-hidden">
+  <section class="page-hero py-12 md:py-16 relative overflow-hidden">
     <PageDecor variant="soft" sparkles={10} />
     <div class="site-container relative z-10 text-center fade-up">
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
-        Welcome from H-E-B
+        Welcome from H-E-B · {SITE.status}
       </p>
-      <h1 class="mt-4 text-3xl md:text-5xl tracking-tight">
-        Taking you to online scheduling
+      <h1 class="mt-3 text-3xl md:text-5xl tracking-tight">
+        Your Neighborhood Pediatrician
       </h1>
-      <p class="mt-5 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto max-w-xl">
-        Book a well-child checkup, newborn visit, or same-day sick visit with {SITE.name} in {SITE.locationShort}.
-        If you aren't redirected automatically in a moment, tap below.
+      <p class="mt-4 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto max-w-2xl">
+        Thoughtful, unrushed care from newborn days through age 21 — just 3.5 miles down US-75.
+        Same-day sick visits, Saturday hours, and most major insurance accepted with no membership fee.
       </p>
 
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
         <Button
-          href={destinationUrl}
+          href={heb.destinationUrl}
           variant="primary"
           data-skip-ads-conversion="true"
-          id="heb-continue-booking"
+          id="heb-book-appointment"
         >
           <Icon name="lucide:calendar-check" class="w-5 h-5" stroke-width="1.6" />
-          Continue to Online Scheduling
+          Book an Appointment Online
         </Button>
-        <Button href="/" variant="secondary">
-          <Icon name="lucide:home" class="w-5 h-5" stroke-width="1.6" />
-          Explore Luma Pediatrics
+        <Button
+          href={heb.meetAndGreetUrl}
+          variant="secondary"
+          data-skip-ads-conversion="true"
+          id="heb-meet-and-greet"
+        >
+          <Icon name="lucide:handshake" class="w-5 h-5" stroke-width="1.6" />
+          Book a Free Meet & Greet
         </Button>
       </div>
 
-      <p class="mt-6 text-sm text-[var(--color-muted-foreground)]">
-        Prefer to call or text our office? Reach us at{' '}
-        <a href={SITE.contact.phoneHref} class="font-semibold text-[var(--color-primary)]">
-          {SITE.contact.phone}
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[var(--color-muted-foreground)]">
+        <a
+          href={SITE.contact.phoneHref}
+          data-skip-ads-conversion="true"
+          class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-primary)] no-underline hover:underline"
+        >
+          <Icon name="lucide:phone" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
+          Call {SITE.contact.phone}
         </a>
-        .
-      </p>
+        <a
+          href={SITE.contact.smsHref}
+          data-skip-ads-conversion="true"
+          class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-primary)] no-underline hover:underline"
+        >
+          <Icon name="lucide:message-circle" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
+          Text our office
+        </a>
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-foreground)]/80 no-underline hover:underline"
+        >
+          <Icon name="lucide:home" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
+          Explore full website
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 md:pb-20 reveal">
+    <div class="site-container">
+      <div class="grid gap-4 sm:grid-cols-2">
+        {highlights.map(({ icon, title, desc, href, linkLabel, external }) => (
+          <a
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            data-skip-ads-conversion={external ? 'true' : undefined}
+            class="card-lift group rounded-[var(--radius-card)] bg-[var(--color-card)] p-5 ring-1 ring-[var(--color-border-soft)] no-underline"
+          >
+            <span
+              class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-muted)] text-[var(--color-primary)] mb-3"
+              aria-hidden="true"
+            >
+              <Icon name={icon} class="w-5 h-5" stroke-width="1.6" />
+            </span>
+            <h2 class="text-base font-bold text-[var(--color-foreground)]">{title}</h2>
+            <p class="mt-1.5 text-sm text-[var(--color-foreground)]/75 leading-relaxed">{desc}</p>
+            <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-primary)]">
+              {linkLabel}
+              <Icon name="lucide:arrow-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
   <script
     is:inline
     define:vars={{
-      destinationUrl,
       kioskSource: heb.source,
       kioskMedium: heb.medium,
       kioskCampaign: heb.campaign,
@@ -70,14 +148,6 @@ const destinationUrl = heb.destinationUrl;
     }}
   >
     (function () {
-      var redirected = false;
-      function go() {
-        if (redirected) return;
-        redirected = true;
-        window.location.replace(destinationUrl);
-      }
-
-      // Optional anonymous server-side scan log (zero PII/PHI).
       if (beaconEndpoint && typeof navigator.sendBeacon === 'function') {
         try {
           var payload = new Blob(
@@ -94,9 +164,6 @@ const destinationUrl = heb.destinationUrl;
         } catch (ignore) {}
       }
 
-      // Hard failsafe so ad blockers or spotty indoor reception never stall the redirect.
-      var fallbackTimer = window.setTimeout(go, 900);
-
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'kiosk_qr_scan', {
           kiosk_source: kioskSource,
@@ -104,15 +171,7 @@ const destinationUrl = heb.destinationUrl;
           kiosk_campaign: kioskCampaign,
           page_path: window.location.pathname,
           transport_type: 'beacon',
-          event_timeout: 800,
-          event_callback: function () {
-            window.clearTimeout(fallbackTimer);
-            go();
-          },
         });
-      } else {
-        window.clearTimeout(fallbackTimer);
-        window.setTimeout(go, 250);
       }
     })();
   </script>

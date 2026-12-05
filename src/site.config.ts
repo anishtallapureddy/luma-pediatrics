@@ -102,10 +102,11 @@ export const SITE = {
       campaign: 'heb_kiosk',
       /**
        * Permanent QR destination for the H-E-B kiosk (www.lumapediatrics.com/heb).
-       * Swap this URL if Phreesia provides a dedicated scheduling link or custom
+       * Swap these URLs if Phreesia provides a dedicated scheduling link or custom
        * referral parameter (e.g., referral_source=HEB_KIOSK) without reprinting QR codes.
        */
       destinationUrl: `${PHREESIA_URL}?utm_source=heb_kiosk&utm_medium=qr&utm_campaign=heb_kiosk`,
+      meetAndGreetUrl: `${MEET_AND_GREET_URL}?utm_source=heb_kiosk&utm_medium=qr&utm_campaign=heb_kiosk`,
       /**
        * Optional anonymous server-side scan counter endpoint (e.g., Cloudflare Worker or
        * Apps Script) called via navigator.sendBeacon with zero PII/PHI.
