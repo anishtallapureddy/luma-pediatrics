@@ -1368,6 +1368,21 @@ for (const path of Object.values(dedicatedServicePaths)) {
   expect(llms.includes(`${domain}${path}`), `llms.txt is missing the service page ${path}`);
 }
 
+const hebPage = pages.find((page) => page.canonical === `${domain}/heb/`);
+expect(hebPage, 'H-E-B kiosk redirect page (/heb/) was not generated');
+expect(hebPage.noindex, '/heb/ kiosk redirect page must be noindex');
+expect(!sitemapUrls.has(`${domain}/heb/`), '/heb/ kiosk redirect page must be excluded from sitemap');
+expect(
+  hebPage.html.includes('kiosk_qr_scan') &&
+    hebPage.html.includes("transport_type: 'beacon'") &&
+    hebPage.html.includes('data-skip-ads-conversion="true"'),
+  '/heb/ must record anonymous beacon-tracked kiosk_qr_scan without polluting Google Ads conversions',
+);
+expect(
+  hebPage.html.includes(`${approvedBookingUrl}?utm_source=heb_kiosk`),
+  '/heb/ must redirect to the approved scheduling portal with heb_kiosk UTM parameters',
+);
+
 const contactHtml = readFileSync(join(dist, 'contact', 'index.html'), 'utf8');
 const contactText = normalizedText(contactHtml);
 const contactSource = readFileSync(

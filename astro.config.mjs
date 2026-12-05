@@ -8,6 +8,7 @@ import { isIndexedCity } from './src/data/cities.ts';
 import { resolveLaunchState } from './src/site.config.ts';
 
 const cityPagePattern = /\/pediatrician\/([^/]+)\/$/;
+const excludedSitemapPaths = new Set(['/heb/']);
 
 const syncSocialImageAliases = {
   name: 'sync-social-image-aliases',
@@ -32,7 +33,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => {
-        const city = new URL(page).pathname.match(cityPagePattern)?.[1];
+        const pathname = new URL(page).pathname;
+        if (excludedSitemapPaths.has(pathname)) return false;
+        const city = pathname.match(cityPagePattern)?.[1];
         return !city || isIndexedCity(city);
       },
     }),

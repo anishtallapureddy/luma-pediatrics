@@ -343,7 +343,9 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
                 booking_type: /meetandgreet/i.test(href) ? 'meet_and_greet' : 'appointment',
                 page_path: window.location.pathname,
               });
-              reportAdsConversion(adsLabels.appointment);
+              if (element.getAttribute('data-skip-ads-conversion') !== 'true') {
+                reportAdsConversion(adsLabels.appointment);
+              }
               return;
             }
 
