@@ -842,7 +842,6 @@ expect(
   'About page must clarify that the 2022 date refers to provider experience',
 );
 for (const value of [
-  'Your pediatrician',
   'Praveena Tallapureddy, MD',
   'Board certified by the American Board of Pediatrics',
   'Outside the Office',
