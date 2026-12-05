@@ -81,7 +81,7 @@ const faqs: FaqItem[] = [
     id: 'self-pay',
     group: 'cost',
     q: 'Do you see self-pay patients?',
-    a: `Yes. A sick or well-child office visit is ${selfPayPricing.officeVisit}, and a standalone sports physical is ${selfPayPricing.sportsPhysical}. These are visit fees only. ${selfPayPricing.additionalCharges} Call or text ${SITE.contact.phone} for an estimate before your visit. ${medicalScheduling.enabled ? 'Booking is available for selected medical visits; confirm fees before booking.' : 'Scheduling details will be shared closer to opening.'}`,
+    a: `Yes. A sick or well-child office visit is ${selfPayPricing.officeVisit}, and a standalone sports physical is ${selfPayPricing.sportsPhysical}. These are visit fees only. ${selfPayPricing.additionalCharges} Call or text ${SITE.contact.phone} for an estimate before your visit.`,
     link: { href: '/new-patients/#self-pay', label: 'See self-pay pricing' },
   },
   {
@@ -105,7 +105,7 @@ const faqs: FaqItem[] = [
     group: 'visits',
     q: 'Do you offer telehealth / virtual visits?',
     a: 'Yes, for appropriate established-patient follow-ups when an in-person exam is not required. Call or text to ask whether a visit qualifies.',
-    link: { href: '/contact/', label: 'Call or text about telehealth eligibility and arrangements' },
+    link: { href: '/contact/', label: 'Call or text about telehealth visits' },
   },
   ...(saturdayHours ? [{
     id: 'saturday-hours',
@@ -132,7 +132,7 @@ const faqs: FaqItem[] = [
     id: 'languages',
     group: 'start',
     q: 'Does the pediatrician speak Telugu, Hindi, or Urdu?',
-    a: `${SITE.provider.shortName}: ${languages.value}.`,
+    a: `${SITE.provider.shortName} is fluent in English and Telugu, and conversational in Hindi and Urdu.`,
   } satisfies FaqItem] : []),
   {
     id: 'location',

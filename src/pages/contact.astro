@@ -27,17 +27,17 @@ const { appointments } = getMedicalScheduling(SITE);
       <h1 class="contact-hero-title mt-5 text-4xl md:text-5xl tracking-tight">Get in touch.</h1>
       <p class="mt-6 text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto">
         {SITE.isOpen
-          ? 'Need a same-day appointment, insurance verification, or a self-pay estimate? Call or text us and we’ll work to get your child in—or email us anytime.'
+          ? 'Call, text, or email our McKinney office for same-day appointments, insurance verification, or self-pay estimates.'
           : 'Call or text for general questions, insurance verification, or a self-pay estimate. You can also email us.'}
       </p>
       {appointments.enabled && (
         <div class="mt-6">
           <Button href={appointments.href}>{appointments.label}</Button>
-          <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-opening-booking-note data-open-text="Book online 24/7, or call or text us for a same-day visit.">
-            {SITE.isOpen
-              ? 'Book online 24/7, or call or text us for a same-day visit.'
-              : `Book newborn, behavioral, sick, and well-child visits online for ${SITE.openingWindow} onward.`}
-          </p>
+          {!SITE.isOpen && (
+            <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-opening-booking-note>
+              Book newborn, behavioral, sick, and well-child visits online for {SITE.openingWindow} onward.
+            </p>
+          )}
         </div>
       )}
     </div>
