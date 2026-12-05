@@ -94,6 +94,25 @@ export const SITE = {
     enabled: true,
     url: MEET_AND_GREET_URL,
   },
+  kioskLinks: {
+    heb: {
+      path: '/heb/',
+      source: 'heb_kiosk',
+      medium: 'qr',
+      campaign: 'heb_kiosk',
+      /**
+       * Permanent QR destination for the H-E-B kiosk (www.lumapediatrics.com/heb).
+       * Swap this URL if Phreesia provides a dedicated scheduling link or custom
+       * referral parameter (e.g., referral_source=HEB_KIOSK) without reprinting QR codes.
+       */
+      destinationUrl: `${PHREESIA_URL}?utm_source=heb_kiosk&utm_medium=qr&utm_campaign=heb_kiosk`,
+      /**
+       * Optional anonymous server-side scan counter endpoint (e.g., Cloudflare Worker or
+       * Apps Script) called via navigator.sendBeacon with zero PII/PHI.
+       */
+      beaconEndpoint: '',
+    },
+  },
   locationShort: 'McKinney, Texas',
   description: LAUNCH_STATE.isOpen
     ? 'Luma Pediatrics is an independent practice led by a board-certified pediatrician in McKinney, Texas. Now Open in McKinney, with unrushed, evidence-based care for newborns, children, and teens. Book an appointment online 24/7.'

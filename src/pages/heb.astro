@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import PageDecor from '../components/PageDecor.astro';
+import { Icon } from 'astro-icon/components';
+import { SITE } from '../site.config';
+
+const heb = SITE.kioskLinks.heb;
+const destinationUrl = heb.destinationUrl;
+---
+
+<BaseLayout
+  title="Book an Appointment — H-E-B Kiosk"
+  path={heb.path}
+  description="Schedule an appointment at Luma Pediatrics in McKinney, TX."
+  noindex={true}
+>
+  <noscript>
+    <meta http-equiv="refresh" content={`1;url=${destinationUrl}`} />
+  </noscript>
+
+  <section class="page-hero py-16 md:py-24 relative overflow-hidden">
+    <PageDecor variant="soft" sparkles={10} />
+    <div class="site-container relative z-10 text-center fade-up">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
+        Welcome from H-E-B
+      </p>
+      <h1 class="mt-4 text-3xl md:text-5xl tracking-tight">
+        Taking you to online scheduling
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto max-w-xl">
+        Book a well-child checkup, newborn visit, or same-day sick visit with {SITE.name} in {SITE.locationShort}.
+        If you aren't redirected automatically in a moment, tap below.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button
+          href={destinationUrl}
+          variant="primary"
+          data-skip-ads-conversion="true"
+          id="heb-continue-booking"
+        >
+          <Icon name="lucide:calendar-check" class="w-5 h-5" stroke-width="1.6" />
+          Continue to Online Scheduling
+        </Button>
+        <Button href="/" variant="secondary">
+          <Icon name="lucide:home" class="w-5 h-5" stroke-width="1.6" />
+          Explore Luma Pediatrics
+        </Button>
+      </div>
+
+      <p class="mt-6 text-sm text-[var(--color-muted-foreground)]">
+        Prefer to call or text our office? Reach us at{' '}
+        <a href={SITE.contact.phoneHref} class="font-semibold text-[var(--color-primary)]">
+          {SITE.contact.phone}
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{
+      destinationUrl,
+      kioskSource: heb.source,
+      kioskMedium: heb.medium,
+      kioskCampaign: heb.campaign,
+      beaconEndpoint: heb.beaconEndpoint,
+    }}
+  >
+    (function () {
+      var redirected = false;
+      function go() {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(destinationUrl);
+      }
+
+      // Optional anonymous server-side scan log (zero PII/PHI).
+      if (beaconEndpoint && typeof navigator.sendBeacon === 'function') {
+        try {
+          var payload = new Blob(
+            [JSON.stringify({
+              source: kioskSource,
+              medium: kioskMedium,
+              campaign: kioskCampaign,
+              path: window.location.pathname,
+              ts: new Date().toISOString(),
+            })],
+            { type: 'application/json' },
+          );
+          navigator.sendBeacon(beaconEndpoint, payload);
+        } catch (ignore) {}
+      }
+
+      // Hard failsafe so ad blockers or spotty indoor reception never stall the redirect.
+      var fallbackTimer = window.setTimeout(go, 900);
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'kiosk_qr_scan', {
+          kiosk_source: kioskSource,
+          kiosk_medium: kioskMedium,
+          kiosk_campaign: kioskCampaign,
+          page_path: window.location.pathname,
+          transport_type: 'beacon',
+          event_timeout: 800,
+          event_callback: function () {
+            window.clearTimeout(fallbackTimer);
+            go();
+          },
+        });
+      } else {
+        window.clearTimeout(fallbackTimer);
+        window.setTimeout(go, 250);
+      }
+    })();
+  </script>
+</BaseLayout>

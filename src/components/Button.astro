@@ -5,6 +5,8 @@ interface Props {
   type?: 'button' | 'submit' | 'reset';
   class?: string;
   ariaLabel?: string;
+  id?: string;
+  'data-skip-ads-conversion'?: 'true';
 }
 
 const {
@@ -13,6 +15,8 @@ const {
   type = 'button',
   class: extraClass = '',
   ariaLabel,
+  id,
+  'data-skip-ads-conversion': skipAdsConversion,
 } = Astro.props;
 
 // Custom cubic-bezier transitions (no default ease anywhere - soft-skill anti-pattern).
@@ -38,11 +42,11 @@ const variants: Record<string, string> = {
 const cls = `${base} ${variants[variant]} ${extraClass}`;
 ---
 {href ? (
-  <a href={href} class={cls} aria-label={ariaLabel}>
+  <a href={href} id={id} class={cls} aria-label={ariaLabel} data-skip-ads-conversion={skipAdsConversion}>
     <slot />
   </a>
 ) : (
-  <button type={type} class={cls} aria-label={ariaLabel}>
+  <button type={type} id={id} class={cls} aria-label={ariaLabel}>
     <slot />
   </button>
 )}
