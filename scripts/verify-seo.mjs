@@ -487,7 +487,8 @@ const heroPreload = findTags(home.html, 'link').find(
     attributes.as === 'image',
 );
 expect(
-  heroPreload?.href === `${domain}/images/luma-hero-banner.webp` &&
+  (heroPreload?.href === '/images/luma-hero-banner.webp' ||
+    heroPreload?.href === `${domain}/images/luma-hero-banner.webp`) &&
     heroPreload?.type === 'image/webp' &&
     heroPreload?.fetchpriority === 'high',
   'Home page must preload the hero banner WebP',

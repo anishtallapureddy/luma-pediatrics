@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageDecor from '../components/PageDecor.astro';
 import Button from '../components/Button.astro';
+import Picture from '../components/Picture.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
 import { Icon } from 'astro-icon/components';
 import { SITE } from '../site.config';
@@ -125,27 +126,43 @@ const bringList = [
 
   <section id="meet-and-greet" aria-labelledby="meet-and-greet-heading" class="scroll-mt-32 pb-16 md:pb-20 reveal">
     <div class="site-container">
-      <div class="rounded-[var(--radius-card)] bg-[var(--color-muted)] ring-1 ring-inset ring-[var(--color-border-soft)] p-8 md:p-10">
-        <span class="eyebrow">Free Meet &amp; Greet</span>
-        <h2 id="meet-and-greet-heading" class="mt-5 text-3xl md:text-4xl tracking-tight">
-          {SITE.showProviderProfile ? 'Meet Dr. T' : 'Meet our pediatrician'}
-        </h2>
-        <p class="mt-5 text-lg text-[var(--color-foreground)]/85 leading-relaxed">
-          Choosing a pediatrician is an important decision, and we'd love the opportunity to get to know your family!
-        </p>
-        <p class="mt-4 text-[var(--color-foreground)]/85 leading-relaxed">
-          Schedule a complimentary Meet &amp; Greet to visit our clinic, meet {SITE.showProviderProfile ? SITE.provider.shortName : 'our pediatrician'}, ask questions, and see if Luma Pediatrics is the right fit for your family.
-        </p>
-        <p class="mt-4 text-[var(--color-foreground)]/85 leading-relaxed">
-          These visits are free, with no obligation to establish care.
-        </p>
-        <p class="mt-4 text-sm text-[var(--color-foreground)]/80 leading-relaxed">
-          <strong>Please note:</strong> Meet &amp; Greet visits are introductory only and do not include a medical evaluation or treatment.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button href={meetAndGreet.href}>{meetAndGreet.label}</Button>
-          <a href="/meet-and-greet/" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">What to expect at a Meet &amp; Greet</a>
+      <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-center rounded-[var(--radius-card)] bg-[var(--color-muted)] ring-1 ring-inset ring-[var(--color-border-soft)] p-8 md:p-10">
+        <div>
+          <span class="eyebrow">Free Meet &amp; Greet</span>
+          <h2 id="meet-and-greet-heading" class="mt-5 text-3xl md:text-4xl tracking-tight">
+            {SITE.showProviderProfile ? 'Meet Dr. T' : 'Meet our pediatrician'}
+          </h2>
+          <p class="mt-5 text-lg text-[var(--color-foreground)]/85 leading-relaxed">
+            Choosing a pediatrician is an important decision, and we'd love the opportunity to get to know your family!
+          </p>
+          <p class="mt-4 text-[var(--color-foreground)]/85 leading-relaxed">
+            Schedule a complimentary Meet &amp; Greet to visit our clinic, meet {SITE.showProviderProfile ? SITE.provider.shortName : 'our pediatrician'}, ask questions, and see if Luma Pediatrics is the right fit for your family.
+          </p>
+          <p class="mt-4 text-[var(--color-foreground)]/85 leading-relaxed">
+            These visits are free, with no obligation to establish care.
+          </p>
+          <p class="mt-4 text-sm text-[var(--color-foreground)]/80 leading-relaxed">
+            <strong>Please note:</strong> Meet &amp; Greet visits are introductory only and do not include a medical evaluation or treatment.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href={meetAndGreet.href}>{meetAndGreet.label}</Button>
+            <a href="/meet-and-greet/" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">What to expect at a Meet &amp; Greet</a>
+          </div>
         </div>
+
+        <figure class="overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-card)] ring-1 ring-inset ring-[var(--color-border-soft)] shadow-sm">
+          <Picture
+            src="/images/luma-care-team.jpg"
+            alt="Dr. Praveena Tallapureddy and the Luma Pediatrics care team smiling warmly inside our McKinney clinic"
+            width={1600}
+            height={1200}
+            loading="lazy"
+            class="block w-full aspect-[4/3] object-cover"
+          />
+          <figcaption class="px-4 py-3 text-sm text-[var(--color-foreground)]/80">
+            Dr. T and our McKinney care team welcoming your family.
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
