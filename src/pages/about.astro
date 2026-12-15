@@ -173,9 +173,56 @@ const credentialFacts = SITE.provider.quickFacts.filter(
     </div>
   </section>
 
+  {/* Our Team & Community */}
+  <section class="py-14 md:py-18 reveal relative overflow-hidden">
+    <PageDecor variant="minimal" sparkles={6} />
+    <div class="site-container relative z-10">
+      <div class="text-center mx-auto mb-8">
+        <span class="eyebrow">Our Team &amp; Community</span>
+        <h2 class="mt-4 text-3xl md:text-4xl tracking-tight">
+          Warm faces, rooted in McKinney.
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <figure class="photo-trust-card card-lift">
+          <Picture
+            src="/images/luma-care-team.jpg"
+            alt="Dr. Praveena Tallapureddy and the Luma Pediatrics care team smiling together in our McKinney clinic"
+            width={1600}
+            height={1200}
+            loading="lazy"
+          />
+          <figcaption>
+            <h3>Meet our care team</h3>
+            <p>
+              Familiar, friendly faces ready to greet your family, ease little nerves, and make every visit feel calm and unhurried.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-trust-card card-lift">
+          <Picture
+            src="/images/luma-ribbon-cutting.jpg"
+            alt="Dr. Praveena Tallapureddy, family, clinic staff, and McKinney Chamber of Commerce members celebrating the Luma Pediatrics ribbon cutting"
+            width={1600}
+            height={1200}
+            loading="lazy"
+          />
+          <figcaption>
+            <h3>Welcomed by the McKinney community</h3>
+            <p>
+              Celebrating our grand opening outside our Suite 302 clinic with the McKinney Chamber of Commerce, neighbors, and local families.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   {/* Inside Luma office gallery */}
   {SITE.showOfficeGallery && (
-    <section class="py-14 md:py-18 reveal relative overflow-hidden">
+    <section class="py-14 md:py-18 bg-[var(--color-muted)] reveal relative overflow-hidden">
       <PageDecor variant="minimal" sparkles={8} />
       <div class="site-container relative z-10">
         <div class="text-center mx-auto mb-8">
