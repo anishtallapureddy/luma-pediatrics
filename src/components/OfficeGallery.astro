@@ -1,41 +1,65 @@
 ---
 /**
- * Inside Luma - real clinic interior photo gallery on the About page.
+ * Inside Luma - real clinic exterior and interior photo gallery on the About page.
  */
 import Picture from './Picture.astro';
 
 const photos = [
   {
+    src: '/images/luma-clinic-exterior.jpg',
+    alt: 'Sunlit storefront entrance of Luma Pediatrics at 3801 N Central Expy, Suite 302 in McKinney, Texas',
+    width: 1600,
+    height: 1200,
+  },
+  {
+    src: '/images/luma-lobby-logo.jpg',
+    alt: 'Illuminated Luma Pediatrics emblem and wall arch welcoming families inside our McKinney lobby',
+    width: 1600,
+    height: 1200,
+  },
+  {
     src: '/images/inside-luma-1.jpg',
     alt: 'Luma Pediatrics waiting room in McKinney with natural light, colorful flower chandelier, kid-friendly stools, and parent seating',
+    width: 1200,
+    height: 900,
   },
   {
     src: '/images/inside-luma-2.jpg',
     alt: 'Luma Pediatrics reception area with the illuminated logo arch, sage fluted check-in counter, and warm modern lighting',
+    width: 1200,
+    height: 900,
   },
   {
     src: '/images/inside-luma-3.jpg',
     alt: 'Sunlit pediatric exam room at Luma Pediatrics with sage cabinetry, exam table, and seating for children and parents',
+    width: 1200,
+    height: 900,
   },
   {
     src: '/images/inside-luma-4.jpg',
     alt: 'Warm fluted-wood and sage clinical care station leading to private pediatric exam rooms',
+    width: 1200,
+    height: 900,
   },
   {
     src: '/images/inside-luma-5.jpg',
     alt: 'Dr. Praveena Tallapureddy, MD smiling beside the illuminated Luma Pediatrics logo arch in McKinney',
+    width: 1200,
+    height: 900,
   },
   {
     src: '/images/inside-luma-6.jpg',
     alt: 'Family-friendly clinic restroom at Luma Pediatrics featuring a baby changing table, toddler toilet, and accessible amenities',
+    width: 1200,
+    height: 900,
   },
 ];
 ---
 <section class="office-gallery">
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {photos.map(({ src, alt }) => (
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {photos.map(({ src, alt, width, height }) => (
       <figure class="office-gallery-card">
-        <Picture src={src} alt={alt} width={1200} height={900} loading="lazy" />
+        <Picture src={src} alt={alt} width={width} height={height} loading="lazy" />
       </figure>
     ))}
   </div>
