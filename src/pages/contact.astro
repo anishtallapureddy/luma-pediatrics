@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageDecor from '../components/PageDecor.astro';
 import GoogleStoreLocator from '../components/GoogleStoreLocator.astro';
 import Button from '../components/Button.astro';
+import Picture from '../components/Picture.astro';
 import { Icon } from 'astro-icon/components';
 import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
 import { getMedicalScheduling } from '../utils/serviceScheduling';
@@ -207,6 +208,20 @@ const { appointments } = getMedicalScheduling(SITE);
             <Icon name="lucide:map-pin" class="w-4 h-4" stroke-width="2" aria-hidden="true" />
             Get directions
           </a>
+
+          <figure class="mt-6 overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-card)] ring-1 ring-inset ring-[var(--color-border-soft)] shadow-sm">
+            <Picture
+              src="/images/luma-clinic-exterior.jpg"
+              alt="Sunlit storefront entrance of Luma Pediatrics at 3801 N Central Expy, Suite 302 in McKinney, Texas"
+              width={1600}
+              height={1200}
+              loading="lazy"
+              class="block w-full aspect-[16/10] object-cover"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-[var(--color-foreground)]/80">
+              <strong class="font-semibold text-[var(--color-primary)]">Easy to spot from the parking lot:</strong> Look for Building #3, Suite 302 just off US-75.
+            </figcaption>
+          </figure>
         </div>
 
         <div class="contact-map">

@@ -151,6 +151,62 @@ function sanitizeSnapshotValue(value: unknown): unknown {
   return value;
 }
 
+function epaCategoryForAqi(aqi: number): string {
+  if (aqi <= 50) return 'Good';
+  if (aqi <= 100) return 'Moderate';
+  if (aqi <= 150) return 'Unhealthy for Sensitive Groups';
+  if (aqi <= 200) return 'Unhealthy';
+  if (aqi <= 300) return 'Very Unhealthy';
+  return 'Hazardous';
+}
+
+async function fetchOpenMeteoMcKinneyAqi(): Promise<Snapshot['airQuality'] | null> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(
+      'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=33.2353&longitude=-96.6321&current=us_aqi,us_aqi_pm2_5,us_aqi_ozone,us_aqi_pm10&timezone=America%2FChicago',
+      { headers: { 'cache-control': 'no-cache' }, signal: controller.signal },
+    );
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const payload = (await res.json()) as {
+      current?: {
+        time?: string;
+        us_aqi?: number;
+        us_aqi_pm2_5?: number;
+        us_aqi_ozone?: number;
+        us_aqi_pm10?: number;
+      };
+    };
+    const cur = payload.current;
+    if (!cur || typeof cur.us_aqi !== 'number' || !Number.isFinite(cur.us_aqi)) return null;
+
+    const aqi = Math.round(cur.us_aqi);
+    const pollutants: Array<[string, number]> = [
+      ['PM2.5', typeof cur.us_aqi_pm2_5 === 'number' ? cur.us_aqi_pm2_5 : -1],
+      ['Ozone', typeof cur.us_aqi_ozone === 'number' ? cur.us_aqi_ozone : -1],
+      ['PM10', typeof cur.us_aqi_pm10 === 'number' ? cur.us_aqi_pm10 : -1],
+    ];
+    pollutants.sort((a, b) => b[1] - a[1]);
+    const primaryPollutant = pollutants[0][1] >= 0 ? pollutants[0][0] : 'PM2.5';
+    const reportingDate = typeof cur.time === 'string' ? cur.time.slice(0, 10) : new Date().toISOString().slice(0, 10);
+
+    return {
+      currentAqi: aqi,
+      category: epaCategoryForAqi(aqi),
+      primaryPollutant,
+      source: 'Open-Meteo (US EPA AQI)',
+      geography: 'McKinney, TX',
+      reportingDate,
+      lastUpdated: new Date().toISOString(),
+      stale: false,
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function loadSnapshot(): Promise<Snapshot | null> {
   const results = await Promise.allSettled(
     SNAPSHOT_SOURCES.map(async (url) => {
@@ -169,9 +225,19 @@ async function loadSnapshot(): Promise<Snapshot | null> {
   // Pick the freshest snapshot so a stale/frozen mirror can never mask a newer one.
   const freshnessOf = (s: Snapshot) =>
     new Date(s.lastRefreshedAt ?? s.lastUpdated ?? 0).getTime();
-  return snapshots.reduce((freshest, cur) =>
-    freshnessOf(cur) > freshnessOf(freshest) ? cur : freshest,
+  const freshest = snapshots.reduce((best, cur) =>
+    freshnessOf(cur) > freshnessOf(best) ? cur : best,
   );
+
+  // If the upstream AirNow reading is stale, automatically fall back to live keyless US EPA AQI for McKinney.
+  if (freshest.airQuality?.stale) {
+    const liveAqi = await fetchOpenMeteoMcKinneyAqi();
+    if (liveAqi) {
+      return { ...freshest, airQuality: liveAqi };
+    }
+  }
+
+  return freshest;
 }
 
 const data = await loadSnapshot();

@@ -60,7 +60,9 @@ const normalizePath = (value: string) => {
 const canonical = new URL(normalizePath(path), Astro.site).toString();
 const ogImageUrl = new URL(ogImage, Astro.site).toString();
 const preloadImageUrl = preloadImage
-  ? new URL(preloadImage, Astro.site).toString()
+  ? preloadImage.startsWith('/')
+    ? preloadImage
+    : new URL(preloadImage, Astro.site).toString()
   : null;
 const ogImageType = ogImage.endsWith('.png')
   ? 'image/png'
