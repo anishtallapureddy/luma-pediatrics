@@ -7,6 +7,7 @@ import { Icon } from 'astro-icon/components';
 import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
 import { featuredServices as services } from '../data/services';
 import Picture from '../components/Picture.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import { getMedicalScheduling } from '../utils/serviceScheduling';
 const { appointments } = getMedicalScheduling(SITE);
 const appointmentsStartDate = new Date(`${SITE.openingDate}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -252,6 +253,8 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
       </p>
     </div>
   </section>
+
+  <GoogleReviews id="reviews" background="muted" />
 
   <section
     id="plan-ahead"

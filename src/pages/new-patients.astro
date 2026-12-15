@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageDecor from '../components/PageDecor.astro';
 import Button from '../components/Button.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import { Icon } from 'astro-icon/components';
 import { SITE } from '../site.config';
 import { insurancePlans, additionalInsurancePlans, insuranceCoverageNote } from '../data/insurance';
@@ -156,6 +157,8 @@ const bringList = [
       <p class="mt-4 leading-relaxed">For routine preventive care, <a href="/well-child-visits/" class="font-semibold underline underline-offset-4">explore our Well-Child Visits</a>.</p>
     </div>
   </section>
+
+  <GoogleReviews id="parent-reviews" background="default" compact />
 
   <section class="py-16 md:py-20 bg-[var(--color-muted)] reveal relative overflow-hidden">
     <PageDecor variant="minimal" sparkles={8} />
