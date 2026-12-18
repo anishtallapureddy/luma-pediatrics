@@ -4,8 +4,11 @@ import Button from '../components/Button.astro';
 import PageDecor from '../components/PageDecor.astro';
 import { Icon } from 'astro-icon/components';
 import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
+import { getGoogleReviews } from '../data/reviews';
 
 const heb = SITE.kioskLinks.heb;
+const reviewsSnapshot = await getGoogleReviews();
+const featuredReview = reviewsSnapshot.reviews[0];
 
 const highlights = [
   {
@@ -38,6 +41,27 @@ const highlights = [
     external: true,
   },
 ];
+
+const clinicPhotos = [
+  {
+    webp: '/images/luma-care-team.webp',
+    jpg: '/images/luma-care-team.jpg',
+    alt: 'Dr. Praveena Tallapureddy and the Luma Pediatrics care team welcoming McKinney families',
+    caption: 'A warm, welcoming care team that takes time to listen',
+  },
+  {
+    webp: '/images/luma-lobby-logo.webp',
+    jpg: '/images/luma-lobby-logo.jpg',
+    alt: 'Bright, calm waiting room inside Luma Pediatrics in McKinney, TX',
+    caption: 'Bright, calm, kid-friendly waiting room designed for families',
+  },
+  {
+    webp: '/images/luma-clinic-exterior.webp',
+    jpg: '/images/luma-clinic-exterior.jpg',
+    alt: `Exterior entrance of Luma Pediatrics at ${SITE.address.street} in ${SITE.address.city}, ${SITE.address.region}`,
+    caption: `Easy parking at ${SITE.address.street} — 3.5 miles down US-75`,
+  },
+];
 ---
 
 <BaseLayout
@@ -46,7 +70,7 @@ const highlights = [
   description="Your neighborhood pediatrician in McKinney, TX. Same-day appointments, open Saturdays, most insurance accepted, and free Meet & Greet visits."
   noindex={true}
 >
-  <section class="page-hero py-12 md:py-16 relative overflow-hidden">
+  <section class="page-hero py-10 md:py-14 relative overflow-hidden">
     <PageDecor variant="soft" sparkles={10} />
     <div class="site-container relative z-10 text-center fade-up">
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
@@ -55,12 +79,27 @@ const highlights = [
       <h1 class="mt-3 text-3xl md:text-5xl tracking-tight">
         Your Neighborhood Pediatrician
       </h1>
-      <p class="mt-4 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto">
+
+      <div class="mt-3 flex justify-center">
+        <a
+          href={reviewsSnapshot.googleReviewsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-skip-ads-conversion="true"
+          class="inline-flex items-center gap-2 rounded-full bg-[var(--color-card)] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[var(--color-foreground)] ring-1 ring-[var(--color-border-soft)] shadow-xs no-underline hover:ring-[var(--color-primary)]/40 transition"
+        >
+          <span class="inline-flex items-center text-amber-500" aria-hidden="true">★★★★★</span>
+          <span>{reviewsSnapshot.rating.toFixed(1)} on Google</span>
+          <span class="text-[var(--color-muted-foreground)] font-normal">· {reviewsSnapshot.reviewCount} five-star parent reviews</span>
+        </a>
+      </div>
+
+      <p class="mt-4 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto max-w-2xl">
         Thoughtful, unrushed care from newborn days through age 21, just 3.5 miles down US-75.
         Same-day sick visits, Saturday hours, and most major insurance accepted with no membership fee.
       </p>
 
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
         <Button
           href={heb.destinationUrl}
           variant="primary"
@@ -81,7 +120,7 @@ const highlights = [
         </Button>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[var(--color-muted-foreground)]">
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[var(--color-muted-foreground)]">
         <a
           href={SITE.contact.phoneHref}
           data-skip-ads-conversion="true"
@@ -109,7 +148,46 @@ const highlights = [
     </div>
   </section>
 
-  <section class="pb-16 md:pb-20 reveal">
+  <!-- Compact Dr. T Welcome & Trust Card -->
+  <section class="pb-10 md:pb-12 reveal">
+    <div class="site-container">
+      <div class="mx-auto max-w-4xl rounded-[var(--radius-card)] bg-[var(--color-card)] p-5 sm:p-6 ring-1 ring-[var(--color-border-soft)] shadow-xs flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
+        <picture class="shrink-0">
+          <source srcset="/images/trust-checkup.webp" type="image/webp" />
+          <img
+            src="/images/trust-checkup.jpg"
+            alt="Dr. Praveena Tallapureddy warmly caring for a young patient at Luma Pediatrics in McKinney, TX"
+            width="1200"
+            height="1005"
+            loading="eager"
+            decoding="async"
+            class="w-36 h-32 sm:w-44 sm:h-36 rounded-2xl object-cover object-top ring-1 ring-[var(--color-border-soft)]"
+          />
+        </picture>
+        <div class="text-center sm:text-left">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+            Meet Your Pediatrician
+          </p>
+          <h2 class="mt-1 text-xl font-bold text-[var(--color-foreground)]">
+            {SITE.provider.displayName}
+          </h2>
+          <p class="mt-1.5 text-sm text-[var(--color-foreground)]/80 leading-relaxed">
+            Board-certified pediatrician caring for McKinney families since 2022. Every visit is unrushed,
+            with direct access to a doctor who knows your child by name.
+          </p>
+          {featuredReview && (
+            <blockquote class="mt-3 pt-3 border-t border-[var(--color-border-soft)] text-xs sm:text-sm italic text-[var(--color-muted-foreground)]">
+              “The office itself is beautiful, welcoming, and clean, and the staff was friendly and attentive. It is evident that Dr. T genuinely cares for her patients.”
+              <span class="not-italic font-semibold text-[var(--color-foreground)]/80"> — {featuredReview.author} (Google 5★)</span>
+            </blockquote>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights -->
+  <section class="pb-10 md:pb-14 reveal">
     <div class="site-container">
       <div class="grid gap-4 sm:grid-cols-2">
         {highlights.map(({ icon, title, desc, href, linkLabel, external }) => (
@@ -133,6 +211,43 @@ const highlights = [
               <Icon name="lucide:arrow-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
             </span>
           </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Inside Our New McKinney Clinic (3 Lightweight Photos) -->
+  <section class="pb-16 md:pb-20 reveal">
+    <div class="site-container">
+      <div class="text-center mb-6">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-primary)]">
+          Inside Our New Clinic
+        </p>
+        <h2 class="mt-1.5 text-2xl md:text-3xl font-bold tracking-tight text-[var(--color-foreground)]">
+          Bright, Calm &amp; Easy to Find in McKinney
+        </h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {clinicPhotos.map((photo) => (
+          <figure class="overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-card)] ring-1 ring-[var(--color-border-soft)] flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-[var(--color-muted)]">
+              <picture>
+                <source srcset={photo.webp} type="image/webp" />
+                <img
+                  src={photo.jpg}
+                  alt={photo.alt}
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              </picture>
+            </div>
+            <figcaption class="px-4 py-3 text-xs sm:text-sm text-[var(--color-foreground)]/80 leading-snug">
+              {photo.caption}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
