@@ -283,11 +283,11 @@ export const SITE = {
     googleBusiness: '',
     appleMaps: '',
     bingPlaces: '',
-    healthgrades: '',
-    webmd: '',
+    healthgrades: 'https://www.healthgrades.com/physician/dr-praveena-tallapureddy-xylhddm',
+    webmd: 'https://doctor.webmd.com/doctor/praveena-lakireddy-29bcc90e-dec5-11e7-9f4c-005056a225bf-overview',
     doximity: '',
-    yelp: '',
-    usNews: '',
+    yelp: 'https://www.yelp.com/biz/luma-pediatrics-mckinney',
+    usNews: 'https://health.usnews.com/doctors/praveena-tallapureddy-1024685',
   },
 
   /** Professional affiliations / credentials surfaced near the provider bio. */
