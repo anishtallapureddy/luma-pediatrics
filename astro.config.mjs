@@ -8,7 +8,7 @@ import { isIndexedCity } from './src/data/cities.ts';
 import { resolveLaunchState } from './src/site.config.ts';
 
 const cityPagePattern = /\/pediatrician\/([^/]+)\/$/;
-const excludedSitemapPaths = new Set(['/heb/']);
+const excludedSitemapPaths = new Set(['/heb/', '/book/']);
 
 const syncSocialImageAliases = {
   name: 'sync-social-image-aliases',

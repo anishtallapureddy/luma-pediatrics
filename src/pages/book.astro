@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { SITE } from '../site.config';
+import { getMedicalScheduling } from '../utils/serviceScheduling';
+
+const { appointments } = getMedicalScheduling(SITE);
+---
+
+<BaseLayout
+  title="Book a Visit"
+  path="/book/"
+  description="Book an appointment online with Luma Pediatrics in McKinney, TX."
+  noindex={true}
+>
+  <section class="page-hero py-16 md:py-24">
+    <div class="site-container text-center">
+      <h1 class="text-3xl md:text-5xl tracking-tight">Taking you to online booking…</h1>
+      <p class="mt-4 text-base md:text-lg text-[var(--color-foreground)]/80">
+        If the page doesn’t open in a moment, use the button below, or call or text us at
+        <a href={SITE.contact.phoneHref} class="font-semibold">{SITE.contact.phone}</a>.
+      </p>
+      <div class="mt-6 flex justify-center">
+        <Button href={appointments.href} id="book-forward" data-skip-ads-conversion="true">
+          {appointments.label}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { APPOINTMENT_URL } from '../data/bookingChannels';
+    import { dedicatedBookingUrl } from '../utils/bookingSource';
+    import { currentBookingSource } from '../utils/bookingSourceClient';
+
+    const source = currentBookingSource();
+    const link = document.querySelector<HTMLAnchorElement>('#book-forward');
+
+    // The button keeps a planning link while online booking is switched off.
+    if (link && link.origin !== window.location.origin) {
+      const destination = dedicatedBookingUrl(source, 'appointment') ?? APPOINTMENT_URL;
+      let forwarded = false;
+      const forward = () => {
+        if (forwarded) return;
+        forwarded = true;
+        window.location.replace(destination);
+      };
+
+      const { gtag } = window as Window & { gtag?: (...args: unknown[]) => void };
+      if (gtag) {
+        gtag('event', 'appointment_click', {
+          booking_type: 'appointment',
+          booking_source: source,
+          page_path: window.location.pathname,
+          transport_type: 'beacon',
+          event_callback: forward,
+        });
+      }
+      // Blocked or slow analytics must never hold up a family trying to book.
+      window.setTimeout(forward, gtag ? 800 : 0);
+    }
+  </script>
+</BaseLayout>

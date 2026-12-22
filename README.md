@@ -48,6 +48,24 @@ Invalid enabled URLs fail explicitly. This website adds no intake forms,
 clinical-flow tracking, or advertising pixels; patient information belongs in
 the practice-approved Phreesia workflow, not email, SMS, or the updates form.
 
+### Booking links by marketing source
+
+`src/data/bookingChannels.ts` holds one booking destination per source. The
+portal drops UTM tags, so completed bookings can only be counted by source when
+each source has its own portal link. An empty URL uses the shared website link.
+
+| Source | Recognized by |
+| --- | --- |
+| `google_ads` | Google's ad click ID (auto-tagging), or `utm_source=google&utm_medium=cpc` |
+| `google_business_profile` | `utm_source=google_business_profile` |
+| `heb_kiosk` | The `/heb/` page (the printed QR code opens `/heb`) |
+| `website` | Everything else |
+
+The label lasts for the browser tab, and is sent to GA4 as `booking_source` on
+`appointment_click` and `contact_action`. `/book/` forwards straight to booking,
+for listings that need a direct link:
+`https://www.lumapediatrics.com/book/?utm_source=google_business_profile`.
+
 ### Required before publishing the opening announcement
 
 - [ ] Confirm November 30, 2026 is still the approved opening date and the
