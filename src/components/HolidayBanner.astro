@@ -1,0 +1,27 @@
+---
+import { resolveNowMs } from '../site.config';
+import { getHolidayNotice } from '../utils/holidayHours';
+
+const notice = getHolidayNotice(resolveNowMs());
+---
+
+{notice && (
+  <div
+    role="region"
+    aria-label="Holiday hours"
+    data-holiday-banner
+    data-ends-at={notice.endsAtMs}
+    class="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+  >
+    <p class="site-container m-0 py-2.5 text-center text-sm sm:text-base">
+      <strong>Holiday hours:</strong> {notice.text}{' '}
+      <a href="/after-hours/" class="font-semibold underline underline-offset-2" style="color: inherit">Need help while we’re closed?</a>
+    </p>
+  </div>
+  <script is:inline>
+    (function () {
+      var banner = document.querySelector('[data-holiday-banner]');
+      if (banner && Date.now() >= Number(banner.getAttribute('data-ends-at'))) banner.hidden = true;
+    })();
+  </script>
+)}
