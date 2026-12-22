@@ -2,6 +2,7 @@
  * Single source of truth for site-wide content.
  * Edit values here → they propagate everywhere.
  */
+import { APPOINTMENT_URL, MEET_AND_GREET_URL } from './data/bookingChannels.ts';
 
 const OPENING_DATE = '2026-11-30';
 const OPENING_WINDOW = new Date(`${OPENING_DATE}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -51,8 +52,6 @@ export function resolveLaunchState(
 }
 
 const LAUNCH_STATE = resolveLaunchState();
-const PHREESIA_URL = 'https://phreesia.me/LumaPediatricsSelfScheduling';
-const MEET_AND_GREET_URL = 'https://phreesia.me/LumaPediatricsMeetandGreet';
 
 export const SITE = {
   name: 'Luma Pediatrics',
@@ -72,21 +71,21 @@ export const SITE = {
   appointmentScheduling: {
     /** Approved shared portal: newborn, behavioral, sick, and well-child checks. */
     enabled: true,
-    url: PHREESIA_URL,
+    url: APPOINTMENT_URL,
     /** Shows "Appointments available beginning {openingDate}" before opening; automatically hides on opening day. */
     showStartNote: LAUNCH_STATE.showStartNote,
   },
   newbornScheduling: {
     /** Explicit manual activation; appointment dates must be checked before publishing. */
     enabled: true,
-    url: PHREESIA_URL,
+    url: APPOINTMENT_URL,
     /** Informational target, never an automatic activation date. */
     plannedLaunchDate: '2026-11-16',
   },
   wellChildScheduling: {
     /** The practice confirmed that the shared portal supports well-child visits too. */
     enabled: true,
-    url: PHREESIA_URL,
+    url: APPOINTMENT_URL,
     plannedLaunchDate: '2026-11-16',
   },
   meetAndGreetScheduling: {
@@ -102,10 +101,10 @@ export const SITE = {
       campaign: 'heb_kiosk',
       /**
        * Permanent QR destination for the H-E-B kiosk (www.lumapediatrics.com/heb).
-       * Swap these URLs if Phreesia provides a dedicated scheduling link or custom
-       * referral parameter (e.g., referral_source=HEB_KIOSK) without reprinting QR codes.
+       * The printed QR never changes: add the dedicated portal links under heb_kiosk in
+       * src/data/bookingChannels.ts and these buttons switch over automatically.
        */
-      destinationUrl: `${PHREESIA_URL}?utm_source=heb_kiosk&utm_medium=qr&utm_campaign=heb_kiosk`,
+      destinationUrl: `${APPOINTMENT_URL}?utm_source=heb_kiosk&utm_medium=qr&utm_campaign=heb_kiosk`,
       meetAndGreetUrl: `${MEET_AND_GREET_URL}?utm_source=heb_kiosk&utm_medium=qr&utm_campaign=heb_kiosk`,
       /**
        * Optional anonymous server-side scan counter endpoint (e.g., Cloudflare Worker or

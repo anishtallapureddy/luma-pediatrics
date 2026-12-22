@@ -1405,6 +1405,11 @@ expect(
   '/heb/ must link to the approved self-scheduling and Meet & Greet portals with heb_kiosk UTM parameters',
 );
 
+const bookPage = pages.find((page) => page.canonical === `${domain}/book/`);
+expect(bookPage?.noindex && !sitemapUrls.has(`${domain}/book/`), '/book/ forwarding page must exist and stay out of search');
+expect(bookPage.html.includes(`href="${approvedBookingUrl}"`), '/book/ must offer a working booking link without JavaScript');
+expect(home.html.includes("'data-booking-source'"), 'Booking clicks must report their marketing source');
+
 const contactHtml = readFileSync(join(dist, 'contact', 'index.html'), 'utf8');
 const contactText = normalizedText(contactHtml);
 const contactSource = readFileSync(

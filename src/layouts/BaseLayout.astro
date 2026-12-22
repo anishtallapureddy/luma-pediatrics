@@ -340,9 +340,11 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
             if (!element || typeof window.gtag !== 'function') return;
 
             var href = element.getAttribute('href') || '';
-            if (href.indexOf('phreesia.me/') !== -1) {
+            var bookingType = element.getAttribute('data-booking-type');
+            if (bookingType || href.indexOf('phreesia.me/') !== -1) {
               window.gtag('event', 'appointment_click', {
-                booking_type: /meetandgreet/i.test(href) ? 'meet_and_greet' : 'appointment',
+                booking_type: bookingType || (/meetandgreet/i.test(href) ? 'meet_and_greet' : 'appointment'),
+                booking_source: document.documentElement.getAttribute('data-booking-source') || 'website',
                 page_path: window.location.pathname,
               });
               if (element.getAttribute('data-skip-ads-conversion') !== 'true') {
@@ -360,6 +362,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
             if (!contactMethod) return;
             window.gtag('event', 'contact_action', {
               contact_method: contactMethod,
+              booking_source: document.documentElement.getAttribute('data-booking-source') || 'website',
               page_path: window.location.pathname,
             });
             if (
@@ -381,6 +384,11 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length
     </main>
     <Footer />
     <MobileCTABar />
+
+    <script>
+      import { applyBookingSource } from '../utils/bookingSourceClient';
+      applyBookingSource();
+    </script>
 
     {(!SITE.isOpen || !SITE.afterHours.onCallActive) && (
       <script
