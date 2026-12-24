@@ -306,6 +306,7 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
   expect(clinic.address?.postalCode === '75071', `${fileLabel}: clinic ZIP does not match`);
   expect(clinic.isAcceptingNewPatients === true, `${fileLabel}: new-patient booking status is missing`);
   expect(physician.name === contract.physicianName, `${fileLabel}: physician schema name is not plain text`);
+  expect(physician.identifier?.value === '1639599814', `${fileLabel}: physician NPI does not match`);
   expect(
     physician.honorificPrefix === contract.physicianHonorificPrefix &&
       physician.honorificSuffix === contract.physicianHonorificSuffix,
@@ -313,7 +314,7 @@ for (const file of walk(dist).filter((path) => extname(path) === '.html')) {
   );
   expect(
     Array.isArray(clinic.sameAs) &&
-      clinic.sameAs.some((url) => url.includes('query_place_id=ChIJay82ghcTTIYRfMrdtqknRvU')),
+      clinic.sameAs.some((url) => url.includes('query_place_id=ChIJM9fRuBETTIYRi7h8kcsE7UM')),
     `${fileLabel}: exact Google Business Place-ID URL is missing from sameAs`,
   );
   for (const profile of [
@@ -621,7 +622,7 @@ expect(
 );
 expect(
   !home.html.includes('aria-label="Learn more about Newborn Rounds at BSW McKinney"'),
-  'Conditional hospital rounds must not occupy the homepage service preview',
+  'Hospital rounds belong within Newborn Care, not as a separate homepage preview',
 );
 expect(
   !homeText.includes('We typically respond within one business day'),
@@ -958,8 +959,10 @@ for (const value of [
   'For Non-Urgent Questions',
   'Portal messages are not monitored for emergencies.',
   'For Urgent Medical Concerns',
-  'to reach our on-call physician.',
-  `An after-hours consultation fee of up to ${SITE.afterHours.consultationFee} may apply depending on your insurance plan.`,
+  'Pediatric nurse advice line',
+  'Symptom checker',
+  'On-call physician',
+  'A $50 charge may apply.',
   'Additional After-Hours Resources',
   "Children's Health Symptom Checker",
   "Children's Health 24/7 Community Nurse Line",
@@ -1751,7 +1754,8 @@ expect(servicesHtml.includes('href="/after-hours/"'), 'Services page must make a
 const faqPage = pages.find((page) => page.canonical === `${domain}/faq/`);
 for (const [slug, path] of Object.entries(dedicatedServicePaths)) {
   expect(newPatientsPage.html.includes(`href="${path}"`), `New Patients must link to ${path}`);
-  const faqTarget = slug === 'free-meet-and-greet' ? '/new-patients/#meet-and-greet' : path;
+  const faqTarget = slug === 'free-meet-and-greet' ? '/new-patients/#meet-and-greet'
+    : slug === 'newborn-care' ? '/newborn-care/#hospital-care' : path;
   expect(faqPage.html.includes(`href="${faqTarget}"`), `FAQ must link to ${faqTarget}`);
 }
 const newbornArticle = articlePages.find((page) => page.canonical.endsWith('/newborn-first-week/'));
@@ -1937,8 +1941,8 @@ expect(
 );
 expect(
   renderedFaqs.find(({ question }) => question === 'Does Luma see newborns in the hospital?')
-    ?.answer.includes('subject to hospital assignment, privileges, and final arrangements'),
-  'Hospital newborn FAQ must preserve the hospital-arrangement conditions',
+    ?.answer.includes('do not include attending the delivery'),
+  'Hospital newborn FAQ must not imply delivery attendance',
 );
 expect(
   findTags(home.html, 'a').some((attributes) => attributes.href === '/new-patients/#insurance'),

@@ -142,6 +142,8 @@ export const SITE = {
   provider: {
     name: 'Praveena Tallapureddy, M.D., F.A.A.P.',
     schemaName: 'Praveena Tallapureddy',
+    /** Individual NPI; the practice's own NPI is `organizationNpi`. */
+    npi: '1639599814',
     honorificPrefix: 'Dr.',
     honorificSuffix: 'M.D., F.A.A.P.',
     /** Visible heading form on the About page ("Meet {displayName}"). */
@@ -270,7 +272,8 @@ export const SITE = {
   geo: {
     latitude: 33.2354224,
     longitude: -96.6322071,
-    googlePlaceId: 'ChIJay82ghcTTIYRfMrdtqknRvU',
+    /** The Luma Pediatrics Google Business Profile, not the building's bare street address. */
+    googlePlaceId: 'ChIJM9fRuBETTIYRi7h8kcsE7UM',
   },
 
   /** External profiles for sameAs structured data (add as they go live). */
@@ -305,7 +308,12 @@ export const SITE = {
   afterHours: {
     onCallActive: LAUNCH_STATE.onCallActive,
     patientPortalUrl: 'https://patient.athenahealth.com/35852-1/',
-    consultationFee: '$50',
+    /** Matches the office phone menu callers hear when the clinic is closed. */
+    phoneMenu: [
+      { option: 1, name: 'Pediatric nurse advice line', detail: 'Talk with a nurse about your child’s symptoms.' },
+      { option: 2, name: 'Symptom checker', detail: 'Get guidance on common childhood symptoms.' },
+      { option: 3, name: 'On-call physician', detail: 'For urgent concerns that can’t wait until we reopen. A $50 charge may apply.' },
+    ],
     symptomChecker: {
       name: "Children's Health Symptom Checker",
       url: 'https://www.childrens.com/specialties-services/symptom-checker',

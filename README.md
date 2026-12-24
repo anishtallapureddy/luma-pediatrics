@@ -105,10 +105,9 @@ Before replacing it with scheduling, confirm the clinic is open and approve a
 dedicated, capacity-controlled **nonclinical** workflow, attendee policy, and
 visit arrangements. Do not route it to a generic medical appointment type.
 
-**Physician approval before publication:** review the new clinical copy and the
-hospital-rounding section, including assignment, privileges, and final Baylor
-Scott & White McKinney arrangements. No delivery attendance or universal hospital
-coverage is promised.
+**Hospital rounding:** Dr. Tallapureddy confirmed on December 23, 2026 that she is
+actively rounding on newborns at Baylor Scott & White McKinney. No delivery
+attendance is promised. Review new clinical copy with her before publication.
 Review the complete vaccine reference, including the corrected Hib timing at
 12–15 months and planned product choices. The Hib source-check date is not
 clinical approval; any future physician-review attribution must reflect an
@@ -158,6 +157,7 @@ canonical NAP/status contract is:
 - Luma Pediatrics
 - Legal entity: Luma Physician Group PLLC
 - Organization NPI: 1689504292
+- Dr. Tallapureddy's individual NPI: 1639599814
 - 3801 N Central Expy, Suite 302, McKinney, TX 75071
 - (469) 200-1151
 - https://www.lumapediatrics.com/
@@ -285,7 +285,7 @@ until actual clinic photographs are provided.
 
 Clinical service lists lead with well-child, sick, newborn, vaccine, behavioral,
 and teen care, followed by physicals and telehealth. Meet & Greet is a separate
-nonclinical invitation; conditional hospital-rounding information stays within
+nonclinical invitation; hospital-rounding information stays within
 Newborn Care. Preserve both older Services deep-link anchors.
 
 The fever guide's `blog-fever-care` cover is a warm-toned crop of the existing

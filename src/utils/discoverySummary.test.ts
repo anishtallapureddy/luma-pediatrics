@@ -37,7 +37,7 @@ test('clinical discovery groups hospital information under newborn care and keep
   assert(planned.indexOf('[Well-Child Visits]') < planned.indexOf('[Same-Day Sick Visits]'));
   assert(planned.indexOf('[Same-Day Sick Visits]') < planned.indexOf('[Newborn Care]'));
   assert.match(planned, /\[Newborn Care\][^\n]+\n  - \[Newborn Rounds at BSW McKinney\]/);
-  assert(planned.includes('subject to assignment, privileges, and final hospital arrangements'));
+  assert(planned.includes('actively rounding on newborns at Baylor Scott & White Medical Center in McKinney'));
   assert(!planned.includes('[Free Meet & Greet]'));
   assert(text.includes('**Meet & Greet:** A free, no-obligation introduction'));
   assert(text.includes(`Schedule a free Meet & Greet from the [New Patients page](${SITE.domain}/new-patients/#meet-and-greet)`));

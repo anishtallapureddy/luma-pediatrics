@@ -198,6 +198,10 @@ const { appointments } = getMedicalScheduling(SITE);
             </dl>
           </div>
 
+          <p class="mt-5 text-sm text-[var(--color-foreground)]/80 leading-relaxed">
+            <strong>For insurance and referrals:</strong> Practice NPI {SITE.organizationNpi}{SITE.showProviderProfile && ` · ${SITE.provider.shortName} NPI ${SITE.provider.npi}`}
+          </p>
+
           <a
             href={GOOGLE_DIRECTIONS_URL}
             target="_blank"

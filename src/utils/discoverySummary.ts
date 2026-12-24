@@ -18,6 +18,7 @@ interface DiscoverySite {
     name: string;
     familiarName: string;
     role: string;
+    npi: string;
     quickFacts: ReadonlyArray<{ label: string; value: string }>;
   };
   address: {
@@ -48,10 +49,10 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     ['About', '/about/', 'Practice approach and approved provider information.'],
     ['Services', '/services/', 'Complete pediatric services overview.'],
     ['Free Meet & Greet', '/meet-and-greet/', 'Complimentary, nonclinical introductions; schedule from the New Patients page.'],
-    ['Newborn Care', '/newborn-care/', 'Newborn office visits and hospital-arrangement information.'],
+    ['Newborn Care', '/newborn-care/', 'Newborn office visits, hospital rounds at Baylor Scott & White McKinney, and how to choose Luma before delivery.'],
     ['Well-Child Visits', '/well-child-visits/', 'Preventive pediatric care and visit preparation.'],
     ['New Patients', '/new-patients/', 'Onboarding, insurance and approved scheduling information.'],
-    ['After-Hours Care', '/after-hours/', 'Patient Portal, on-call physician, nurse line, symptom checker, and 911 guidance.'],
+    ['After-Hours Care', '/after-hours/', 'After-hours phone options, Patient Portal, and 911 guidance.'],
     ['FAQ', '/faq/', site.isOpen ? 'Answers about the practice, visits, insurance, and scheduling.' : 'Answers about the practice, visits and pre-opening availability.'],
     ['Parent Resources', '/resources/', 'Parent guides and educational tools.'],
     ['Parent Guides / Blog', '/blog/', 'Published pediatric articles.'],
@@ -80,6 +81,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     '- **Type:** Independent, physician-led pediatric primary care',
     ...(site.showProviderProfile ? [
       `- **Provider:** ${site.provider.name} (${site.provider.familiarName}), ${site.provider.role}`,
+      `- **Provider NPI:** ${site.provider.npi}`,
       ...(languages ? [`- **Languages:** ${languages.value}`] : []),
     ] : []),
     `- **Address:** ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
@@ -106,7 +108,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     `- **Meet & Greet:** A free, no-obligation introduction to visit the clinic and meet the pediatrician. It is introductory only, does not include a medical evaluation or treatment, and does not establish a physician-patient relationship. ${meetAndGreet.enabled
       ? `Schedule a free Meet & Greet from the [New Patients page](${link('/new-patients/#meet-and-greet')}).`
       : `Meet & Greet appointments are not available yet; [ask about arrangements](${link('/contact/')}).`}`,
-    `- **After hours:** See [After-Hours Care](${link('/after-hours/')}) for ${site.afterHours?.patientPortalUrl ? `[Patient Portal](${site.afterHours.patientPortalUrl})` : 'Patient Portal'} messages, the on-call physician line, the Children's Health nurse line and symptom checker, and 911 guidance.`,
+    `- **After hours:** See [After-Hours Care](${link('/after-hours/')}) for ${site.afterHours?.patientPortalUrl ? `[Patient Portal](${site.afterHours.patientPortalUrl})` : 'Patient Portal'} messages and 911 guidance, or call ${site.contact.phone} for the pediatric nurse advice line (option 1), symptom checker (option 2), or on-call physician (option 3; a $50 charge may apply).`,
     '- **Current medical concerns:** Contact your child\'s current healthcare provider. For a medical emergency, call 911 or go to the nearest emergency room.',
     '- **Privacy:** Website inquiries are for general questions, not patient intake. Do not submit protected medical information.',
     '',
