@@ -41,6 +41,7 @@ export const insurancePlans = [
 export const additionalInsurancePlans = [
   'Curative',
   'Coventry / First Health (PPO)',
+  'HealthSmart (PPO)',
   'PHCS / MultiPlan (PPO)',
   'USA Health Network (PPO)',
   '6 Degrees – Fort Worth Firefighters',

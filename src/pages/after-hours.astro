@@ -5,13 +5,13 @@ import Button from '../components/Button.astro';
 import { Icon } from 'astro-icon/components';
 import { SITE } from '../site.config';
 
-const { onCallActive, patientPortalUrl, consultationFee, symptomChecker, nurseLine } = SITE.afterHours;
+const { onCallActive, patientPortalUrl, phoneMenu, symptomChecker, nurseLine } = SITE.afterHours;
 const cardClass = 'rounded-[var(--radius-card)] bg-[var(--color-card)] ring-1 ring-[var(--color-border-soft)] p-7 md:p-8';
 const linkClass = 'font-semibold text-[var(--color-primary)] underline underline-offset-4';
 ---
 <BaseLayout
   title="After-Hours Pediatric Care Help | Luma Pediatrics"
-  description="What to do when Luma Pediatrics is closed: Patient Portal messages, our on-call physician, Children's Health nurse line and symptom checker, and 911."
+  description="When Luma Pediatrics is closed, call (469) 200-1151 for the pediatric nurse advice line, symptom checker, or on-call physician. For emergencies, call 911."
   path="/after-hours/"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -64,13 +64,23 @@ const linkClass = 'font-semibold text-[var(--color-primary)] underline underline
           <h2 id="urgent-heading" class="text-2xl md:text-3xl tracking-tight text-[var(--color-foreground)]">For Urgent Medical Concerns</h2>
         </div>
         <p class="mt-4 text-[var(--color-foreground)]/85 leading-relaxed">
-          If your child has an urgent medical concern that cannot wait until regular office hours, please call{' '}
+          If your child has a concern that cannot wait until regular office hours, call{' '}
           <a href={SITE.contact.phoneHref} class={linkClass}>Luma Pediatrics at {SITE.contact.phone}</a>{' '}
-          to reach our on-call physician.
+          and choose one of these options:
         </p>
-        <p class="mt-4 text-sm text-[var(--color-foreground)]/80 leading-relaxed">
-          An after-hours consultation fee of up to {consultationFee} may apply depending on your insurance plan.
-        </p>
+        <ol class="mt-5 list-none space-y-3 p-0">
+          {phoneMenu.map(({ option, name, detail }) => (
+            <li class="flex items-start gap-4 rounded-2xl bg-[var(--color-muted)] p-4">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-lg font-bold text-[var(--color-primary-foreground)]">
+                <span class="sr-only">Option </span>{option}
+              </span>
+              <span>
+                <strong class="block text-[var(--color-foreground)]">{name}</strong>
+                <span class="text-[var(--color-foreground)]/85 leading-relaxed">{detail}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </article>
 
       <section id="resources" aria-labelledby="resources-heading" class="scroll-mt-32 pt-4">

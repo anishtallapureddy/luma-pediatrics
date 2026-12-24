@@ -29,8 +29,8 @@ const newbornHospitalCare: NonNullable<ServiceItem['relatedCare']> = {
   slug: 'newborn-rounds-bsw-mckinney',
   title: 'Newborn Rounds at BSW McKinney',
   full:
-    'Newborn hospital rounds at Baylor Scott & White Medical Center in McKinney are subject to assignment, privileges, and final hospital arrangements. Hospital care is separate from routine newborn office visits.',
-  nextStep: { href: '/newborn-care/#hospital-care', label: 'Read about hospital newborn care' },
+    'We are actively rounding on newborns at Baylor Scott & White Medical Center in McKinney. Tell your hospital team that Luma is your baby’s pediatrician, then schedule the first office visit before you go home.',
+  nextStep: { href: '/newborn-care/#hospital-care', label: 'How to choose us at the hospital' },
 };
 
 export const services: ServiceItem[] = [
@@ -62,7 +62,7 @@ export const services: ServiceItem[] = [
     icon: 'lucide:baby',
     title: 'Newborn Care',
     short:
-      'Early checkups, feeding guidance, growth and weight monitoring, and support for new parents.',
+      'Hospital rounds at Baylor Scott & White McKinney, early checkups, feeding guidance, and support for new parents.',
     full:
       'Newborn visits focus on feeding, growth, weight monitoring, jaundice, and the questions that come with your baby’s earliest days. Learn about our approach and what to expect at a first visit.',
     nextStep: { href: '/newborn-care/', label: 'Explore Newborn Care' },

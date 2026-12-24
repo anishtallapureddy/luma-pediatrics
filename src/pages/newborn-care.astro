@@ -13,7 +13,7 @@ const physician = SITE.showProviderProfile
   : 'our pediatrician';
 const faqs = [
   { q: 'When should my newborn see a pediatrician after leaving the hospital?', a: "Follow the timing recommended by your baby's discharge team. The first visit should be arranged soon after discharge, with timing based on feeding, weight, bilirubin results, and other needs." },
-  { q: 'Can I choose Luma Pediatrics before my baby is born?', a: "Yes. Many families choose a pediatrician during pregnancy. Let your delivery and discharge teams know, and book your baby's first visit to match the recommended follow-up timing." },
+  { q: 'Can I choose Luma Pediatrics before my baby is born?', a: "Yes. Many families choose a pediatrician during pregnancy. Tell your OB and hospital team that Luma is your baby's pediatrician, and book your baby's first visit to match the recommended follow-up timing." },
   { q: "What should I bring to my newborn's first visit?", a: 'Bring hospital discharge paperwork, a parent or guardian photo ID, insurance information, any available vaccination or screening records, and your questions about feeding, weight, sleep, or other concerns.' },
   { q: 'Can we discuss breastfeeding, formula feeding, and weight gain?', a: "Yes. Newborn office care includes discussion of feeding and weight changes, with assessment and follow-up based on your baby's needs. Additional feeding support or referral may be recommended when needed." },
   { q: 'Does my baby need follow-up for jaundice?', a: "Follow your discharge team's bilirubin-testing and follow-up plan. Some babies need earlier or additional checks based on their results and feeding. If you are concerned about jaundice or feeding, contact your baby's pediatrician right away rather than waiting for a scheduled visit." },
@@ -30,13 +30,13 @@ const topics = [
 <ServicePageLayout
   title="Newborn Pediatric Care in McKinney, TX | Luma Pediatrics"
   description={SITE.isOpen
-    ? `Newborn care in McKinney with ${physician}. Learn about first visits${primary.enabled ? ' and book online' : ''}.`
+    ? `Newborn care in McKinney with ${physician}, in our office and at Baylor Scott & White McKinney. Learn about first visits${primary.enabled ? ' and book online' : ''}.`
     : `Newborn care in McKinney with ${physician} begins ${SITE.openingWindow}. Learn about first visits${primary.enabled ? ' and book online' : ''}.`}
   path="/newborn-care/"
   eyebrow="Newborn Care"
   heading="Newborn Pediatric Care in McKinney, TX"
   intro={SITE.isOpen
-    ? `Your baby's first days bring questions about feeding, weight, and what is normal. Newborn care with ${physician} in McKinney helps you understand your baby's needs and next steps.`
+    ? `Your baby's first days bring questions about feeding, weight, and what is normal. Newborn care with ${physician} is available at Baylor Scott & White McKinney and in our office, so your baby can keep the same pediatrician.`
     : `Your baby's first days bring questions about feeding, weight, and what is normal. Newborn care with ${physician} begins when Luma opens ${SITE.openingWindow}, helping you understand your baby's needs and next steps.`}
   primary={primary}
 >
@@ -67,6 +67,28 @@ const topics = [
         )}
         Do not delay recommended newborn care.
       </p>
+    </div>
+  </section>
+
+  <section id="hospital-care" class="scroll-mt-32">
+    <div class="site-container">
+      <h2>We See Newborns at Baylor Scott &amp; White McKinney</h2>
+      <p class="service-copy mt-5">{physician} is actively rounding on newborns at Baylor Scott &amp; White Medical Center in McKinney. If you are delivering there, your baby can meet their pediatrician in the hospital and continue with the same doctor in our office.</p>
+      <h3 class="mt-8">How to Choose {SITE.showProviderProfile ? SITE.provider.shortName : 'Luma Pediatrics'} for Your Baby</h3>
+      <ol class="hospital-steps">
+        <li><strong>Before delivery:</strong> Tell your OB, and list {physician} at Luma Pediatrics as your baby's pediatrician on your hospital pre-registration forms.</li>
+        <li><strong>When you arrive at the hospital:</strong> Tell your labor and delivery nurse that {physician} is your baby's pediatrician. After your baby is born, confirm it with your postpartum or nursery nurse.</li>
+        <li><strong>Before you go home:</strong> Schedule your baby's first office visit {primary.enabled ? <><a href={primary.href}>online</a>, or call or text</> : 'by calling or texting'} <a href={SITE.contact.phoneHref}>{SITE.contact.phone}</a>. Ask your discharge team how soon your baby should be seen, and bring the discharge paperwork.</li>
+      </ol>
+      <div class="service-card mt-6">
+        <h3>What to Tell the Hospital</h3>
+        <p>
+          <strong>Baby's pediatrician:</strong> {physician}<br />
+          <strong>Practice:</strong> {SITE.name}, {SITE.address.city}<br />
+          <strong>Phone:</strong> {SITE.contact.phone}
+        </p>
+      </div>
+      <p class="service-copy mt-6">Hospital rounds take place after birth and are separate from your baby's office visits. They do not include attending the delivery. Delivering at another hospital? The team there will care for your baby during your stay, and you can still choose Luma for the first office visit.</p>
     </div>
   </section>
 
@@ -107,16 +129,6 @@ const topics = [
     </div>
   </section>
 
-  <!-- Physician approval required before publication: confirm hospital name, privileges, assignment, and rounding arrangements. -->
-  <section id="hospital-care" class="scroll-mt-32">
-    <div class="site-container">
-      <h2>Hospital Newborn Care Is Separate</h2>
-      <p class="service-copy mt-5">Newborn rounds at Baylor Scott &amp; White Medical Center in McKinney are subject to hospital assignment, privileges, and final arrangements.</p>
-      <p class="service-copy mt-4">This does not mean our pediatrician will attend every delivery or see every newborn at that hospital. Your hospital team will explain who is caring for your baby and help arrange discharge follow-up. Routine newborn office visits are a separate part of care.</p>
-      <a href="#first-visits" class="service-link mt-3">See newborn office visits</a>
-    </div>
-  </section>
-
   <ServiceFaq items={faqs} />
 
   <section class="service-final">
@@ -137,3 +149,9 @@ const topics = [
     </div>
   </section>
 </ServicePageLayout>
+
+<style>
+  .hospital-steps { list-style: decimal; padding-left: 1.25rem; margin-top: 1rem; }
+  .hospital-steps a { font-weight: 600; text-decoration: underline; text-underline-offset: .25rem; }
+  .hospital-steps li { padding-left: .25rem; margin-top: .75rem; line-height: 1.75; }
+</style>

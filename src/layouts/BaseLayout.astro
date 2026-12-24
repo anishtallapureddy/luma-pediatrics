@@ -160,6 +160,7 @@ const physicianSchema = SITE.showProviderProfile
       name: SITE.provider.schemaName,
       honorificPrefix: SITE.provider.honorificPrefix,
       honorificSuffix: SITE.provider.honorificSuffix,
+      identifier: { '@type': 'PropertyValue', propertyID: 'NPI', value: SITE.provider.npi },
       url: `${SITE.domain}/about/`,
       disambiguatingDescription: `Board-certified pediatrician and founder of ${SITE.name} in McKinney, Texas.`,
       image: new URL('/images/provider-headshot.jpg', SITE.domain).toString(),

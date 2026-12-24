@@ -69,7 +69,7 @@ export const CITIES: CityPage[] = [
       'Prosper families can find Luma Pediatrics just down 380 in McKinney, with newborn and primary pediatric care in one place.',
     landmarks: ['Windsong Ranch', 'Light Farms', 'Prosper ISD schools', 'Gates of Prosper'],
     whyLuma:
-      'For Prosper families delivering at Baylor Scott & White Medical Center in McKinney, Luma offers outpatient newborn follow-up, with hospital rounds subject to hospital arrangements.',
+      'For Prosper families delivering at Baylor Scott & White Medical Center in McKinney, Luma rounds on newborns in the hospital and continues their care in our office.',
   },
   {
     slug: 'melissa',
