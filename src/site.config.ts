@@ -310,8 +310,8 @@ export const SITE = {
     patientPortalUrl: 'https://patient.athenahealth.com/35852-1/',
     /** Matches the office phone menu callers hear when the clinic is closed. */
     phoneMenu: [
-      { option: 1, name: 'Resources and symptom checker', detail: 'Get guidance on common childhood symptoms.' },
-      { option: 2, name: 'Nurse triage', detail: 'Talk with a nurse about your child’s symptoms.' },
+      { option: 1, name: 'After-hours resources and Symptom Checker', detail: 'Get guidance on common childhood symptoms.' },
+      { option: 2, name: "Children's Health 24/7 Nurse Line", detail: 'Speak with a nurse who can help direct you to the right place for care.' },
       { option: 3, name: 'On-call physician', detail: 'For urgent concerns that can’t wait until we reopen. A $50 charge may apply.' },
     ],
     symptomChecker: {
