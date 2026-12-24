@@ -108,7 +108,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     `- **Meet & Greet:** A free, no-obligation introduction to visit the clinic and meet the pediatrician. It is introductory only, does not include a medical evaluation or treatment, and does not establish a physician-patient relationship. ${meetAndGreet.enabled
       ? `Schedule a free Meet & Greet from the [New Patients page](${link('/new-patients/#meet-and-greet')}).`
       : `Meet & Greet appointments are not available yet; [ask about arrangements](${link('/contact/')}).`}`,
-    `- **After hours:** See [After-Hours Care](${link('/after-hours/')}) for ${site.afterHours?.patientPortalUrl ? `[Patient Portal](${site.afterHours.patientPortalUrl})` : 'Patient Portal'} messages and 911 guidance, or call ${site.contact.phone} for the pediatric nurse advice line (option 1), symptom checker (option 2), or on-call physician (option 3; a $50 charge may apply).`,
+    `- **After hours:** See [After-Hours Care](${link('/after-hours/')}) for ${site.afterHours?.patientPortalUrl ? `[Patient Portal](${site.afterHours.patientPortalUrl})` : 'Patient Portal'} messages and 911 guidance, or call ${site.contact.phone} for resources and the symptom checker (option 1), nurse triage (option 2), or the on-call physician (option 3; a $50 charge may apply).`,
     '- **Current medical concerns:** Contact your child\'s current healthcare provider. For a medical emergency, call 911 or go to the nearest emergency room.',
     '- **Privacy:** Website inquiries are for general questions, not patient intake. Do not submit protected medical information.',
     '',
