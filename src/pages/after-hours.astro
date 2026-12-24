@@ -77,38 +77,23 @@ const linkClass = 'font-semibold text-[var(--color-primary)] underline underline
               <span>
                 <strong class="block text-[var(--color-foreground)]">{name}</strong>
                 <span class="text-[var(--color-foreground)]/85 leading-relaxed">{detail}</span>
+                {option === 1 && (
+                  <a href={symptomChecker.url} target="_blank" rel="noopener noreferrer" class:list={[linkClass, 'mt-1 flex min-h-11 w-fit items-center gap-1.5']}>
+                    Open the Symptom Checker online
+                    <Icon name="lucide:arrow-up-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
+                    <span class="sr-only">(opens Children's Health website in a new tab)</span>
+                  </a>
+                )}
+                {option === 2 && (
+                  <a href={nurseLine.phoneHref} class:list={[linkClass, 'mt-1 flex min-h-11 w-fit items-center']}>
+                    Or call directly: {nurseLine.phone}
+                  </a>
+                )}
               </span>
             </li>
           ))}
         </ol>
       </article>
-
-      <section id="resources" aria-labelledby="resources-heading" class="scroll-mt-32 pt-4">
-        <h2 id="resources-heading" class="text-2xl md:text-3xl tracking-tight">Additional After-Hours Resources</h2>
-        <div class="mt-5 grid gap-6 md:grid-cols-2">
-          <article class={cardClass}>
-            <Icon name="lucide:stethoscope" class="w-6 h-6 text-[var(--color-primary)]" stroke-width="1.6" aria-hidden="true" />
-            <h3 class="mt-3 text-xl md:text-2xl tracking-tight">{symptomChecker.name}</h3>
-            <p class="mt-3 text-[var(--color-foreground)]/85 leading-relaxed">
-              Not sure what to do about your child's symptoms? The {symptomChecker.name} provides guidance on common childhood illnesses, home care, and when to seek medical attention.
-            </p>
-            <a href={symptomChecker.url} target="_blank" rel="noopener noreferrer" class:list={[linkClass, 'mt-4 inline-flex min-h-11 items-center gap-1.5']}>
-              Open the Symptom Checker
-              <Icon name="lucide:arrow-up-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
-              <span class="sr-only">(opens Children's Health website in a new tab)</span>
-            </a>
-          </article>
-          <article class={cardClass}>
-            <Icon name="lucide:phone" class="w-6 h-6 text-[var(--color-primary)]" stroke-width="1.6" aria-hidden="true" />
-            <h3 class="mt-3 text-xl md:text-2xl tracking-tight">{nurseLine.name}</h3>
-            <p class="mt-3 text-[var(--color-foreground)]/85 leading-relaxed">
-              Prefer to speak with someone? Call{' '}
-              <a href={nurseLine.phoneHref} class={linkClass}>{nurseLine.phone}</a>{' '}
-              to speak with a nurse who can help direct you to the appropriate care setting, such as your pediatrician, urgent care, or the emergency department. This service does not provide individualized medical advice or home-care instructions.
-            </p>
-          </article>
-        </div>
-      </section>
 
       <article id="emergencies" aria-labelledby="emergencies-heading" class="scroll-mt-32 rounded-[var(--radius-card)] bg-[rgba(231,108,112,0.10)] border border-[rgba(231,108,112,0.40)] p-7 md:p-8">
         <div class="flex items-center gap-2 text-[var(--color-coral)]">

@@ -311,16 +311,14 @@ export const SITE = {
     patientPortalUrl: 'https://patient.athenahealth.com/35852-1/',
     /** Matches the office phone menu callers hear when the clinic is closed. */
     phoneMenu: [
-      { option: 1, name: 'After-hours resources and Symptom Checker', detail: 'Get guidance on common childhood symptoms.' },
-      { option: 2, name: "Children's Health 24/7 Nurse Line", detail: 'Speak with a nurse who can help direct you to the right place for care.' },
+      { option: 1, name: 'After-hours resources and Symptom Checker', detail: 'Get guidance on common childhood illnesses, home care, and when to seek medical attention.' },
+      { option: 2, name: "Children's Health 24/7 Nurse Line", detail: 'Speak with a nurse who can help direct you to the right place for care, such as your pediatrician, urgent care, or the emergency department. This service does not provide individualized medical advice or home-care instructions.' },
       { option: 3, name: 'On-call physician', detail: 'For urgent concerns that can’t wait until we reopen. A $50 charge may apply.' },
     ],
     symptomChecker: {
-      name: "Children's Health Symptom Checker",
       url: 'https://www.childrens.com/specialties-services/symptom-checker',
     },
     nurseLine: {
-      name: "Children's Health 24/7 Community Nurse Line",
       phone: '844-860-6976',
       phoneHref: 'tel:+18448606976',
     },
