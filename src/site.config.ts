@@ -197,6 +197,7 @@ export const SITE = {
     phone: '(469) 200-1151',
     phoneE164: '+14692001151',
     phoneHref: 'tel:+14692001151',
+    fax: '(469) 200-1153',
     smsHref: 'sms:+14692001151',
     textingNote: 'Prefer to message? Text us with nonurgent questions. Replies are not immediate; do not send medical information.',
     email: 'hello@lumapediatrics.com',
