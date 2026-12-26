@@ -5,23 +5,28 @@ import { getHolidayNotice } from '../utils/holidayHours';
 const notice = getHolidayNotice(resolveNowMs());
 ---
 
-{notice && (
-  <div
-    role="region"
-    aria-label="Holiday hours"
-    data-holiday-banner
-    data-ends-at={notice.endsAtMs}
-    class="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
-  >
-    <p class="site-container m-0 py-2.5 text-center text-sm sm:text-base">
-      <strong>Holiday hours:</strong> {notice.text}{' '}
-      <a href="/after-hours/" class="font-semibold underline underline-offset-2" style="color: inherit">Need help while we’re closed?</a>
-    </p>
-  </div>
-  <script is:inline>
-    (function () {
-      var banner = document.querySelector('[data-holiday-banner]');
-      if (banner && Date.now() >= Number(banner.getAttribute('data-ends-at'))) banner.hidden = true;
-    })();
-  </script>
-)}
+<div
+  role="region"
+  aria-label="Holiday hours"
+  data-holiday-banner
+  hidden={!notice}
+  class="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+>
+  <p class="site-container m-0 py-2.5 text-center text-sm sm:text-base">
+    <strong>Holiday hours:</strong> <span data-holiday-text>{notice}</span>{' '}
+    <a href="/after-hours/" class="font-semibold underline underline-offset-2" style="color: inherit">Need help while we’re closed?</a>
+  </p>
+</div>
+
+<script>
+  import { getHolidayNotice } from '../utils/holidayHours';
+
+  // Site rebuilds can run hours late, so the visitor's browser has the final say.
+  const banner = document.querySelector<HTMLElement>('[data-holiday-banner]');
+  const text = banner?.querySelector('[data-holiday-text]');
+  if (banner && text) {
+    const notice = getHolidayNotice(Date.now());
+    if (notice && text.textContent !== notice) text.textContent = notice;
+    banner.hidden = !notice;
+  }
+</script>
