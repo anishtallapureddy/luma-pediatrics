@@ -976,6 +976,11 @@ expect(
     (!SITE.afterHours.patientPortalUrl || afterHoursPage.html.includes(`href="${SITE.afterHours.patientPortalUrl}"`)),
   'After-hours page must link the patient portal, symptom checker, nurse line, and office phone',
 );
+const nurseLineLink = afterHoursPage.html.match(/<a\b[^>]*>/g)?.find((tag) => tag.includes(SITE.afterHours.nurseLine.phoneHref));
+expect(
+  nurseLineLink?.includes('data-skip-ads-conversion="true"'),
+  'Nurse line calls go to Children\'s Health and must not count as Google Ads leads',
+);
 expect(
   SITE.afterHours.onCallActive !== afterHoursPage.html.includes('data-after-hours-opening-note'),
   'After-hours page must explain that portal messaging and on-call care begin at opening until manually activated',
