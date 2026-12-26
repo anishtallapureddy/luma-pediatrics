@@ -564,8 +564,8 @@ for (const bannerAsset of [
 }
 for (const trustImage of [
   'trust-checkup.jpg',
-  'trust-gentle.jpg',
-  'trust-playful.jpg',
+  'luma-stethoscope.jpg',
+  'trust-newborn.jpg',
 ]) {
   const image = homeImages.find(
     (attributes) => attributes.src === `/images/${trustImage}`,
