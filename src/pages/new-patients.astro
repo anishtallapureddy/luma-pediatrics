@@ -73,22 +73,33 @@ const bringList = [
 >
   <section class="page-hero py-12 md:py-16 overflow-hidden">
     <PageDecor />
-    <div class="site-container relative z-10 text-center fade-up">
-      <span class="eyebrow">New patients</span>
-      <h1 class="mt-5 text-4xl md:text-5xl tracking-tight">
-        Your child’s first visit
-      </h1>
-      <p class="mt-6 tagline-italic-sage text-lg md:text-xl">
-        First-visit details, accepted insurance, and self-pay pricing.
-      </p>
-      {medicalScheduling.appointments.enabled && (
-        <div class="mt-6"><Button href={medicalScheduling.appointments.href}>{medicalScheduling.appointments.label}</Button></div>
-      )}
-      <div class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-        <a href="#what-to-bring" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">What to bring</a>
-        <a href="#insurance" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">Accepted insurance</a>
-        <a href="#self-pay" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">Self-pay pricing</a>
-        <a href="#meet-and-greet" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">Free Meet &amp; Greet</a>
+    <div class="site-container relative z-10 -mt-6 fade-up grid items-center gap-6 md:mt-0 lg:grid-cols-2 lg:gap-12">
+      <Picture
+        src="/images/trust-checkup.jpg"
+        alt={`${SITE.showProviderProfile ? SITE.provider.shortName : 'A pediatrician'} smiling while gently checking a happy young child’s ear in a Luma Pediatrics exam room`}
+        width={1200}
+        height={1005}
+        loading="eager"
+        fetchpriority="high"
+        class="h-48 w-full rounded-[var(--radius-card)] object-cover object-[50%_28%] shadow-md sm:h-80 lg:h-[26rem]"
+      />
+      <div class="text-center lg:text-left">
+        <span class="eyebrow">New patients</span>
+        <h1 class="mt-4 lg:mt-5 text-4xl md:text-5xl tracking-tight">
+          Your child’s first visit
+        </h1>
+        <p class="mt-4 lg:mt-6 tagline-italic-sage text-lg md:text-xl">
+          First-visit details, accepted insurance, and self-pay pricing.
+        </p>
+        {medicalScheduling.appointments.enabled && (
+          <div class="mt-6"><Button href={medicalScheduling.appointments.href}>{medicalScheduling.appointments.label}</Button></div>
+        )}
+        <div class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm lg:justify-start">
+          <a href="#what-to-bring" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">What to bring</a>
+          <a href="#insurance" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">Accepted insurance</a>
+          <a href="#self-pay" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">Self-pay pricing</a>
+          <a href="#meet-and-greet" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline underline-offset-4">Free Meet &amp; Greet</a>
+        </div>
       </div>
     </div>
   </section>
