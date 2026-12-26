@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import Picture from '../components/Picture.astro';
 import PageDecor from '../components/PageDecor.astro';
 import { Icon } from 'astro-icon/components';
 import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
@@ -70,80 +71,91 @@ const clinicPhotos = [
   description="Your neighborhood pediatrician in McKinney, TX. Same-day appointments, open Saturdays, most insurance accepted, and free Meet & Greet visits."
   noindex={true}
 >
-  <section class="page-hero py-10 md:py-14 relative overflow-hidden">
+  <section class="page-hero py-5 md:py-14 relative overflow-hidden">
     <PageDecor variant="soft" sparkles={10} />
-    <div class="site-container relative z-10 text-center fade-up">
-      <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
-        Welcome from H-E-B · {SITE.status}
-      </p>
-      <h1 class="mt-3 text-3xl md:text-5xl tracking-tight">
-        Your Neighborhood Pediatrician
-      </h1>
+    <div class="site-container relative z-10 fade-up grid items-center gap-5 lg:grid-cols-2 lg:gap-12">
+      <Picture
+        src="/images/luma-stethoscope.jpg"
+        alt="Dr. Praveena Tallapureddy smiling at a young girl who is listening to her heart with a stethoscope at Luma Pediatrics in McKinney, TX"
+        width={1200}
+        height={1005}
+        loading="eager"
+        fetchpriority="high"
+        class="h-56 w-full rounded-[var(--radius-card)] object-cover object-[50%_28%] shadow-md sm:h-80 lg:h-[28rem]"
+      />
+      <div class="text-center lg:text-left">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
+          Welcome from H-E-B · {SITE.status}
+        </p>
+        <h1 class="mt-3 text-3xl md:text-5xl tracking-tight">
+          Your Neighborhood Pediatrician
+        </h1>
 
-      <div class="mt-3 flex justify-center">
-        <a
-          href={reviewsSnapshot.googleReviewsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-skip-ads-conversion="true"
-          class="inline-flex items-center gap-2 rounded-full bg-[var(--color-card)] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[var(--color-foreground)] ring-1 ring-[var(--color-border-soft)] shadow-xs no-underline hover:ring-[var(--color-primary)]/40 transition"
-        >
-          <span class="inline-flex items-center text-amber-500" aria-hidden="true">★★★★★</span>
-          <span>{reviewsSnapshot.rating.toFixed(1)} on Google</span>
-          <span class="text-[var(--color-muted-foreground)] font-normal">· {reviewsSnapshot.reviewCount} five-star parent reviews</span>
-        </a>
-      </div>
+        <div class="mt-3 flex justify-center lg:justify-start">
+          <a
+            href={reviewsSnapshot.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-skip-ads-conversion="true"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--color-card)] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[var(--color-foreground)] ring-1 ring-[var(--color-border-soft)] shadow-xs no-underline hover:ring-[var(--color-primary)]/40 transition"
+          >
+            <span class="inline-flex items-center text-amber-500" aria-hidden="true">★★★★★</span>
+            <span>{reviewsSnapshot.rating.toFixed(1)} on Google</span>
+            <span class="text-[var(--color-muted-foreground)] font-normal">· {reviewsSnapshot.reviewCount} five-star parent reviews</span>
+          </a>
+        </div>
 
-      <p class="mt-4 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto max-w-2xl">
-        Thoughtful, unrushed care from newborn days through age 21, just 3.5 miles down US-75.
-        Same-day sick visits, Saturday hours, and most major insurance accepted with no membership fee.
-      </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <Button
+            href={heb.destinationUrl}
+            variant="primary"
+            data-skip-ads-conversion="true"
+            id="heb-book-appointment"
+          >
+            <Icon name="lucide:calendar-check" class="w-5 h-5" stroke-width="1.6" />
+            Book an Appointment Online
+          </Button>
+          <Button
+            href={heb.meetAndGreetUrl}
+            variant="secondary"
+            data-skip-ads-conversion="true"
+            id="heb-meet-and-greet"
+          >
+            <Icon name="lucide:handshake" class="w-5 h-5" stroke-width="1.6" />
+            Book a Free Meet & Greet
+          </Button>
+        </div>
 
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <Button
-          href={heb.destinationUrl}
-          variant="primary"
-          data-skip-ads-conversion="true"
-          id="heb-book-appointment"
-        >
-          <Icon name="lucide:calendar-check" class="w-5 h-5" stroke-width="1.6" />
-          Book an Appointment Online
-        </Button>
-        <Button
-          href={heb.meetAndGreetUrl}
-          variant="secondary"
-          data-skip-ads-conversion="true"
-          id="heb-meet-and-greet"
-        >
-          <Icon name="lucide:handshake" class="w-5 h-5" stroke-width="1.6" />
-          Book a Free Meet & Greet
-        </Button>
-      </div>
+        <p class="mt-5 text-base md:text-lg text-[var(--color-foreground)]/80 leading-relaxed">
+          Thoughtful, unrushed care from newborn days through age 21, just 3.5 miles down US-75.
+          Same-day sick visits, Saturday hours, and most major insurance accepted with no membership fee.
+        </p>
 
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[var(--color-muted-foreground)]">
-        <a
-          href={SITE.contact.phoneHref}
-          data-skip-ads-conversion="true"
-          class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-primary)] no-underline hover:underline"
-        >
-          <Icon name="lucide:phone" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
-          Call {SITE.contact.phone}
-        </a>
-        <a
-          href={SITE.contact.smsHref}
-          data-skip-ads-conversion="true"
-          class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-primary)] no-underline hover:underline"
-        >
-          <Icon name="lucide:message-circle" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
-          Text our office
-        </a>
-        <a
-          href="/"
-          class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-foreground)]/80 no-underline hover:underline"
-        >
-          <Icon name="lucide:home" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
-          Explore full website
-        </a>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start text-sm text-[var(--color-muted-foreground)]">
+          <a
+            href={SITE.contact.phoneHref}
+            data-skip-ads-conversion="true"
+            class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-primary)] no-underline hover:underline"
+          >
+            <Icon name="lucide:phone" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
+            Call {SITE.contact.phone}
+          </a>
+          <a
+            href={SITE.contact.smsHref}
+            data-skip-ads-conversion="true"
+            class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-primary)] no-underline hover:underline"
+          >
+            <Icon name="lucide:message-circle" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
+            Text our office
+          </a>
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-foreground)]/80 no-underline hover:underline"
+          >
+            <Icon name="lucide:home" class="w-4 h-4" stroke-width="1.7" aria-hidden="true" />
+            Explore full website
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -152,18 +164,6 @@ const clinicPhotos = [
   <section class="pb-10 md:pb-12 reveal">
     <div class="site-container">
       <div class="mx-auto max-w-4xl rounded-[var(--radius-card)] bg-[var(--color-card)] p-5 sm:p-6 ring-1 ring-[var(--color-border-soft)] shadow-xs flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
-        <picture class="shrink-0">
-          <source srcset="/images/trust-checkup.webp" type="image/webp" />
-          <img
-            src="/images/trust-checkup.jpg"
-            alt="Dr. Praveena Tallapureddy warmly caring for a young patient at Luma Pediatrics in McKinney, TX"
-            width="1200"
-            height="1005"
-            loading="eager"
-            decoding="async"
-            class="w-36 h-32 sm:w-44 sm:h-36 rounded-2xl object-cover object-top ring-1 ring-[var(--color-border-soft)]"
-          />
-        </picture>
         <div class="text-center sm:text-left">
           <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
             Meet Your Pediatrician
