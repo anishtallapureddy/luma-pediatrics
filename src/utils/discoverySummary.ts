@@ -53,6 +53,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     ['Well-Child Visits', '/well-child-visits/', 'Preventive pediatric care and visit preparation.'],
     ['Same-Day Sick Visits', '/sick-visits/', 'Same-day visits for fevers, coughs, ear pain, and other common illnesses. Not an urgent care.'],
     ['New Patients', '/new-patients/', 'Onboarding, insurance and approved scheduling information.'],
+    ['Insurance', '/insurance/', 'Plan-by-plan list of what is in network and not in network.'],
     ['After-Hours Care', '/after-hours/', 'After-hours phone options, Patient Portal, and 911 guidance.'],
     ['FAQ', '/faq/', site.isOpen ? 'Answers about the practice, visits, insurance, and scheduling.' : 'Answers about the practice, visits and pre-opening availability.'],
     ['Parent Resources', '/resources/', 'Parent guides and educational tools.'],

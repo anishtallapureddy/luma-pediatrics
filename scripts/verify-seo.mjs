@@ -7,7 +7,7 @@ import {
 import { extname, join, relative, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { SITE } from '../src/site.config.ts';
-import { insurancePlans, additionalInsurancePlans, insuranceCoverageNote } from '../src/data/insurance.ts';
+import { insurancePlans, additionalInsurancePlans, insuranceCoverageNote, insurerPlans, planListDate } from '../src/data/insurance.ts';
 import { selfPayPricing, selfPayServices } from '../src/data/selfPay.ts';
 import { getMedicalScheduling, getMeetAndGreetScheduling } from '../src/utils/serviceScheduling.ts';
 
@@ -1663,6 +1663,22 @@ expect(
   !/Medicaid|Molina|Superior Health Plan|\bCHIP\b|\bSTAR(?:\+PLUS| Kids)?\b/i.test(normalizedText(insuranceSection)),
   'Insurance must contain only the practice-approved commercial list',
 );
+expect(insuranceSection.includes('href="/insurance/"'), 'New Patients must link to the plan-by-plan insurance page');
+const planPage = pages.find((page) => page.canonical === `${domain}/insurance/`);
+expect(planPage && sitemapUrls.has(planPage.canonical), 'Plan-by-plan insurance page is missing');
+const planPageText = normalizedText(planPage.html);
+expect(!/Medicaid|Medicare|\bCHIP\b/i.test(planPageText), 'Plan-by-plan insurance page must list only the approved non-Medicaid, non-Medicare plans');
+expect(planPageText.includes(planListDate) && planPageText.includes('confirm with your insurer before your visit') && planPageText.includes('This isn’t a complete list'),
+  'Plan-by-plan insurance page must date its source, say it is not complete, and ask families to confirm coverage');
+const insurerCards = [...planPage.html.matchAll(/<details\b[^>]*data-insurer[^>]*>([\s\S]*?)<\/details>/g)].map((match) => match[1]);
+expect(insurerCards.length === insurerPlans.length, 'Plan-by-plan insurance page must show every insurer');
+insurerPlans.forEach(({ name, inNetwork, notInNetwork }, index) => {
+  for (const [kind, plans] of [['yes', inNetwork], ['no', notInNetwork]]) {
+    const group = insurerCards[index].match(new RegExp(`plan-group--${kind}[^>]*>([\\s\\S]*?)</ul>`))?.[1] ?? '';
+    const listed = [...group.matchAll(/<strong\b[^>]*>([\s\S]*?)<\/strong>/g)].map((match) => normalizedText(match[1]));
+    expect(JSON.stringify(listed) === JSON.stringify(plans.map((plan) => plan.name)), `${name}: plans must appear under the correct network status`);
+  }
+});
 for (const html of [insuranceHtml, home.html, readFileSync(join(dist, 'faq', 'index.html'), 'utf8'), readFileSync(join(dist, 'well-child-visits', 'index.html'), 'utf8')]) {
   expect(!/credentialing is in progress|insurance participation is not confirmed|Accepted plans are not confirmed/i.test(html), 'Accepted insurance information must not contradict obsolete credentialing copy');
 }
