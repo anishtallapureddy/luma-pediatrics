@@ -59,6 +59,7 @@ export default defineConfig({
           'users',
           'sparkles',
           'menu',
+          'search',
           'x',
           'arrow-right',
           'pill',

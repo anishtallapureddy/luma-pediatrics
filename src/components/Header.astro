@@ -20,6 +20,7 @@ const resourcePaths = [
 const isActive = (href: string) => {
   const path = normalizePath(href);
   if (path === '/services' && ['/newborn-care', '/meet-and-greet', '/sick-visits', '/well-child-visits'].includes(currentPath)) return true;
+  if (path === '/new-patients' && currentPath === '/insurance') return true;
   if (path === '/resources') {
     return resourcePaths.some(
       (resourcePath) =>

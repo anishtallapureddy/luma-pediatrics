@@ -74,8 +74,8 @@ const faqs: FaqItem[] = [
     id: 'insurance',
     group: 'cost',
     q: 'Which insurance plans do you accept?',
-    a: `${SITE.name} accepts commercial plans from ${insurancePlans.map(({ name }) => name).join(', ')}, with additional commercial networks and employer plans listed on our New Patients page. No membership fee. ${insuranceCoverageNote} Call or text our office at ${SITE.contact.phone} to verify coverage before your appointment.`,
-    link: { href: '/new-patients/#insurance', label: 'See the accepted insurance list' },
+    a: `${SITE.name} accepts commercial plans from ${insurancePlans.map(({ name }) => name).join(', ')}, with additional commercial networks and employer plans listed on our Insurance page. No membership fee. ${insuranceCoverageNote} Call or text our office at ${SITE.contact.phone} to verify coverage before your appointment.`,
+    link: { href: '/insurance/', label: 'Check your insurance plan' },
   },
   {
     id: 'self-pay',

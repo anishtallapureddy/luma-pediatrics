@@ -118,8 +118,8 @@ test('insurance summary includes major insurers, additional plans, and plan-spec
   assert(text.includes('Blue Cross Blue Shield of Texas (BCBS)'));
   assert(text.includes('Cigna / Great-West'));
   assert(text.includes('Anthem'));
-  assert(text.includes('Curative; Coventry / First Health (PPO)'));
-  assert(text.includes('6 Degrees – Fort Worth Firefighters; QuikTrip (Open Access)'));
+  assert(text.includes('Curative; Coventry / First Health (PPO, HMO, POS)'));
+  assert(text.includes('6 Degrees – Fort Worth Firefighters; QuikTrip employee plan (HMO)'));
   assert(text.includes('Participation varies by specific plan and network.'));
   assert(text.includes('Call or text our office at (555) 010-0100 to verify coverage before your appointment.'));
   assert(!/Medicaid|Molina|Superior Health Plan|Community Medicaid/i.test(text));

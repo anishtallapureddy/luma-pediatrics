@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageDecor from '../components/PageDecor.astro';
+import Button from '../components/Button.astro';
+import { Icon } from 'astro-icon/components';
+import { SITE } from '../site.config';
+import { insurerPlans, planListDate, type PlanEntry } from '../data/insurance';
+import { getMedicalScheduling } from '../utils/serviceScheduling';
+
+const { appointments } = getMedicalScheduling(SITE);
+const linkClass = 'font-semibold text-[var(--color-primary)] underline underline-offset-4';
+const searchText = (insurer: { name: string; keywords?: string }, plan?: PlanEntry) =>
+  [insurer.name, insurer.keywords, plan?.name, plan?.note, plan?.keywords].filter(Boolean).join(' ');
+const groups = (insurer: (typeof insurerPlans)[number]) => [
+  { label: 'In network', icon: 'lucide:check', kind: 'yes', plans: insurer.inNetwork },
+  { label: 'Not in network', icon: 'lucide:x', kind: 'no', plans: insurer.notInNetwork },
+].filter(({ plans }) => plans.length > 0);
+const summary = ({ inNetwork, notInNetwork }: (typeof insurerPlans)[number]) => {
+  if (inNetwork.length === 0) return notInNetwork.length > 0 ? 'Not in network' : 'Accepted, ask us about your plan';
+  return `${inNetwork.length} ${inNetwork.length === 1 ? 'plan type' : 'plan types'} in network`;
+};
+---
+<BaseLayout
+  title="Insurance We Accept in McKinney, TX | Luma Pediatrics"
+  description="Check your exact plan at Luma Pediatrics in McKinney, TX. See which Aetna, BCBS of Texas, Cigna, UnitedHealthcare, and other plans are in network."
+  path="/insurance/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'New Patients', path: '/new-patients/' },
+    { name: 'Insurance', path: '/insurance/' },
+  ]}
+>
+  <section class="page-hero py-10 md:py-14 overflow-hidden">
+    <PageDecor variant="minimal" sparkles={0} />
+    <div class="site-container relative z-10 text-center">
+      <span class="eyebrow">Insurance</span>
+      <h1 class="mt-5 text-4xl md:text-5xl tracking-tight">Find your insurance plan</h1>
+      <p class="mt-5 mx-auto max-w-2xl text-lg leading-relaxed text-[var(--color-foreground)]/85">
+        Two plans from the same insurer can be covered differently. Check the plan name on your card, then look it up here.
+      </p>
+      <div class="plan-search" role="search" data-plan-search hidden>
+        <label for="plan-search-input" class="sr-only">Search by insurer or plan name</label>
+        <Icon name="lucide:search" class="plan-search-icon" stroke-width="1.8" aria-hidden="true" />
+        <input id="plan-search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Try “Choice Plus” or “Aetna”" aria-describedby="plan-search-status" />
+      </div>
+      <p id="plan-search-status" class="plan-search-status" role="status" data-plan-status></p>
+    </div>
+  </section>
+
+  <section class="pb-14 md:pb-20" aria-labelledby="plans-heading">
+    <div class="site-container">
+      <h2 id="plans-heading" class="sr-only">Plans by insurer</h2>
+      <div class="insurer-list" data-insurer-list>
+        {insurerPlans.map((insurer) => (
+          <details class="insurer" data-insurer data-search={searchText(insurer)}>
+            <summary>
+              <span class="insurer-title">
+                <h3>{insurer.name}</h3>
+                <span>{summary(insurer)}</span>
+              </span>
+              <Icon name="lucide:chevron-down" class="insurer-chevron" stroke-width="2" aria-hidden="true" />
+            </summary>
+            <div class="insurer-body">
+              {insurer.note && <p class="insurer-note">{insurer.note}</p>}
+              {groups(insurer).map(({ label, icon, kind, plans }) => (
+                <div class={`plan-group plan-group--${kind}`} data-plan-group>
+                  <h4>{label}</h4>
+                  <ul role="list">
+                    {plans.map((plan) => (
+                      <li data-plan data-search={searchText(insurer, plan)}>
+                        <Icon name={icon} class="plan-icon" stroke-width="2.4" aria-hidden="true" />
+                        <span><strong>{plan.name}</strong>{plan.note && <span class="plan-note">{plan.note}</span>}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <div class="insurance-help">
+        <h2>Don’t see your plan?</h2>
+        <p>
+          This isn’t a complete list, so we may still accept it. <a href={SITE.contact.phoneHref} class={linkClass}>Call</a> or <a href={SITE.contact.smsHref} class={linkClass}>text</a> us at {SITE.contact.phone} with the plan name on your card. If your card says EPO, please check with us first, even if the plan is listed here.
+        </p>
+        <p>
+          Please also confirm with your insurer before your visit. Plans can change, especially each January, and in network doesn’t mean a visit is free. This page is based on our network’s list dated {planListDate}.
+        </p>
+        <p>Paying without insurance? <a href="/new-patients/#self-pay" class={linkClass}>See self-pay pricing</a>.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={appointments.href}>{appointments.label}</Button>
+          <Button href="/new-patients/" variant="secondary">First-visit guide</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const box = document.querySelector('[data-plan-search]');
+      const input = document.getElementById('plan-search-input');
+      const status = document.querySelector('[data-plan-status]');
+      const insurers = [...document.querySelectorAll('[data-insurer]')];
+      if (!box || !input || !status) return;
+      box.hidden = false;
+
+      const clean = (value) => value.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+      const filler = new Set(['a', 'an', 'and', 'the', 'of', 'my', 'plan', 'plans', 'insurance', 'network', 'type']);
+      const index = (element) => {
+        const text = clean(element.dataset.search);
+        return { element, words: text.split(' '), joined: text.replaceAll(' ', '') };
+      };
+      const matches = ({ words, joined }, tokens, joinedQuery) =>
+        tokens.every((token) => words.some((word) => word.startsWith(token))) ||
+        (joinedQuery.length > 3 && joined.includes(joinedQuery));
+      const data = insurers.map((element) => ({
+        ...index(element),
+        plans: [...element.querySelectorAll('[data-plan]')].map(index),
+      }));
+
+      const show = (insurer, visiblePlans, open) => {
+        insurer.element.hidden = visiblePlans === null;
+        insurer.element.open = open;
+        insurer.plans.forEach((plan) => { plan.element.hidden = visiblePlans !== null && !visiblePlans.includes(plan); });
+        insurer.element.querySelectorAll('[data-plan-group]').forEach((group) => {
+          group.hidden = !group.querySelector('[data-plan]:not([hidden])');
+        });
+      };
+
+      const search = () => {
+        const query = clean(input.value.replace(/health\s?care\s?\.\s?gov/i, 'marketplace'));
+        const tokens = query.split(' ').filter((token) => token && !filler.has(token));
+        if (tokens.length === 0) {
+          data.forEach((insurer) => show(insurer, insurer.plans, false));
+          status.textContent = '';
+          return;
+        }
+        if (/\b(medicaid|medicare|chip|molina|starplus|star)\b/.test(query)) {
+          data.forEach((insurer) => show(insurer, null, false));
+          status.textContent = 'This page covers employer, individual, and Marketplace plans only. Please call or text us about other coverage.';
+          return;
+        }
+        const joinedQuery = query.replaceAll(' ', '');
+        let results = data.map((insurer) => ({
+          insurer,
+          plans: insurer.plans.filter((plan) => matches(plan, tokens, joinedQuery)),
+          named: matches(insurer, tokens, joinedQuery),
+        })).filter(({ plans, named }) => plans.length > 0 || named);
+        let message = 'Match the full plan name on your card, and confirm with your insurer before your visit.';
+
+        if (results.length === 0) {
+          // No exact plan, but the insurer was recognized: show everything we list for it.
+          results = data
+            .filter(({ words }) => tokens.some((token) => token.length > 2 && words.some((word) => word.startsWith(token))))
+            .map((insurer) => ({ insurer, plans: insurer.plans }));
+          message = results.length > 0
+            ? 'We don’t list that exact plan, but we may still accept it. Call or text us to check. Here’s what we list for that insurer.'
+            : 'We don’t list that plan, but we may still accept it. Call or text us and we’ll check it with you.';
+        }
+        data.forEach((insurer) => {
+          const result = results.find((item) => item.insurer === insurer);
+          show(insurer, result ? result.plans : null, Boolean(result));
+        });
+        status.textContent = message;
+      };
+      input.addEventListener('input', search);
+      if (input.value) search();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .plan-search {
+    position: relative;
+    max-width: 36rem;
+    margin: 1.75rem auto 0;
+  }
+  .plan-search[hidden],
+  [hidden] { display: none !important; }
+  .plan-search :global(.plan-search-icon) {
+    position: absolute;
+    top: 50%;
+    left: 1.15rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    transform: translateY(-50%);
+    color: var(--color-muted-foreground);
+    pointer-events: none;
+  }
+  .plan-search input {
+    width: 100%;
+    min-height: 3.75rem;
+    padding: 0.75rem 1rem 0.75rem 3.1rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 1rem;
+    background: var(--color-card);
+    color: var(--color-foreground);
+    font: inherit;
+    font-size: 1.1rem;
+  }
+  .plan-search input::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+  .plan-search input:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+  .plan-search-status { min-height: 1.6rem; margin-top: 0.85rem; font-weight: 600; line-height: 1.6; }
+
+  .insurer-list { display: grid; gap: 0.75rem; max-width: 52rem; margin-inline: auto; }
+  .insurer {
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+  }
+  .insurer summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.25rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--radius-card);
+    cursor: pointer;
+    list-style: none;
+  }
+  .insurer summary::-webkit-details-marker { display: none; }
+  .insurer summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .insurer-title h3 { margin: 0; font-size: 1.4rem; line-height: 1.25; }
+  .insurer-title > span { color: var(--color-muted-foreground); font-size: 0.9rem; }
+  .insurer :global(.insurer-chevron) { flex: none; width: 1.25rem; height: 1.25rem; transition: transform var(--duration-fast) var(--ease-fluid); }
+  .insurer[open] :global(.insurer-chevron) { transform: rotate(180deg); }
+  .insurer-body { display: grid; gap: 1.25rem; padding: 0.25rem 1.25rem 1.35rem; }
+  .insurer-note { margin: 0; line-height: 1.7; }
+  .plan-group h4 { margin: 0 0 0.6rem; font-family: var(--font-body); font-size: 0.95rem; font-weight: 700; }
+  .plan-group--yes h4 { color: var(--color-sage-text); }
+  .plan-group--no h4 { color: var(--color-destructive); }
+  .plan-group ul { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+  .plan-group li { display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; }
+  .plan-group strong { font-weight: 600; }
+  .plan-note { display: block; color: var(--color-muted-foreground); font-size: 0.9rem; }
+  .plan-group :global(.plan-icon) { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; }
+  .plan-group--yes :global(.plan-icon) { color: var(--color-sage-text); }
+  .plan-group--no :global(.plan-icon) { color: var(--color-destructive); }
+
+  .insurance-help {
+    max-width: 52rem;
+    margin: 2rem auto 0;
+    padding: clamp(1.5rem, 4vw, 2rem);
+    border-radius: var(--radius-card);
+    background: var(--color-muted);
+  }
+  .insurance-help h2 { margin: 0; font-size: 1.75rem; }
+  .insurance-help p { margin: 0.9rem 0 0; line-height: 1.7; }
+
+  @media (min-width: 720px) {
+    .insurer-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+    .insurer-note { grid-column: 1 / -1; }
+  }
+</style>
