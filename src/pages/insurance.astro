@@ -108,6 +108,7 @@ const summary = ({ inNetwork, notInNetwork }: (typeof insurerPlans)[number]) => 
 
       const clean = (value) => value.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
       const filler = new Set(['a', 'an', 'and', 'the', 'of', 'my', 'plan', 'plans', 'insurance', 'network', 'type']);
+      const generic = new Set(['health', 'healthcare', 'care', 'texas']);
       const index = (element) => {
         const text = clean(element.dataset.search);
         return { element, words: text.split(' '), joined: text.replaceAll(' ', '') };
@@ -137,7 +138,11 @@ const summary = ({ inNetwork, notInNetwork }: (typeof insurerPlans)[number]) => 
           status.textContent = '';
           return;
         }
-        if (/\b(medicaid|medicare|chip|molina|starplus|star)\b/.test(query)) {
+        // Texas Medicaid and CHIP plans often share a name with a plan listed here.
+        const otherCoverage =
+          /\b(medicaid|medicare|chip|star|starplus|molina|amerigroup|rightcare|better health|community|parkland|driscoll|cook child\w*|texas child\w*)\b/.test(query) ||
+          (/\bsuperior\b/.test(query) && !/\bambetter\b/.test(query));
+        if (otherCoverage) {
           data.forEach((insurer) => show(insurer, null, false));
           status.textContent = 'This page covers employer, individual, and Marketplace plans only. Please call or text us about other coverage.';
           return;
@@ -153,7 +158,7 @@ const summary = ({ inNetwork, notInNetwork }: (typeof insurerPlans)[number]) => 
         if (results.length === 0) {
           // No exact plan, but the insurer was recognized: show everything we list for it.
           results = data
-            .filter(({ words }) => tokens.some((token) => token.length > 2 && words.some((word) => word.startsWith(token))))
+            .filter(({ words }) => tokens.some((token) => token.length > 2 && !generic.has(token) && words.some((word) => word.startsWith(token))))
             .map((insurer) => ({ insurer, plans: insurer.plans }));
           message = results.length > 0
             ? 'We don’t list that exact plan, but we may still accept it. Call or text us to check. Here’s what we list for that insurer.'
