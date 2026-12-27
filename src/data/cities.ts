@@ -19,10 +19,15 @@ export type CityPage = {
   landmarks: string[];
   /** Local-flavour reason families in this city travel to Luma. */
   whyLuma: string;
+  /** Visit-planning details for towns with enough specific, checked information. */
+  local?: {
+    photo: { src: string; alt: string; width: number; height: number };
+    tips: { title: string; body: string }[];
+  };
 };
 
-/** City pages listed in search results, the footer, and the service-area index. */
-export const INDEXED_CITY_SLUGS = ['mckinney', 'allen', 'frisco', 'prosper', 'melissa', 'anna'];
+/** City pages listed in search results and the service-area index. */
+export const INDEXED_CITY_SLUGS = ['mckinney', 'allen', 'frisco', 'prosper', 'melissa', 'anna', 'princeton', 'celina'];
 
 export const isIndexedCity = (slug: string) => INDEXED_CITY_SLUGS.includes(slug);
 
@@ -33,7 +38,7 @@ export const CITIES: CityPage[] = [
     distanceMi: 0,
     driveMinutes: 'In town',
     intro:
-      'Luma Pediatrics is a McKinney pediatric practice caring for newborns, children, and teens.',
+      'Our McKinney practice is led by board-certified pediatrician Dr. Praveena Tallapureddy, with same-day sick visits, Saturday hours, and newborn rounds at Baylor Scott & White McKinney.',
     landmarks: ['Stonebridge Ranch', 'Adriatica Village', 'Craig Ranch', 'Historic Downtown McKinney'],
     whyLuma:
       'Our McKinney clinic sits near Stonebridge, Craig Ranch, Tucker Hill, and downtown McKinney, with one physician and appointments that leave time for questions.',
@@ -41,10 +46,10 @@ export const CITIES: CityPage[] = [
   {
     slug: 'frisco',
     name: 'Frisco',
-    distanceMi: 8,
-    driveMinutes: '15–20 min',
+    distanceMi: 18,
+    driveMinutes: '25–35 min',
     intro:
-      'Frisco families are a short drive east of Luma Pediatrics in McKinney, and appointments can be booked online.',
+      'Luma Pediatrics is in McKinney, northeast of Frisco, and appointments can be booked online.',
     landmarks: ['The Star', 'Stonebriar', 'Phillips Creek Ranch', 'Frisco ISD schools'],
     whyLuma:
       'Frisco families get relationship-centered continuity, unrushed appointment times, and same-day sick visits—just book online or call or text our office.',
@@ -52,19 +57,19 @@ export const CITIES: CityPage[] = [
   {
     slug: 'allen',
     name: 'Allen',
-    distanceMi: 7,
-    driveMinutes: '12–15 min',
+    distanceMi: 11,
+    driveMinutes: '15–20 min',
     intro:
-      'Allen families can reach Luma Pediatrics in McKinney via US-75 in about 12 to 15 minutes.',
+      'Allen families can reach Luma Pediatrics in McKinney with a drive north on US-75.',
     landmarks: ['Watters Creek', 'Twin Creeks', 'Allen ISD schools', 'Allen Premium Outlets'],
     whyLuma:
-      'Allen families can reach Luma in under fifteen minutes via US-75. We hold time for same-day sick visits and work to keep routine appointments on time.',
+      'Allen families can reach Luma via US-75. We hold time for same-day sick visits and work to keep routine appointments on time.',
   },
   {
     slug: 'prosper',
     name: 'Prosper',
-    distanceMi: 9,
-    driveMinutes: '15–20 min',
+    distanceMi: 12,
+    driveMinutes: '20–25 min',
     intro:
       'Prosper families can find Luma Pediatrics just down 380 in McKinney, with newborn and primary pediatric care in one place.',
     landmarks: ['Windsong Ranch', 'Light Farms', 'Prosper ISD schools', 'Gates of Prosper'],
@@ -74,7 +79,7 @@ export const CITIES: CityPage[] = [
   {
     slug: 'melissa',
     name: 'Melissa',
-    distanceMi: 8,
+    distanceMi: 5,
     driveMinutes: '10–15 min',
     intro:
       'Melissa families can reach Luma Pediatrics with a short trip south on US-75 to McKinney.',
@@ -85,8 +90,8 @@ export const CITIES: CityPage[] = [
   {
     slug: 'anna',
     name: 'Anna',
-    distanceMi: 14,
-    driveMinutes: '20–25 min',
+    distanceMi: 10,
+    driveMinutes: '15–20 min',
     intro:
       'Anna families can reach Luma Pediatrics by traveling south on US-75 to our McKinney location.',
     landmarks: ['Anna Town Square', 'Slayter Creek Park', 'Hurricane Creek', 'Anna ISD schools'],
@@ -96,24 +101,40 @@ export const CITIES: CityPage[] = [
   {
     slug: 'princeton',
     name: 'Princeton',
-    distanceMi: 12,
+    distanceMi: 11,
     driveMinutes: '20–25 min',
     intro:
-      'Princeton families can find Luma Pediatrics just west of town in McKinney, caring for newborns, children, and teens.',
+      'Our McKinney clinic is about 11 miles from Princeton, mostly along US-380, with checkups, newborn care, and same-day sick visits.',
     landmarks: ['Lake Lavon', 'Bridgewater', 'Princeton ISD schools', 'J.M. Caldwell Sr. Community Park'],
     whyLuma:
       'Luma offers Princeton families a physician-led pediatric option focused on clear communication and continuity, from newborn and well-child care to sick visits, vaccines, physicals, and adolescent health.',
+    local: {
+      photo: { src: '/images/luma-care-team.jpg', alt: 'Dr. Praveena Tallapureddy and the Luma Pediatrics care team in our McKinney clinic', width: 1600, height: 1200 },
+      tips: [
+        { title: 'Getting here', body: 'One easy route is US-380 west into McKinney, then north on McDonald Street (TX-5) to Wilmeth Road. We are just off US-75.' },
+        { title: 'Before school or on Saturday', body: 'We open at 7:30 am on weekdays and 8:30 am on Saturdays. Bring any school, sports, or camp forms you need signed.' },
+        { title: 'Having a baby in McKinney?', body: 'Our pediatrician sees newborns at Baylor Scott & White McKinney after birth, then continues their care in our office.' },
+      ],
+    },
   },
   {
     slug: 'celina',
     name: 'Celina',
     distanceMi: 16,
-    driveMinutes: '20–30 min',
+    driveMinutes: '30–35 min',
     intro:
-      'Celina families can reach Luma Pediatrics in McKinney for relationship-centered care from the newborn years through adolescence.',
+      'Our McKinney clinic is about 16 miles from Celina, with online booking, Saturday hours, and one pediatrician who gets to know your child.',
     landmarks: ['Downtown Celina', 'Light Farms', 'Mustang Lakes', 'Celina ISD schools'],
     whyLuma:
       'As Celina grows, Luma is another pediatric option for families who value seeing the same physician, having time for questions, and getting evidence-based guidance in a calm setting.',
+    local: {
+      photo: { src: '/images/luma-clinic-exterior.jpg', alt: 'Entrance to the Luma Pediatrics clinic in McKinney, Texas', width: 1600, height: 1200 },
+      tips: [
+        { title: 'Getting here', body: 'Take Preston Road (TX-289) south, then head east on Prosper Trail or US-380 toward McKinney. Allow about 30 minutes, or more in traffic.' },
+        { title: 'Before you make the drive', body: 'If your child is sick, book online or call or text first so you have a time set before you leave. You can also finish registration from your phone.' },
+        { title: 'Saturday mornings', body: 'We are open Saturdays from 8:30 am to 12:30 pm, which can be easier than a weekday trip for checkups.' },
+      ],
+    },
   },
   {
     slug: 'van-alstyne',
