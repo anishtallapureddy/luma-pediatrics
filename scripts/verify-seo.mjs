@@ -504,9 +504,9 @@ expect(
 for (const value of [
   'What to expect at Luma',
   'Helping kids thrive and parents feel confident.',
-  'Your concerns are heard.',
-  'You understand the plan.',
-  'Care as your child grows.',
+  'Gentle, unrushed visits.',
+  'A doctor who knows your child.',
+  'Here from the very first days.',
 ]) {
   expect(homeText.includes(value), `Home page is missing restored content: ${value}`);
 }
@@ -542,9 +542,9 @@ const familyBenefits =
     : '';
 expect(
   !home.html.includes('hero-credibility-ribbon') &&
-    normalizedText(familyBenefits).includes('Your concerns are heard.') &&
+    normalizedText(familyBenefits).includes('A doctor who knows your child.') &&
     normalizedText(familyBenefits).includes(
-      'We take time to listen, answer your questions, and understand what matters most to your family.',
+      'listens to you both, answers your questions, and makes sure you leave with a clear plan.',
     ),
   'Family benefits must appear once, in Why Luma, with the approved listening message',
 );

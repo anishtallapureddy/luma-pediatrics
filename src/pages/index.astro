@@ -15,24 +15,24 @@ const appointmentsStartDate = new Date(`${SITE.openingDate}T00:00:00Z`).toLocale
 });
 const familyBenefits = [
   {
-    title: 'Your concerns are heard.',
-    body: 'We take time to listen, answer your questions, and understand what matters most to your family.',
+    title: 'Gentle, unrushed visits.',
+    body: 'We take time to help your child feel at ease, so even an ear check can come with a smile.',
     src: '/images/trust-checkup.jpg',
     alt: SITE.showProviderProfile
       ? 'Dr. Tallapureddy smiling while gently checking a happy young child’s ear with an otoscope in a Luma Pediatrics exam room'
       : 'A pediatrician smiling while gently checking a happy young child’s ear with an otoscope in a sunlit exam room',
   },
   {
-    title: 'You understand the plan.',
-    body: 'Clear explanations and practical guidance so you leave each visit knowing what comes next.',
+    title: 'A doctor who knows your child.',
+    body: `${SITE.showProviderProfile ? SITE.provider.familiarName : 'Our pediatrician'} listens to you both, answers your questions, and makes sure you leave with a clear plan.`,
     src: '/images/luma-stethoscope.jpg',
     alt: SITE.showProviderProfile
       ? 'Dr. Tallapureddy smiling at a young girl who is listening to her heart with a stethoscope in a Luma Pediatrics exam room'
       : 'A pediatrician smiling at a young girl who is listening to her heart with a stethoscope in a sunlit exam room',
   },
   {
-    title: 'Care as your child grows.',
-    body: 'From newborn days through the teen years, we’re here to support your child’s health and development at every stage.',
+    title: 'Here from the very first days.',
+    body: `${SITE.showProviderProfile ? SITE.provider.familiarName : 'Our pediatrician'} sees newborns at Baylor Scott & White McKinney, then cares for them in our office through the teen years.`,
     src: '/images/trust-newborn.jpg',
     alt: 'A parent gently holding a newborn’s tiny hand',
   },
