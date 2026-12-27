@@ -51,6 +51,7 @@ export function renderDiscoverySummary(site: DiscoverySite) {
     ['Free Meet & Greet', '/meet-and-greet/', 'Complimentary, nonclinical introductions; schedule from the New Patients page.'],
     ['Newborn Care', '/newborn-care/', 'Newborn office visits, hospital rounds at Baylor Scott & White McKinney, and how to choose Luma before delivery.'],
     ['Well-Child Visits', '/well-child-visits/', 'Preventive pediatric care and visit preparation.'],
+    ['Same-Day Sick Visits', '/sick-visits/', 'Same-day visits for fevers, coughs, ear pain, and other common illnesses. Not an urgent care.'],
     ['New Patients', '/new-patients/', 'Onboarding, insurance and approved scheduling information.'],
     ['After-Hours Care', '/after-hours/', 'After-hours phone options, Patient Portal, and 911 guidance.'],
     ['FAQ', '/faq/', site.isOpen ? 'Answers about the practice, visits, insurance, and scheduling.' : 'Answers about the practice, visits and pre-opening availability.'],

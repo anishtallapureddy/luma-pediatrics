@@ -11,7 +11,7 @@ test('discovery summary follows the service pages and pre-opening care boundarie
     wellChildScheduling: { enabled: false, url: '' },
     meetAndGreetScheduling: { enabled: false, url: '' },
   });
-  for (const path of ['/meet-and-greet/', '/newborn-care/', '/well-child-visits/']) {
+  for (const path of ['/meet-and-greet/', '/newborn-care/', '/well-child-visits/', '/sick-visits/']) {
     assert(text.includes(`${SITE.domain}${path}`));
   }
   assert(text.includes('Online medical appointment booking is not available yet.'));

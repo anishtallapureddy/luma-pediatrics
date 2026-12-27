@@ -98,7 +98,7 @@ const faqs: FaqItem[] = [
     group: 'visits',
     q: 'Do you offer same-day sick visits?',
     a: `Yes—we hold room each day for fevers, coughs, ear pain, rashes, and minor injuries. ${medicalScheduling.appointments.enabled ? 'Book an available time online 24/7, or call or text our office and we’ll work to accommodate your child. Online booking and texting are not urgent medical advice; do not wait if your child needs emergency care.' : 'Scheduling details will be shared closer to opening.'}`,
-    link: medicalScheduling.appointments.enabled ? { href: medicalScheduling.appointments.href, label: 'Book a sick visit' } : { href: '/new-patients/#first-visit', label: 'Read the first-visit guide' },
+    link: { href: '/sick-visits/', label: 'See how same-day sick visits work' },
   },
   {
     id: 'telehealth',

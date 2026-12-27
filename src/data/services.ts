@@ -54,7 +54,8 @@ export const services: ServiceItem[] = [
       'Same-day care for fevers, coughs, ear pain, and minor injuries. Book online, or call or text and we’ll work to get your child in.',
     full:
       'Same-day appointments for fevers, coughs, ear pain, stomach bugs, rashes, and minor injuries. Book online, or call or text our office and we’ll work to accommodate your child. For emergencies, call 911.',
-    nextStep: appointments.enabled ? { href: appointments.href, label: 'Book a sick visit' } : { href: '/faq/#same-day-visits', label: 'Read about same-day availability' },
+    nextStep: { href: '/sick-visits/', label: 'Explore Same-Day Sick Visits' },
+    detailHref: '/sick-visits/',
     featured: true,
   },
   {

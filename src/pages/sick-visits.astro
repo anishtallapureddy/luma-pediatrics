@@ -1,0 +1,142 @@
+---
+import ServicePageLayout from '../layouts/ServicePageLayout.astro';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+import { SITE } from '../site.config';
+import { SICK_VISIT_REVIEW } from '../data/reviews';
+import { selfPayPricing } from '../data/selfPay';
+import { getMedicalScheduling } from '../utils/serviceScheduling';
+
+const { appointments } = getMedicalScheduling(SITE);
+const primary = appointments.enabled ? { ...appointments, label: 'Book a Sick Visit' } : appointments;
+const callUs = { href: SITE.contact.phoneHref, label: `Call ${SITE.contact.phone}` };
+const saturday = SITE.hours.find(({ day }) => day.startsWith('Sat'));
+const linkClass = 'font-semibold underline underline-offset-4';
+
+const concerns = [
+  ['Fevers', 'We’ll look for what’s causing it and go over what to watch for at home.'],
+  ['Coughs and Colds', 'We’ll listen to your child’s breathing. Flu, COVID-19, and RSV tests are available when needed.'],
+  ['Ear Pain and Sore Throats', 'We’ll check your child’s ears and throat, with a strep test when needed.'],
+  ['Stomach Bugs', 'We’ll check for signs of dehydration and talk through fluids and food.'],
+  ['Rashes', 'We’ll take a close look and talk through what may be causing it.'],
+  ['Minor Injuries', 'For small bumps and scrapes. Not sure our office is the right place? Call us first.'],
+];
+const steps = [
+  ['Check for a time online', 'Choose “Sick Visit” to see open times, and book day or night.'],
+  ['Nothing that works? Call us', 'We’ll do our best to fit your child in that day. Calling is better than texting when your child is sick.'],
+  ['Leave knowing what’s next', 'We’ll explain what we found, how to care for your child at home, and when to call us.'],
+];
+const faqs = [
+  { q: 'Can my child be seen today?', a: `We hold room for sick visits every day we’re open, and we’ll do our best to get your child in. Same-day times can fill up, so check online or call ${SITE.contact.phone} as early as you can.` },
+  { q: 'Is Luma a pediatric urgent care?', a: 'No. Luma is a pediatrician’s office. Please book online or call before you come in, so we have a time set for your child.' },
+  { q: 'Can we come in if we’re new to Luma?', a: 'Yes, we’re welcoming new patients. Book online or call us, and we’ll text you a registration link before your visit. If your child saw Dr. Tallapureddy at another practice, choose “New to Luma Pediatrics” for your first visit here.' },
+  { q: 'Do you test for flu, COVID-19, RSV, and strep?', a: 'Yes. Your pediatrician will recommend a test if it would help with your child’s care.' },
+  ...(saturday ? [{ q: 'Can my child be seen on a Saturday?', a: `Yes. Saturday hours are ${saturday.time}. Please book online or call first.` }] : []),
+  { q: 'What does a sick visit cost?', a: `With insurance, your cost depends on your plan. Without insurance, the visit is ${selfPayPricing.officeVisit}. ${selfPayPricing.additionalCharges}` },
+];
+---
+<ServicePageLayout
+  title="Same-Day Sick Visits in McKinney, TX | Luma Pediatrics"
+  description="Sick child? Luma Pediatrics in McKinney, TX holds room for same-day sick visits: fever, cough, ear pain, sore throat, rashes, and more. Book online or call."
+  path="/sick-visits/"
+  eyebrow="Sick Visits"
+  heading="Same-Day Sick Visits for Kids in McKinney, TX"
+  intro={SITE.isOpen
+    ? 'When your child is sick, you want someone to take a careful look and tell you what to do next. We hold room for sick visits every day our McKinney office is open, and we’ll do our best to see your child the same day.'
+    : `When your child is sick, you want someone to take a careful look and tell you what to do next. We’ll hold room for sick visits when Luma opens ${SITE.openingWindow}.`}
+  primary={primary}
+  secondary={callUs}
+>
+  <Picture
+    slot="hero-image"
+    src="/images/luma-stethoscope.jpg"
+    alt="Dr. Tallapureddy smiling as a young girl listens to her heartbeat with a stethoscope at Luma Pediatrics."
+    width={1200}
+    height={1005}
+    loading="eager"
+    fetchpriority="high"
+  />
+  <p slot="hero-note">For an emergency, call 911. Baby under 3 months with a fever? <a href="#when-not-to-wait" class={linkClass}>Read this first</a>.</p>
+
+  <section>
+    <div class="site-container">
+      <h2>What We Can Help With</h2>
+      <div class="service-grid service-grid--three">
+        {concerns.map(([title, description]) => <article class="service-card"><h3>{title}</h3><p>{description}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="site-container">
+      <h2>How to Get Your Child Seen</h2>
+      <ol class="service-grid service-grid--three list-none p-0">
+        {steps.map(([title, description]) => <li class="service-card"><h3>{title}</h3><p>{description}</p></li>)}
+      </ol>
+      <p class="service-copy mt-6"><strong>Office hours:</strong> {SITE.hours.map(({ day, time }) => `${day}: ${time}`).join(' · ')}</p>
+      <p class="service-copy mt-3">We’re at {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}, just off US-75. <a href="/pediatrician/mckinney/" class={linkClass}>See directions</a>.</p>
+      <p class="service-copy mt-3">You can text the same number to ask about an appointment. Text replies aren’t immediate, so please call if your child needs to be seen today, and don’t text medical details.</p>
+    </div>
+  </section>
+
+  <section id="when-not-to-wait" class="scroll-mt-32">
+    <div class="site-container">
+      <h2>When Not to Wait for a Visit</h2>
+      <div class="service-grid service-grid--three">
+        <article class="service-card">
+          <h3>Call 911</h3>
+          <p>If your child is struggling to breathe, has a blue or gray face or lips, or can’t be awakened, or if you think their life is in danger.</p>
+        </article>
+        <article class="service-card">
+          <h3>Go to the emergency room</h3>
+          <p>If the skin around your child’s ribs pulls in with each breath, or they’re much less alert than usual.</p>
+        </article>
+        <article class="service-card">
+          <h3>Baby under 3 months with a fever</h3>
+          <p>Call us right away, day or night, for a temperature of 100.4°F (38°C) or higher, even if your baby seems fine. If you can’t reach a doctor right away, go to the emergency room.</p>
+        </article>
+      </div>
+      <p class="service-copy mt-6">Office closed? <a href="/after-hours/" class={linkClass}>See your after-hours options</a>, including our on-call physician (a $50 charge may apply). You can also read <a href="/blog/fever-when-to-call/" class={linkClass}>when to call about a fever</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="site-container">
+      <h2>See a Pediatrician Who Can Get to Know Your Child</h2>
+      <p class="service-copy mt-5">Luma is a pediatrician’s office, not an urgent care. {SITE.showProviderProfile && `${SITE.provider.shortName} is a board-certified pediatrician and a mom of two. `}The same office that sees your child for an earache today can be there for checkups, vaccines, and the next question that comes up.</p>
+      <figure class="service-card mt-6">
+        <blockquote class="text-lg leading-relaxed">“{SICK_VISIT_REVIEW.quote}”</blockquote>
+        <figcaption class="mt-3 text-sm font-semibold">{SICK_VISIT_REVIEW.author}, 5-star Google review</figcaption>
+      </figure>
+      <a href="/about/" class="service-link mt-4">Get to know our pediatrician and practice</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="site-container">
+      <h2>What to Have Ready</h2>
+      <ul class="service-list">
+        <li>When the symptoms started</li>
+        <li>Your child’s highest temperature, and how you took it</li>
+        <li>Any medicine you’ve given, how much, and when</li>
+        <li>How much your child is drinking, and their last wet diaper or bathroom trip</li>
+        <li>Your insurance card and photo ID</li>
+      </ul>
+      <a href="/new-patients/#insurance" class="service-link mt-4">See the insurance we accept</a>
+    </div>
+  </section>
+
+  <ServiceFaq items={faqs} />
+
+  <section class="service-final">
+    <div class="site-container">
+      <h2>Worried About Your Child? Let’s Take a Look.</h2>
+      <p class="service-copy mt-5">Check for an open time online, or call and we’ll do our best to get your child in.</p>
+      <div class="service-actions mt-6">
+        <Button href={primary.href}>{primary.label}</Button>
+        <Button href={callUs.href} variant="secondary">{callUs.label}</Button>
+      </div>
+    </div>
+  </section>
+</ServicePageLayout>

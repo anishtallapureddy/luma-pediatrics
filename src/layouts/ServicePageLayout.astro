@@ -12,9 +12,13 @@ interface Props {
   heading: string;
   intro: string;
   primary: { href: string; label: string; enabled?: boolean };
+  secondary?: { href: string; label: string };
 }
 
-const { title, description, path, eyebrow, heading, intro, primary } = Astro.props;
+const {
+  title, description, path, eyebrow, heading, intro, primary,
+  secondary = { href: '/about/', label: SITE.showProviderProfile ? 'About Dr. Tallapureddy' : 'About Our Pediatrician' },
+} = Astro.props;
 const hasImage = Astro.slots.has('hero-image');
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -48,7 +52,7 @@ const serviceSchema = {
         <p class="mt-6 text-lg leading-relaxed text-[var(--color-foreground)]/85">{intro}</p>
         <div class="service-actions mt-7">
           <Button href={primary.href}>{primary.label}</Button>
-          <Button href="/about/" variant="secondary">{SITE.showProviderProfile ? 'About Dr. Tallapureddy' : 'About Our Pediatrician'}</Button>
+          <Button href={secondary.href} variant="secondary">{secondary.label}</Button>
         </div>
         <div class="mt-5 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
           <slot name="hero-note">
