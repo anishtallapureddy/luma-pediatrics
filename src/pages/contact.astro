@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageDecor from '../components/PageDecor.astro';
 import GoogleStoreLocator from '../components/GoogleStoreLocator.astro';
-import Button from '../components/Button.astro';
 import Picture from '../components/Picture.astro';
 import { Icon } from 'astro-icon/components';
 import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
@@ -31,16 +30,6 @@ const { appointments } = getMedicalScheduling(SITE);
           ? 'Our McKinney team can help with appointments, insurance, and self-pay estimates.'
           : 'Call or text for general questions, insurance verification, or a self-pay estimate. You can also email us.'}
       </p>
-      {appointments.enabled && (
-        <div class="mt-6">
-          <Button href={appointments.href}>{appointments.label}</Button>
-          {!SITE.isOpen && (
-            <p class="mt-4 text-sm text-[var(--color-muted-foreground)]" data-opening-booking-note>
-              Book newborn, behavioral, sick, and well-child visits online for {SITE.openingWindow} onward.
-            </p>
-          )}
-        </div>
-      )}
     </div>
   </section>
 
@@ -49,9 +38,26 @@ const { appointments } = getMedicalScheduling(SITE);
     <PageDecor variant="minimal" sparkles={6} />
     <div class="site-container relative z-10">
       <h2 class="sr-only">Ways to contact Luma Pediatrics</h2>
+      {appointments.enabled && (
+        <div class="contact-booking">
+          <div>
+            <h3>Book a visit online</h3>
+            <p data-opening-booking-note={SITE.isOpen ? undefined : ''}>
+              {SITE.isOpen
+                ? 'See open times and choose one that works for you, day or night.'
+                : `Book newborn, behavioral, sick, and well-child visits online for ${SITE.openingWindow} onward.`}
+            </p>
+          </div>
+          <a href={appointments.href} class="contact-booking-button">
+            <Icon name="lucide:calendar-check" class="w-5 h-5" stroke-width="1.8" aria-hidden="true" />
+            {appointments.label}
+          </a>
+        </div>
+      )}
+
       <div class="contact-primary-actions" data-contact-panel>
         <div class="contact-number">
-          <p class="contact-number-label">Call or text</p>
+          <p class="contact-number-label">Prefer to call or text?</p>
           <a href={SITE.contact.phoneHref} class="contact-number-value" aria-label={`Call ${SITE.contact.phone}`}>{SITE.contact.phone}</a>
         </div>
 
@@ -271,34 +277,85 @@ const { appointments } = getMedicalScheduling(SITE);
     overflow-wrap: anywhere;
   }
 
-  .contact-primary-actions {
+  .contact-booking {
     display: grid;
-    gap: 0.85rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
     border-radius: var(--radius-card);
     background: var(--color-primary);
     color: var(--color-primary-foreground);
     box-shadow: var(--shadow-soft);
   }
 
+  .contact-booking h3 {
+    margin: 0;
+    color: var(--color-primary-foreground);
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .contact-booking p {
+    margin: 0.5rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .contact-booking-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.75rem;
+    padding: 0.9rem clamp(0.75rem, 3vw, 1.75rem);
+    border-radius: 1rem;
+    background: var(--color-card);
+    color: var(--color-primary);
+    font-size: clamp(1.05rem, 4.5vw, 1.15rem);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-fluid);
+  }
+
+  .contact-booking-button:hover {
+    background: var(--color-muted);
+    color: var(--color-primary);
+  }
+
+  .contact-booking-button:focus-visible {
+    outline: 2px solid var(--color-primary-foreground);
+    outline-offset: 3px;
+  }
+
+  .contact-primary-actions {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+  }
+
   .contact-number {
-    margin-bottom: 0.35rem;
     text-align: center;
   }
 
   .contact-number-label {
     margin: 0;
-    font-size: 0.75rem;
+    color: var(--color-sage-hover);
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
 
   .contact-number-value {
-    display: inline-block;
-    padding-block: 0.35rem;
-    color: var(--color-primary-foreground);
-    font-size: clamp(1.9rem, 8vw, 2.35rem);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-primary);
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
     text-decoration: none;
@@ -306,7 +363,6 @@ const { appointments } = getMedicalScheduling(SITE);
   }
 
   .contact-number-value:hover {
-    color: var(--color-primary-foreground);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -316,9 +372,10 @@ const { appointments } = getMedicalScheduling(SITE);
     align-items: center;
     gap: 0.85rem;
     min-width: 0;
-    padding: 1rem;
+    padding: 0.8rem;
+    border: 1px solid var(--color-border-soft);
     border-radius: 1rem;
-    background: var(--color-card);
+    background: var(--color-background);
     color: var(--color-foreground);
     text-decoration: none;
     transition: background-color var(--duration-fast) var(--ease-fluid);
@@ -330,11 +387,7 @@ const { appointments } = getMedicalScheduling(SITE);
   }
 
   .contact-action:focus-visible,
-  .contact-number-value:focus-visible {
-    outline: 2px solid var(--color-primary-foreground);
-    outline-offset: 3px;
-  }
-
+  .contact-number-value:focus-visible,
   .contact-email-action:focus-visible,
   .contact-sms-disclosure summary:focus-visible,
   .contact-directions:focus-visible {
@@ -365,7 +418,7 @@ const { appointments } = getMedicalScheduling(SITE);
   .contact-action strong {
     display: block;
     color: var(--color-primary);
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .contact-secondary-actions {
@@ -670,6 +723,11 @@ const { appointments } = getMedicalScheduling(SITE);
   }
 
   @media (min-width: 720px) {
+    .contact-booking {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
     .contact-primary-actions,
     .contact-secondary-actions {
       grid-template-columns: repeat(2, minmax(0, 1fr));
