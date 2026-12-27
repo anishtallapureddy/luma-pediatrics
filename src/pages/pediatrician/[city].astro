@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import PageDecor from '../../components/PageDecor.astro';
+import Picture from '../../components/Picture.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
 import { Icon } from 'astro-icon/components';
 import { CITIES, isIndexedCity } from '../../data/cities.ts';
 import { featuredServices } from '../../data/services';
@@ -24,7 +26,7 @@ const title = city.slug === 'mckinney'
   ? 'Pediatrician in McKinney, TX'
   : `Pediatrician Near ${city.name}, TX`;
 const description = city.slug === 'mckinney'
-  ? `Board-certified pediatric care at ${SITE.address.street} in McKinney, TX. ${SITE.status}. Explore visits, insurance, self-pay, and booking.`
+  ? 'Board-certified pediatrician in McKinney, TX. Same-day sick visits, Saturday hours, newborn care, and major insurance accepted. Book online 24/7.'
   : `Pediatrician near ${city.name}, TX: Luma Pediatrics' McKinney clinic is about ${city.distanceMi} miles away. ${SITE.status}. Book online and plan your visit.`;
 const pageUrl = `${SITE.domain}/pediatrician/${city.slug}/`;
 const directionsUrl =
@@ -137,7 +139,7 @@ const faqSchema = {
           ? 'Pediatrician in McKinney'
           : `Pediatric care for ${city.name} families`}
       </h1>
-      <p class="mt-6 text-lg md:text-xl text-[var(--color-foreground)]/80 mx-auto">
+      <p class="mt-6 text-lg md:text-xl text-[var(--color-foreground)]/80 mx-auto text-balance">
         {city.intro}
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
@@ -153,6 +155,16 @@ const faqSchema = {
     <PageDecor variant="minimal" sparkles={5} />
     <div class="site-container relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.85fr)] lg:items-start">
       <div>
+        {isMcKinney && SITE.showProviderProfile && (
+          <Picture
+            src="/images/inside-luma-5.jpg"
+            alt={`${SITE.provider.shortName} smiling beside the Luma Pediatrics logo in our McKinney office`}
+            width={1200}
+            height={900}
+            loading="eager"
+            class="mb-7 w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-soft)]"
+          />
+        )}
         <h2 class="text-2xl md:text-3xl font-display text-[var(--color-foreground)] mb-4">
           {isMcKinney && SITE.showProviderProfile ? `Meet ${SITE.provider.shortName}` : 'Before choosing Luma'}
         </h2>
@@ -242,6 +254,33 @@ const faqSchema = {
       </aside>
     </div>
   </section>
+
+  {city.local && (
+    <section id="local-visit" class="pb-12 md:pb-16">
+      <div class="site-container grid gap-8 lg:grid-cols-2 lg:items-center">
+        <Picture
+          src={city.local.photo.src}
+          alt={city.local.photo.alt}
+          width={city.local.photo.width}
+          height={city.local.photo.height}
+          class="w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-soft)]"
+        />
+        <div>
+          <h2 class="text-2xl md:text-3xl tracking-tight">Visiting from {city.name}</h2>
+          <dl class="mt-5 space-y-5">
+            {city.local.tips.map(({ title: tipTitle, body }) => (
+              <div>
+                <dt class="text-lg font-semibold text-[var(--color-primary)]">{tipTitle}</dt>
+                <dd class="mt-1 text-[var(--color-foreground)]/80 leading-relaxed">{body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {isMcKinney && <GoogleReviews compact />}
 
   {isMcKinney && (
     <section id="first-mckinney-visit" class="py-12 md:py-16">
