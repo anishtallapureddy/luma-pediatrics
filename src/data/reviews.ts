@@ -63,6 +63,13 @@ export const HEB_REVIEW = {
     'The office itself is beautiful, welcoming, and clean, and the staff was friendly and attentive. It is evident that Dr. T genuinely cares for her patients.',
 };
 
+/** Shown on the sick visits page; a verbatim excerpt from Elina K.'s review above. */
+export const SICK_VISIT_REVIEW = {
+  author: 'Elina K.',
+  quote:
+    'She always takes the time to listen to my concerns, answer my questions and never makes me feel rushed!!',
+};
+
 /** 22 -> "20+", so a published count is never higher than the real one. */
 export const reviewCountLabel = (count: number): string =>
   count < 10 ? String(count) : `${Math.floor(count / 10) * 10}+`;

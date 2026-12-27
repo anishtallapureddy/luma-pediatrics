@@ -1911,6 +1911,8 @@ const sickPage = pages.find((page) => page.canonical.endsWith('/sick-visits/'));
 const sickText = normalizedText(sickPage.html);
 expect(sickText.includes('not an urgent care') && sickText.includes('call 911') && sickPage.html.includes('href="/after-hours/"'),
   'Sick-visit page must say Luma is not an urgent care and give emergency and after-hours guidance');
+expect(sickText.includes('Text replies aren’t immediate') && !/\bguarantee/i.test(sickText),
+  'Sick-visit page must steer urgent requests to a call and must not guarantee a same-day visit');
 const newbornPage = pages.find((page) => page.canonical.endsWith('/newborn-care/'));
 expect(newbornPage.html.includes('id="first-visits"') && newbornPage.html.includes('id="hospital-care"'), 'Newborn office and hospital sections must be distinct');
 expect(normalizedText(newbornPage.html).includes('Do not delay recommended newborn care'), 'Newborn page must not encourage delaying needed care');
