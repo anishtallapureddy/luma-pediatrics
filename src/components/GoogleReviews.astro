@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { getGoogleReviews } from '../data/reviews';
+import { VERIFIED_GOOGLE_REVIEWS, reviewCountLabel } from '../data/reviews';
 
 interface Props {
   id?: string;
@@ -18,7 +18,8 @@ const {
   compact = false,
 } = Astro.props;
 
-const { rating, reviewCount, googleReviewsUrl, reviews } = await getGoogleReviews();
+const { rating, reviewCount, googleReviewsUrl, reviews } = VERIFIED_GOOGLE_REVIEWS;
+const countLabel = reviewCountLabel(reviewCount);
 const formattedRating = rating.toFixed(1);
 const stars = [1, 2, 3, 4, 5];
 ---
@@ -53,7 +54,7 @@ const stars = [1, 2, 3, 4, 5];
         <span class="text-sm font-bold text-[var(--color-primary)]">{formattedRating}</span>
         <span class="text-sm text-[var(--color-muted-foreground)]" aria-hidden="true">·</span>
         <span class="text-sm font-medium text-[var(--color-foreground)]/80">
-          {reviewCount} five-star reviews on Google
+          {countLabel} five-star reviews on Google
         </span>
       </div>
     </div>
@@ -99,7 +100,7 @@ const stars = [1, 2, 3, 4, 5];
         rel="noopener noreferrer"
         class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:text-[var(--color-sage-hover)]"
       >
-        Read all {reviewCount} reviews on Google
+        Read all our reviews on Google
         <Icon name="lucide:arrow-up-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
       </a>
     </div>
