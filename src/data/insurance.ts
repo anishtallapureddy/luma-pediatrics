@@ -155,7 +155,6 @@ export const insurerPlans: InsurerPlans[] = [
   },
   {
     name: 'Ambetter',
-    keywords: 'superior healthplan',
     inNetwork: [{ name: 'Ambetter Premier', note: 'Marketplace plan', keywords: 'aca obamacare exchange' }],
     notInNetwork: [
       { name: 'Ambetter Value HMO', keywords: 'marketplace aca exchange' },
@@ -188,5 +187,5 @@ export const insurerPlans: InsurerPlans[] = [
   },
   { name: 'QuikTrip', keywords: 'quick trip qt', inNetwork: [{ name: 'Employee plan (HMO)', note: 'You may pay the plan’s higher primary care cost' }], notInNetwork: [] },
   { name: 'USA Health Network', keywords: 'usa mco managed care organization', inNetwork: [{ name: 'PPO', note: 'Your card may say USA MCO' }], notInNetwork: [] },
-  { name: 'Wellpoint', keywords: 'amerigroup', inNetwork: [], notInNetwork: [{ name: 'Marketplace plans', keywords: 'aca obamacare exchange' }] },
+  { name: 'Wellpoint', inNetwork: [], notInNetwork: [{ name: 'Marketplace plans', keywords: 'aca obamacare exchange' }] },
 ];

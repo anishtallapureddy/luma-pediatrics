@@ -1670,6 +1670,8 @@ const planPageText = normalizedText(planPage.html);
 expect(!/Medicaid|Medicare|\bCHIP\b/i.test(planPageText), 'Plan-by-plan insurance page must list only the approved non-Medicaid, non-Medicare plans');
 expect(planPageText.includes(planListDate) && planPageText.includes('confirm with your insurer before your visit') && planPageText.includes('This isn’t a complete list'),
   'Plan-by-plan insurance page must date its source, say it is not complete, and ask families to confirm coverage');
+expect(!/medicaid|medicare|superior|amerigroup|molina|better health|community plan/i.test(JSON.stringify(insurerPlans)),
+  'Plan search must not match Medicaid or Medicare plan names to a listed plan');
 const insurerCards = [...planPage.html.matchAll(/<details\b[^>]*data-insurer[^>]*>([\s\S]*?)<\/details>/g)].map((match) => match[1]);
 expect(insurerCards.length === insurerPlans.length, 'Plan-by-plan insurance page must show every insurer');
 insurerPlans.forEach(({ name, inNetwork, notInNetwork }, index) => {
