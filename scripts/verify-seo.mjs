@@ -31,6 +31,7 @@ const dedicatedServicePaths = {
   'free-meet-and-greet': '/meet-and-greet/',
   'newborn-care': '/newborn-care/',
   'well-child-visits': '/well-child-visits/',
+  'sick-visits': '/sick-visits/',
 };
 const expectedStatus = SITE.isOpen ? 'Now Open in McKinney' : 'Opening November 30 in McKinney';
 const expectedSocialImage = SITE.isOpen
@@ -1253,6 +1254,7 @@ for (const priorityPath of [
   '/meet-and-greet/',
   '/newborn-care/',
   '/well-child-visits/',
+  '/sick-visits/',
   '/resources/',
   '/dosing-charts/',
   '/blog/',
@@ -1714,7 +1716,7 @@ for (const slug of serviceSlugs) {
   expect(nextSteps.length === (slug === 'newborn-care' ? 2 : 1), `${slug}: preserve the primary next step and only the nested newborn hospital link`);
   expect(
     (nextSteps[0].href.startsWith('/') && !nextSteps[0].href.startsWith('//')) ||
-      (scheduling.appointments.enabled && ['sick-visits', 'adhd-behavior-developmental-care'].includes(slug) && nextSteps[0].href === approvedBookingUrl),
+      (scheduling.appointments.enabled && slug === 'adhd-behavior-developmental-care' && nextSteps[0].href === approvedBookingUrl),
     `${slug}: next step must lead to a Luma page or the approved medical scheduler for a confirmed visit type`,
   );
   if (dedicatedServicePaths[slug]) {
@@ -1859,6 +1861,7 @@ expect(
 for (const [path, heading, config, fallbackLabel, enabledLabel, faqCount] of [
   ['/newborn-care/', 'Newborn Pediatric Care in McKinney, TX', SITE.newbornScheduling, 'Plan Your First Visit', 'Schedule a Newborn Visit', 5],
   ['/well-child-visits/', 'Well-Child Visits in McKinney, TX', SITE.wellChildScheduling, "Plan Your Child's Visit", 'Schedule a Well-Child Visit', 6],
+  ['/sick-visits/', 'Same-Day Sick Visits for Kids in McKinney, TX', SITE.appointmentScheduling, 'Plan Your Visit', 'Book a Sick Visit', 6],
   ['/meet-and-greet/', 'Meet Your Pediatrician Before You Decide', SITE.meetAndGreetScheduling, 'Ask About a Meet & Greet', 'Schedule a Free Meet & Greet', 5],
 ]) {
   const page = pages.find((candidate) => candidate.canonical === `${domain}${path}`);
@@ -1904,6 +1907,10 @@ expect(meetText.includes('does not establish a physician-patient relationship') 
   meetText.includes('do not include a medical evaluation or treatment') &&
   meetText.includes('no obligation to establish care'),
   'Meet & Greet must stay nonclinical, relationship-neutral, and free with no obligation');
+const sickPage = pages.find((page) => page.canonical.endsWith('/sick-visits/'));
+const sickText = normalizedText(sickPage.html);
+expect(sickText.includes('not an urgent care') && sickText.includes('call 911') && sickPage.html.includes('href="/after-hours/"'),
+  'Sick-visit page must say Luma is not an urgent care and give emergency and after-hours guidance');
 const newbornPage = pages.find((page) => page.canonical.endsWith('/newborn-care/'));
 expect(newbornPage.html.includes('id="first-visits"') && newbornPage.html.includes('id="hospital-care"'), 'Newborn office and hospital sections must be distinct');
 expect(normalizedText(newbornPage.html).includes('Do not delay recommended newborn care'), 'Newborn page must not encourage delaying needed care');

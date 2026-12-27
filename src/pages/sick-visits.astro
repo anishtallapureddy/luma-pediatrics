@@ -1,0 +1,134 @@
+---
+import ServicePageLayout from '../layouts/ServicePageLayout.astro';
+import ServiceProvider from '../components/ServiceProvider.astro';
+import ServiceFaq from '../components/ServiceFaq.astro';
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+import { SITE } from '../site.config';
+import { selfPayPricing } from '../data/selfPay';
+import { getMedicalScheduling } from '../utils/serviceScheduling';
+
+const { appointments } = getMedicalScheduling(SITE);
+const primary = appointments.enabled ? { ...appointments, label: 'Book a Sick Visit' } : appointments;
+const saturday = SITE.hours.find(({ day }) => day.startsWith('Sat'));
+
+const concerns = [
+  ['Fevers', 'We look for the cause and talk through what to watch for at home.'],
+  ['Coughs and Colds', 'We listen to your child’s breathing and can test for flu, COVID-19, and RSV when it helps.'],
+  ['Ear Pain and Sore Throats', 'We check ears and throats, with strep testing when it’s needed.'],
+  ['Stomach Bugs', 'Vomiting, diarrhea, and help keeping your child hydrated.'],
+  ['Rashes', 'New or spreading rashes, and whether your child can go back to school.'],
+  ['Minor Injuries', 'Bumps, scrapes, and small injuries that don’t need an emergency room.'],
+];
+const steps = [
+  ['Pick a time online', 'Open times are listed online 24/7, so you can book even in the middle of the night.'],
+  ['Don’t see a time? Call or text', `Reach us at ${SITE.contact.phone} and we’ll work to get your child in.`],
+  ['Come in and leave with a plan', 'You’ll know what we think is going on, what to do at home, and when to call us back.'],
+];
+const faqs = [
+  { q: 'Can my child be seen today?', a: `Often, yes. We hold room each day for sick visits. Book an open time online, or call or text ${SITE.contact.phone} and we’ll work to get your child in.` },
+  { q: 'Is Luma a pediatric urgent care?', a: 'No. Luma is a pediatrician’s office that offers same-day sick visits by appointment. Your child sees a pediatrician who can also follow up, handle checkups, and get to know them over time.' },
+  { q: 'Can we book a sick visit if we’re new to Luma?', a: 'Yes. New families can book online, or call or text us for a same-day appointment. We’ll text you a quick registration link before the visit.' },
+  { q: 'Do you test for flu, COVID-19, RSV, and strep?', a: 'Yes, when your child’s symptoms call for them.' },
+  ...(saturday ? [{ q: 'Can my child be seen on a Saturday?', a: `Yes. We’re open Saturdays, ${saturday.time}.` }] : []),
+  { q: 'How much is a sick visit without insurance?', a: `A sick visit is ${selfPayPricing.officeVisit} for families paying without insurance. ${selfPayPricing.additionalCharges} Call or text us for an estimate first.` },
+];
+---
+<ServicePageLayout
+  title="Same-Day Sick Visits in McKinney, TX | Luma Pediatrics"
+  description={`Same-day sick visits for kids in McKinney, TX: fever, cough, ear pain, sore throat, rashes, and more.${appointments.enabled ? ' Book online 24/7, or call or text us.' : ''}`}
+  path="/sick-visits/"
+  eyebrow="Sick Visits"
+  heading="Same-Day Sick Visits for Kids in McKinney, TX"
+  intro={SITE.isOpen
+    ? 'When your child wakes up with a fever or a sore ear, you want them seen today. We hold room each day for sick kids at our McKinney office, with a pediatrician who takes the time to listen.'
+    : `We’ll hold room each day for sick kids when Luma opens ${SITE.openingWindow}, with a pediatrician who takes the time to listen.`}
+  primary={primary}
+>
+  <Picture
+    slot="hero-image"
+    src="/images/luma-stethoscope.jpg"
+    alt="Dr. Tallapureddy smiling as a young girl listens to her heartbeat with a stethoscope at Luma Pediatrics."
+    width={1200}
+    height={1005}
+    loading="eager"
+    fetchpriority="high"
+  />
+  <p slot="hero-note">
+    Prefer to talk to us? Call or text <a href={SITE.contact.phoneHref} class="font-semibold underline underline-offset-4">{SITE.contact.phone}</a>. For an emergency, call 911.
+  </p>
+
+  <section>
+    <div class="site-container">
+      <h2>What We Can Help With</h2>
+      <p class="service-copy mt-5">Not sure if your child needs to come in? Call or text us, and we’ll help you book the right visit.</p>
+      <div class="service-grid service-grid--three">
+        {concerns.map(([title, description]) => <article class="service-card"><h3>{title}</h3><p>{description}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="site-container">
+      <h2>How to Get Seen Today</h2>
+      <ol class="service-grid service-grid--three list-none p-0">
+        {steps.map(([title, description]) => <li class="service-card"><h3>{title}</h3><p>{description}</p></li>)}
+      </ol>
+      <p class="service-copy mt-5">{SITE.hours.map(({ day, time }) => `${day}: ${time}`).join(' · ')}</p>
+      <p class="service-copy mt-3">We’re at {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}, just off US-75. <a href="/pediatrician/mckinney/" class="font-semibold underline underline-offset-4">See directions</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="site-container">
+      <h2>When Not to Wait</h2>
+      <div class="service-grid">
+        <article class="service-card">
+          <h3>Call 911</h3>
+          <p>If your child is struggling to breathe, has blue or gray lips or a blue or gray face, or can’t be awakened.</p>
+        </article>
+        <article class="service-card">
+          <h3>Call us right away</h3>
+          <p>If your baby is younger than 3 months and has a temperature of 100.4°F (38°C) or higher, even if they seem fine. Don’t wait for an online appointment.</p>
+        </article>
+      </div>
+      <p class="service-copy mt-5">Office closed? <a href="/after-hours/" class="font-semibold underline underline-offset-4">See your after-hours options</a>, including a 24/7 nurse line. You can also read <a href="/blog/fever-when-to-call/" class="font-semibold underline underline-offset-4">when to call about a fever</a>.</p>
+    </div>
+  </section>
+
+  <ServiceProvider
+    heading="Why Bring Your Sick Child to Luma?"
+    introduction="Luma is a pediatrician’s office, not an urgent care. That means the doctor treating today’s ear pain can also know your child’s history and see them again for follow-up and checkups."
+    points={[
+      'A board-certified pediatrician, from newborns through teens',
+      'Unrushed visits, with time for your questions',
+      'Sick visits, checkups, and vaccines in the same office',
+    ]}
+  />
+
+  <section>
+    <div class="site-container">
+      <h2>Helpful Things to Tell Us</h2>
+      <ul class="service-list">
+        <li>When the symptoms started</li>
+        <li>The highest temperature, and how you took it</li>
+        <li>Any medicine you’ve given, and when</li>
+        <li>How your child is drinking, and when they last used the bathroom or had a wet diaper</li>
+      </ul>
+      <p class="service-copy mt-5">Bring your insurance card and photo ID. <a href="/new-patients/#insurance" class="font-semibold underline underline-offset-4">See the insurance we accept</a>.</p>
+    </div>
+  </section>
+
+  <ServiceFaq items={faqs} />
+
+  <section class="service-final">
+    <div class="site-container">
+      <h2>Let’s Get Your Child Feeling Better</h2>
+      <p class="service-copy mt-5">Book an open time online, or call or text us and we’ll work to get your child in.</p>
+      <div class="service-actions mt-6">
+        <Button href={primary.href}>{primary.label}</Button>
+        <Button href="/contact/" variant="secondary">Call or Text Our Office</Button>
+      </div>
+    </div>
+  </section>
+</ServicePageLayout>

@@ -10,6 +10,7 @@ const priorityPaths = [
   '/meet-and-greet/',
   '/newborn-care/',
   '/well-child-visits/',
+  '/sick-visits/',
   '/resources/',
   '/new-patients/',
   '/after-hours/',
