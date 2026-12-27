@@ -28,7 +28,7 @@ const { appointments } = getMedicalScheduling(SITE);
       <h1 class="contact-hero-title mt-5 text-4xl md:text-5xl tracking-tight">Get in touch.</h1>
       <p class="mt-6 text-lg text-[var(--color-foreground)]/80 leading-relaxed mx-auto">
         {SITE.isOpen
-          ? 'Call, text, or email our McKinney office for same-day appointments, insurance verification, or self-pay estimates.'
+          ? 'Our McKinney team can help with appointments, insurance, and self-pay estimates.'
           : 'Call or text for general questions, insurance verification, or a self-pay estimate. You can also email us.'}
       </p>
       {appointments.enabled && (
@@ -49,35 +49,30 @@ const { appointments } = getMedicalScheduling(SITE);
     <PageDecor variant="minimal" sparkles={6} />
     <div class="site-container relative z-10">
       <h2 class="sr-only">Ways to contact Luma Pediatrics</h2>
-      <div class="contact-primary-actions">
-        <a
-          href={SITE.contact.phoneHref}
-          class="contact-action card-lift"
-          aria-label={`Call ${SITE.name} at ${SITE.contact.phone}`}
-        >
+      <div class="contact-primary-actions" data-contact-panel>
+        <div class="contact-number">
+          <p class="contact-number-label">Call or text</p>
+          <a href={SITE.contact.phoneHref} class="contact-number-value" aria-label={`Call ${SITE.contact.phone}`}>{SITE.contact.phone}</a>
+        </div>
+
+        <a href={SITE.contact.phoneHref} class="contact-action">
           <span class="contact-action-icon" aria-hidden="true">
             <Icon name="lucide:phone" class="w-5 h-5" stroke-width="1.7" />
           </span>
           <span class="contact-action-copy">
-            <span class="contact-action-label">Call us</span>
-            <strong>{SITE.contact.phone}</strong>
+            <strong>Call us</strong>
+            <span>Best if your child is sick or needs to be seen today.</span>
           </span>
-          <Icon name="lucide:arrow-up-right" class="contact-action-arrow w-4 h-4" stroke-width="1.8" aria-hidden="true" />
         </a>
 
-        <a
-          href={SITE.contact.smsHref}
-          class="contact-action card-lift"
-          aria-label={`Text ${SITE.name} at ${SITE.contact.phone}`}
-        >
+        <a href={SITE.contact.smsHref} class="contact-action">
           <span class="contact-action-icon" aria-hidden="true">
             <Icon name="lucide:message-circle" class="w-5 h-5" stroke-width="1.7" />
           </span>
           <span class="contact-action-copy">
-            <span class="contact-action-label">Text us</span>
-            <strong>{SITE.contact.phone}</strong>
+            <strong>Text us</strong>
+            <span>For scheduling and general questions. Replies aren’t immediate.</span>
           </span>
-          <Icon name="lucide:arrow-up-right" class="contact-action-arrow w-4 h-4" stroke-width="1.8" aria-hidden="true" />
         </a>
       </div>
 
@@ -117,14 +112,13 @@ const { appointments } = getMedicalScheduling(SITE);
         )}
       </div>
 
-      <p class="mt-4 text-sm text-[var(--color-muted-foreground)] leading-relaxed">{SITE.contact.textingNote}</p>
       <div class="contact-notes">
         <p class="contact-medical-note">
           <Icon name="lucide:shield-check" class="w-4 h-4" stroke-width="1.8" aria-hidden="true" />
           <span>
             {SITE.isOpen ? (
               <>
-                <strong>For medical emergencies, call 911.</strong> To protect your child’s privacy, please don’t include detailed medical symptoms or records in email or text—just reach out and our team will help get you scheduled.
+                <strong>For medical emergencies, call 911.</strong> To protect your child’s privacy, please don’t include detailed medical symptoms or records in email or text—just reach out and our team will help get you scheduled. <strong>Office closed?</strong> <a href="/after-hours/" class="font-semibold underline underline-offset-4">See after-hours options</a>.
               </>
             ) : (
               <>
@@ -256,6 +250,18 @@ const { appointments } = getMedicalScheduling(SITE);
       window.addEventListener('hashchange', openDisclosure);
     })();
   </script>
+  <script is:inline>
+    (() => {
+      // The phone bar repeats these buttons, so hide it while they are on screen.
+      const panel = document.querySelector('[data-contact-panel]');
+      if (!panel || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver((entries) => {
+        // Looked up here because the bar comes after this script in the page.
+        const bar = document.querySelector('.mobile-cta-bar');
+        if (bar) bar.hidden = entries[0].isIntersecting;
+      }).observe(panel);
+    })();
+  </script>
 
 </BaseLayout>
 
@@ -267,7 +273,42 @@ const { appointments } = getMedicalScheduling(SITE);
 
   .contact-primary-actions {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border-radius: var(--radius-card);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .contact-number {
+    margin-bottom: 0.35rem;
+    text-align: center;
+  }
+
+  .contact-number-label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .contact-number-value {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--color-primary-foreground);
+    font-size: clamp(1.9rem, 8vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .contact-number-value:hover {
+    color: var(--color-primary-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .contact-action {
@@ -276,26 +317,24 @@ const { appointments } = getMedicalScheduling(SITE);
     gap: 0.85rem;
     min-width: 0;
     padding: 1rem;
-    border: 1px solid var(--color-primary);
-    border-radius: var(--radius-card);
-    background: var(--color-primary);
-    color: var(--color-primary-foreground);
-    box-shadow: var(--shadow-soft);
+    border-radius: 1rem;
+    background: var(--color-card);
+    color: var(--color-foreground);
     text-decoration: none;
-    transition:
-      transform var(--duration-fast) var(--ease-fluid),
-      border-color var(--duration-fast) var(--ease-fluid),
-      background-color var(--duration-fast) var(--ease-fluid);
+    transition: background-color var(--duration-fast) var(--ease-fluid);
   }
 
   .contact-action:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-primary-hover);
-    background: var(--color-primary-hover);
-    color: var(--color-primary-foreground);
+    background: var(--color-muted);
+    color: var(--color-foreground);
   }
 
   .contact-action:focus-visible,
+  .contact-number-value:focus-visible {
+    outline: 2px solid var(--color-primary-foreground);
+    outline-offset: 3px;
+  }
+
   .contact-email-action:focus-visible,
   .contact-sms-disclosure summary:focus-visible,
   .contact-directions:focus-visible {
@@ -319,29 +358,14 @@ const { appointments } = getMedicalScheduling(SITE);
 
   .contact-action-copy {
     min-width: 0;
-  }
-
-  .contact-action-label {
-    display: block;
-    margin-bottom: 0.12rem;
-    color: var(--color-primary-foreground);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    line-height: 1.2;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 
   .contact-action strong {
     display: block;
-    overflow-wrap: anywhere;
-    font-size: 0.93rem;
-  }
-
-  .contact-action-arrow {
-    flex: none;
-    margin-left: auto;
-    color: var(--color-primary-foreground);
+    color: var(--color-primary);
+    font-size: 1.1rem;
   }
 
   .contact-secondary-actions {
@@ -649,6 +673,25 @@ const { appointments } = getMedicalScheduling(SITE);
     .contact-primary-actions,
     .contact-secondary-actions {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-number {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-primary-actions {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .contact-number {
+      grid-column: auto;
+      align-self: center;
+      margin: 0;
+      padding-inline: 0.5rem 1rem;
+      text-align: left;
     }
   }
 
