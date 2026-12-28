@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getHolidayNotice, isClosedToday } from './holidayHours.ts';
+import { getHolidayNotice, getSpecialHours, isClosedToday } from './holidayHours.ts';
 
 const at = (iso: string) => getHolidayNotice(Date.parse(iso));
 
@@ -40,4 +40,11 @@ test('Christmas Eve and Christmas share one notice', () => {
     at('2027-12-20T12:00:00-06:00'),
     'Closed Dec 24 and Dec 25.',
   );
+});
+
+test('a one-day hours change shows through that day and then disappears', () => {
+  const hours = (iso: string) => getSpecialHours(Date.parse(iso));
+  assert.equal(hours('2026-12-28T10:00:00-06:00'), 'Wednesday, Dec 30: 7:30 am – 4:30 pm');
+  assert.equal(hours('2026-12-30T23:59:00-06:00'), 'Wednesday, Dec 30: 7:30 am – 4:30 pm');
+  assert.equal(hours('2026-12-31T00:00:00-06:00'), null);
 });

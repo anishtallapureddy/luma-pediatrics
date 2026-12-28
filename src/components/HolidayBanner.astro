@@ -19,7 +19,7 @@ const notice = getHolidayNotice(resolveNowMs());
 </div>
 
 <script>
-  import { getHolidayNotice, isClosedToday } from '../utils/holidayHours';
+  import { getHolidayNotice, getSpecialHours, isClosedToday } from '../utils/holidayHours';
 
   // Site rebuilds can run hours late, so the visitor's browser has the final say.
   const banner = document.querySelector<HTMLElement>('[data-holiday-banner]');
@@ -32,5 +32,11 @@ const notice = getHolidayNotice(resolveNowMs());
   const closed = isClosedToday(Date.now());
   document.querySelectorAll<HTMLElement>('[data-hide-when-closed]').forEach((element) => {
     element.hidden = closed;
+  });
+  const specialHours = getSpecialHours(Date.now());
+  document.querySelectorAll<HTMLElement>('[data-special-hours]').forEach((element) => {
+    const value = element.querySelector('span');
+    if (value && specialHours) value.textContent = specialHours;
+    element.hidden = !specialHours;
   });
 </script>
