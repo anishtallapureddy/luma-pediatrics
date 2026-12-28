@@ -4,7 +4,8 @@ import Button from '../components/Button.astro';
 import StarDivider from '../components/StarDivider.astro';
 import SparkleField from '../components/SparkleField.astro';
 import { Icon } from 'astro-icon/components';
-import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
+import { GOOGLE_DIRECTIONS_URL, SITE, resolveNowMs } from '../site.config';
+import { isClosedToday } from '../utils/holidayHours';
 import { featuredServices as services } from '../data/services';
 import Picture from '../components/Picture.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
@@ -135,7 +136,7 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
               </span>
             </Button>
           </div>
-          <p class="mt-5 text-sm md:text-base text-[var(--color-foreground)]/82 leading-relaxed">
+          <p data-hide-when-closed hidden={isClosedToday(resolveNowMs())} class="mt-5 text-sm md:text-base text-[var(--color-foreground)]/82 leading-relaxed">
             {SITE.isOpen ? (
               <>
                 Need a same-day visit or don’t see a time that works?{' '}
