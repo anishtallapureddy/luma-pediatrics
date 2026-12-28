@@ -1,9 +1,0 @@
----
-import { resolveNowMs } from '../site.config';
-import { isClosedToday } from '../utils/holidayHours';
-
-interface Props { text: string; }
-const { text } = Astro.props;
-const closedText = 'Same-day visits aren’t available while we’re closed.';
----
-<span data-same-day data-open={text} data-closed={closedText}>{isClosedToday(resolveNowMs()) ? closedText : text}</span>

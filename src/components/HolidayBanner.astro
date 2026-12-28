@@ -30,7 +30,7 @@ const notice = getHolidayNotice(resolveNowMs());
     banner.hidden = !notice;
   }
   const closed = isClosedToday(Date.now());
-  document.querySelectorAll<HTMLElement>('[data-same-day]').forEach((line) => {
-    line.textContent = (closed ? line.dataset.closed : line.dataset.open) ?? '';
+  document.querySelectorAll<HTMLElement>('[data-hide-when-closed]').forEach((element) => {
+    element.hidden = closed;
   });
 </script>

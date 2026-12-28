@@ -1,9 +1,9 @@
 ---
-import SameDayLine from './SameDayLine.astro';
+import { isClosedToday } from '../utils/holidayHours';
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
 import Button from './Button.astro';
-import { SITE } from '../site.config';
+import { SITE, resolveNowMs } from '../site.config';
 import { getMedicalScheduling } from '../utils/serviceScheduling';
 
 const medicalScheduling = getMedicalScheduling(SITE);
@@ -140,7 +140,7 @@ const isActive = (href: string) => {
       </div>
     </div>
   </div>
-  <div class="border-t border-[var(--color-border-soft)] bg-[var(--color-muted)]">
+  <div data-hide-when-closed hidden={isClosedToday(resolveNowMs())} class="border-t border-[var(--color-border-soft)] bg-[var(--color-muted)]">
     <div class="site-container py-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-xs sm:text-sm text-[var(--color-foreground)]/90">
       <span class="inline-flex items-center gap-1.5">
         <Icon name="lucide:sparkles" class="w-3.5 h-3.5 text-[var(--color-sun)]" stroke-width="1.8" aria-hidden="true" />
@@ -150,7 +150,7 @@ const isActive = (href: string) => {
       <span data-ribbon-detail>
         {medicalScheduling.enabled
           ? SITE.isOpen
-            ? <SameDayLine text="Need a same-day visit? Book online, or call or text—we’ll work to get you in." />
+            ? 'Need a same-day visit? Book online, or call or text—we’ll work to get you in.'
             : 'Welcoming new patients · Book your visit online 24/7'
           : 'Not currently open or scheduling appointments.'}
       </span>
