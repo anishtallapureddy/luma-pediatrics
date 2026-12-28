@@ -1,4 +1,5 @@
 ---
+import SpecialHours from '../components/SpecialHours.astro';
 import ServicePageLayout from '../layouts/ServicePageLayout.astro';
 import ServiceFaq from '../components/ServiceFaq.astro';
 import Picture from '../components/Picture.astro';
@@ -75,6 +76,7 @@ const faqs = [
         {steps.map(([title, description]) => <li class="service-card"><h3>{title}</h3><p>{description}</p></li>)}
       </ol>
       <p class="service-copy mt-6"><strong>Office hours:</strong> {SITE.hours.map(({ day, time }) => `${day}: ${time}`).join(' · ')}</p>
+      <SpecialHours class="service-copy mt-3" />
       <p class="service-copy mt-3">We’re at {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}, just off US-75. <a href="/pediatrician/mckinney/" class={linkClass}>See directions</a>.</p>
       <p class="service-copy mt-3">You can text the same number to ask about an appointment. Text replies aren’t immediate, so please call if your child needs to be seen today, and don’t text medical details.</p>
     </div>

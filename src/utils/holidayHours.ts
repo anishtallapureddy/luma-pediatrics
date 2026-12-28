@@ -30,6 +30,9 @@ const holidaysIn = (year: number) => [
 /** Unplanned closures, as YYYY-MM-DD. Shown without a reason; past dates drop off on their own. */
 const ONE_OFF_CLOSURES = ['2026-12-28', '2026-12-29'].map((date) => Date.parse(date));
 
+/** One-day changes to the usual hours, as YYYY-MM-DD. Shown under the office hours; past dates drop off. */
+const ONE_OFF_HOURS = [{ date: Date.parse('2026-12-30'), time: '7:30 am – 4:30 pm' }];
+
 const formatDate = (date: number) => new Date(date).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', timeZone: 'UTC',
 });
@@ -44,6 +47,15 @@ const officeDate = (nowMs: number) => Date.parse(
 export function isClosedToday(nowMs: number): boolean {
   const today = officeDate(nowMs);
   return [...ONE_OFF_CLOSURES, ...holidaysIn(new Date(today).getUTCFullYear()).map(({ date }) => date)].includes(today);
+}
+
+/** The next one-day change to the usual hours within a week, or null when there is none. */
+export function getSpecialHours(nowMs: number): string | null {
+  const today = officeDate(nowMs);
+  const next = ONE_OFF_HOURS.find(({ date }) => date >= today && date <= today + NOTICE_DAYS * DAY_MS);
+  if (!next) return null;
+  const weekday = new Date(next.date).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
+  return `${weekday}, ${formatDate(next.date)}: ${next.time}`;
 }
 
 /** One-line banner text for closures in the coming week, or null when there are none. */

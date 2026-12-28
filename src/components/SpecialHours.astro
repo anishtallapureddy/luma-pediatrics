@@ -1,0 +1,9 @@
+---
+import { resolveNowMs } from '../site.config';
+import { getSpecialHours } from '../utils/holidayHours';
+
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+const hours = getSpecialHours(resolveNowMs());
+---
+<p data-special-hours hidden={!hours} class={className}><strong>This week only:</strong> <span>{hours}</span></p>

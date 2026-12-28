@@ -1,4 +1,5 @@
 ---
+import SpecialHours from './SpecialHours.astro';
 import { isClosedToday } from '../utils/holidayHours';
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
@@ -135,6 +136,7 @@ const socialLinks = [
             </div>
           ))}
         </dl>
+        <SpecialHours class="mt-3 text-sm text-[var(--color-foreground)]" />
         <p data-hide-when-closed hidden={isClosedToday(resolveNowMs())} class="mt-3 text-sm font-medium text-[var(--color-primary)]">
           Need a same-day visit? Call or text—we’ll work to get you in.
         </p>
