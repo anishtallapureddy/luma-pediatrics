@@ -31,7 +31,7 @@ const holidaysIn = (year: number) => [
 const ONE_OFF_CLOSURES = ['2026-12-28', '2026-12-29'].map((date) => Date.parse(date));
 
 const formatDate = (date: number) => new Date(date).toLocaleDateString('en-US', {
-  weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC',
+  month: 'short', day: 'numeric', timeZone: 'UTC',
 });
 
 /** Calendar date at the office, so visitors in other time zones see the same notice. */
@@ -46,18 +46,15 @@ export function isClosedToday(nowMs: number): boolean {
   return [...ONE_OFF_CLOSURES, ...holidaysIn(new Date(today).getUTCFullYear()).map(({ date }) => date)].includes(today);
 }
 
-/** Banner label and text for closures in the coming week, or null when there are none. */
-export function getHolidayNotice(nowMs: number): { label: string; text: string } | null {
+/** One-line banner text for closures in the coming week, or null when there are none. */
+export function getHolidayNotice(nowMs: number): string | null {
   const today = officeDate(nowMs);
   const inNotice = (date: number) => date >= today && date <= today + NOTICE_DAYS * DAY_MS;
-  const oneOff = ONE_OFF_CLOSURES.filter(inNotice).map(formatDate).join(' and ');
   const year = new Date(today).getUTCFullYear();
-  const upcoming = [...holidaysIn(year), ...holidaysIn(year + 1)]
-    .filter(({ date }) => inNotice(date));
-  if (upcoming.length === 0) return oneOff ? { label: 'Please note:', text: `We’re closed ${oneOff}.` } : null;
-  const dates = upcoming.map(({ date }) => formatDate(date)).join(' and ');
-  const names = upcoming.map(({ name }) => name).join(' and ');
-  return oneOff
-    ? { label: 'Please note:', text: `We’re closed ${oneOff}. We’re also closed ${dates} for ${names}.` }
-    : { label: 'Holiday hours:', text: `We’re closed ${dates} for ${names}.` };
+  const holidays = [...holidaysIn(year), ...holidaysIn(year + 1)].filter(({ date }) => inNotice(date));
+  const dates = [...ONE_OFF_CLOSURES.filter(inNotice), ...holidays.map(({ date }) => date)].sort((a, b) => a - b);
+  if (dates.length === 0) return null;
+  const list = new Intl.ListFormat('en-US', { type: 'conjunction' }).format(dates.map(formatDate));
+  // A lone holiday is named; longer lists stay short enough for one line on a phone.
+  return dates.length === 1 && holidays.length === 1 ? `Closed ${list} for ${holidays[0].name}.` : `Closed ${list}.`;
 }
