@@ -13,8 +13,8 @@ const notice = getHolidayNotice(resolveNowMs());
   class="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
 >
   <p class="site-container m-0 py-2.5 text-center text-sm sm:text-base">
-    <strong data-holiday-label>{notice?.label}</strong> <span data-holiday-text>{notice?.text}</span>{' '}
-    <a href="/after-hours/" class="font-semibold underline underline-offset-2" style="color: inherit">Need help while we’re closed?</a>
+    <strong data-holiday-text>{notice}</strong>{' '}
+    <a href="/after-hours/" class="font-semibold underline underline-offset-2" style="color: inherit" aria-label="Need help while we’re closed?">Need help?</a>
   </p>
 </div>
 
@@ -23,14 +23,10 @@ const notice = getHolidayNotice(resolveNowMs());
 
   // Site rebuilds can run hours late, so the visitor's browser has the final say.
   const banner = document.querySelector<HTMLElement>('[data-holiday-banner]');
-  const label = banner?.querySelector('[data-holiday-label]');
   const text = banner?.querySelector('[data-holiday-text]');
-  if (banner && label && text) {
+  if (banner && text) {
     const notice = getHolidayNotice(Date.now());
-    if (notice) {
-      label.textContent = notice.label;
-      text.textContent = notice.text;
-    }
+    if (notice && text.textContent !== notice) text.textContent = notice;
     banner.hidden = !notice;
   }
   const closed = isClosedToday(Date.now());
