@@ -42,7 +42,7 @@ const homeServiceSlugs = ['well-child-visits', 'sick-visits', 'newborn-care', 'v
 const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service) => service.slug === slug));
 ---
 <BaseLayout
-  title="Luma Pediatrics | Pediatric Primary Care in McKinney, TX"
+  title="Luma Pediatrics | Pediatrician in McKinney, TX"
   path="/"
   description={`Board-certified pediatric care for newborns through teens in McKinney, TX. ${SITE.status}. Book newborn, well-child, and sick visits online 24/7.`}
   socialTitle="Luma Pediatrics | McKinney, TX"
@@ -66,7 +66,8 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
     <div class="site-container relative z-10 py-8 md:py-10 flex-1 flex items-center">
       <div class="fade-up grid gap-8 lg:grid-cols-2 items-center w-full">
         <div class="text-center lg:text-left">
-          <h1 class="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]" style="font-family: var(--font-display);">
+          <p class="eyebrow">Pediatrician in McKinney, Texas</p>
+          <h1 class="mt-4 text-4xl md:text-5xl font-semibold tracking-tight leading-[1.08]" style="font-family: var(--font-display);">
             <span class="lg:block">Helping kids thrive</span>{' '}
             <span class="lg:block">and parents feel confident.</span>
           </h1>
@@ -287,9 +288,10 @@ const homeServices = homeServiceSlugs.flatMap((slug) => services.filter((service
           <p class="mt-5 text-[var(--color-foreground)]/80 leading-relaxed">
             We accept a variety of insurance plans and offer straightforward self-pay pricing. Check our participating plans online, or text us if you have questions about coverage.
           </p>
-          <a href="/new-patients/#insurance" class="mt-6 inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline-offset-4 hover:underline">
-            View insurance &amp; self-pay details →
-          </a>
+          <p class="mt-5 flex flex-wrap gap-x-6">
+            <a href="/insurance/" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline-offset-4 hover:underline">Check your insurance plan →</a>
+            <a href="/new-patients/#self-pay" class="inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] underline-offset-4 hover:underline">Self-pay pricing →</a>
+          </p>
         </article>
 
         <article
