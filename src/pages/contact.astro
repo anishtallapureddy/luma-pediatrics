@@ -4,7 +4,8 @@ import PageDecor from '../components/PageDecor.astro';
 import GoogleStoreLocator from '../components/GoogleStoreLocator.astro';
 import Picture from '../components/Picture.astro';
 import { Icon } from 'astro-icon/components';
-import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
+import { GOOGLE_DIRECTIONS_URL, SITE, resolveNowMs } from '../site.config';
+import { isClosedToday } from '../utils/holidayHours';
 import { getMedicalScheduling } from '../utils/serviceScheduling';
 
 const { appointments } = getMedicalScheduling(SITE);
@@ -180,7 +181,7 @@ const { appointments } = getMedicalScheduling(SITE);
               <strong>{SITE.address.street}</strong>
               <span>{SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span>
             </address>
-            <span class="contact-opening-status" data-opening-status>{SITE.status}</span>
+            <span class="contact-opening-status" data-opening-status data-hide-when-closed hidden={isClosedToday(resolveNowMs())}>{SITE.status}</span>
           </div>
 
           <div id="office-hours" class="contact-hours scroll-mt-32">
