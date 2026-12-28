@@ -1,11 +1,24 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getHolidayNotice } from './holidayHours.ts';
+import { getHolidayNotice, isClosedToday } from './holidayHours.ts';
 
-const at = (iso: string) => getHolidayNotice(Date.parse(iso));
+const at = (iso: string) => getHolidayNotice(Date.parse(iso))?.text ?? null;
 
-test('only New Year’s Day shows once Christmas has passed', () => {
-  assert.equal(at('2026-12-26T12:00:00-06:00'), 'We’re closed Friday, January 1 for New Year’s Day.');
+test('an unplanned closure shows ahead of the holiday and drops off a day at a time', () => {
+  const newYear = 'We’re also closed Friday, January 1 for New Year’s Day.';
+  assert.equal(at('2026-12-28T10:00:00-06:00'), `We’re closed Monday, December 28 and Tuesday, December 29. ${newYear}`);
+  assert.equal(at('2026-12-29T23:59:00-06:00'), `We’re closed Tuesday, December 29. ${newYear}`);
+  assert.equal(at('2026-12-30T00:00:00-06:00'), 'We’re closed Friday, January 1 for New Year’s Day.');
+  assert.equal(getHolidayNotice(Date.parse('2026-12-28T10:00:00-06:00'))?.label, 'Please note:');
+  assert.equal(getHolidayNotice(Date.parse('2026-12-30T10:00:00-06:00'))?.label, 'Holiday hours:');
+});
+
+test('same-day offers pause only on days the office is closed', () => {
+  const closed = (iso: string) => isClosedToday(Date.parse(iso));
+  assert.equal(closed('2026-12-28T10:00:00-06:00'), true);
+  assert.equal(closed('2026-12-29T23:59:00-06:00'), true);
+  assert.equal(closed('2026-12-30T00:00:00-06:00'), false);
+  assert.equal(closed('2027-01-01T12:00:00-06:00'), true);
 });
 
 test('a notice starts seven days ahead and ends at midnight Central after the holiday', () => {

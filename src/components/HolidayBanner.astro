@@ -7,26 +7,34 @@ const notice = getHolidayNotice(resolveNowMs());
 
 <div
   role="region"
-  aria-label="Holiday hours"
+  aria-label="Office closures"
   data-holiday-banner
   hidden={!notice}
   class="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
 >
   <p class="site-container m-0 py-2.5 text-center text-sm sm:text-base">
-    <strong>Holiday hours:</strong> <span data-holiday-text>{notice}</span>{' '}
+    <strong data-holiday-label>{notice?.label}</strong> <span data-holiday-text>{notice?.text}</span>{' '}
     <a href="/after-hours/" class="font-semibold underline underline-offset-2" style="color: inherit">Need help while we’re closed?</a>
   </p>
 </div>
 
 <script>
-  import { getHolidayNotice } from '../utils/holidayHours';
+  import { getHolidayNotice, isClosedToday } from '../utils/holidayHours';
 
   // Site rebuilds can run hours late, so the visitor's browser has the final say.
   const banner = document.querySelector<HTMLElement>('[data-holiday-banner]');
+  const label = banner?.querySelector('[data-holiday-label]');
   const text = banner?.querySelector('[data-holiday-text]');
-  if (banner && text) {
+  if (banner && label && text) {
     const notice = getHolidayNotice(Date.now());
-    if (notice && text.textContent !== notice) text.textContent = notice;
+    if (notice) {
+      label.textContent = notice.label;
+      text.textContent = notice.text;
+    }
     banner.hidden = !notice;
   }
+  const closed = isClosedToday(Date.now());
+  document.querySelectorAll<HTMLElement>('[data-same-day]').forEach((line) => {
+    line.textContent = (closed ? line.dataset.closed : line.dataset.open) ?? '';
+  });
 </script>

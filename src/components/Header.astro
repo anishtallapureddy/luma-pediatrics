@@ -1,4 +1,5 @@
 ---
+import SameDayLine from './SameDayLine.astro';
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
 import Button from './Button.astro';
@@ -149,7 +150,7 @@ const isActive = (href: string) => {
       <span data-ribbon-detail>
         {medicalScheduling.enabled
           ? SITE.isOpen
-            ? 'Need a same-day visit? Book online, or call or text—we’ll work to get you in.'
+            ? <SameDayLine text="Need a same-day visit? Book online, or call or text—we’ll work to get you in." />
             : 'Welcoming new patients · Book your visit online 24/7'
           : 'Not currently open or scheduling appointments.'}
       </span>

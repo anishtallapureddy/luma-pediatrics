@@ -27,22 +27,37 @@ const holidaysIn = (year: number) => [
   { name: 'Christmas Day', date: utc(year, 12, 25) },
 ];
 
+/** Unplanned closures, as YYYY-MM-DD. Shown without a reason; past dates drop off on their own. */
+const ONE_OFF_CLOSURES = ['2026-12-28', '2026-12-29'].map((date) => Date.parse(date));
+
 const formatDate = (date: number) => new Date(date).toLocaleDateString('en-US', {
   weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC',
 });
 
-/** Banner text for closures in the coming week, or null when there are none. */
-export function getHolidayNotice(nowMs: number): string | null {
-  // Calendar date at the office, so visitors in other time zones see the same notice.
-  const today = Date.parse(
-    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' })
-      .format(nowMs),
-  );
+/** Calendar date at the office, so visitors in other time zones see the same notice. */
+const officeDate = (nowMs: number) => Date.parse(
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(nowMs),
+);
+
+/** True on days the office is closed for a holiday or an unplanned closure. */
+export function isClosedToday(nowMs: number): boolean {
+  const today = officeDate(nowMs);
+  return [...ONE_OFF_CLOSURES, ...holidaysIn(new Date(today).getUTCFullYear()).map(({ date }) => date)].includes(today);
+}
+
+/** Banner label and text for closures in the coming week, or null when there are none. */
+export function getHolidayNotice(nowMs: number): { label: string; text: string } | null {
+  const today = officeDate(nowMs);
+  const inNotice = (date: number) => date >= today && date <= today + NOTICE_DAYS * DAY_MS;
+  const oneOff = ONE_OFF_CLOSURES.filter(inNotice).map(formatDate).join(' and ');
   const year = new Date(today).getUTCFullYear();
   const upcoming = [...holidaysIn(year), ...holidaysIn(year + 1)]
-    .filter(({ date }) => date >= today && date <= today + NOTICE_DAYS * DAY_MS);
-  if (upcoming.length === 0) return null;
+    .filter(({ date }) => inNotice(date));
+  if (upcoming.length === 0) return oneOff ? { label: 'Please note:', text: `We’re closed ${oneOff}.` } : null;
   const dates = upcoming.map(({ date }) => formatDate(date)).join(' and ');
   const names = upcoming.map(({ name }) => name).join(' and ');
-  return `We’re closed ${dates} for ${names}.`;
+  return oneOff
+    ? { label: 'Please note:', text: `We’re closed ${oneOff}. We’re also closed ${dates} for ${names}.` }
+    : { label: 'Holiday hours:', text: `We’re closed ${dates} for ${names}.` };
 }

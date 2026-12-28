@@ -1,4 +1,5 @@
 ---
+import SameDayLine from './SameDayLine.astro';
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
 import { GOOGLE_DIRECTIONS_URL, SITE } from '../site.config';
@@ -135,7 +136,7 @@ const socialLinks = [
           ))}
         </dl>
         <p class="mt-3 text-sm font-medium text-[var(--color-primary)]">
-          Need a same-day visit? Call or text—we’ll work to get you in.
+          <SameDayLine text="Need a same-day visit? Call or text—we’ll work to get you in." />
         </p>
       </div>
 
