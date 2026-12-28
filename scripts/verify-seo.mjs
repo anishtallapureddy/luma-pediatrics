@@ -1768,7 +1768,7 @@ for (const [path, id] of [
   );
   expect(
     ['what-to-bring', 'same-day-visits', 'telehealth'].includes(id) ||
-      servicesHtml.includes(`href="${path}#${id}"`),
+      servicesHtml.includes(id === 'insurance' ? 'href="/insurance/"' : `href="${path}#${id}"`),
     `Services page must make parent guidance discoverable: ${path}#${id}`,
   );
 }
@@ -1974,8 +1974,8 @@ expect(
   'Hospital newborn FAQ must not imply delivery attendance',
 );
 expect(
-  findTags(home.html, 'a').some((attributes) => attributes.href === '/new-patients/#insurance'),
-  'Home insurance question must link directly to insurance status',
+  findTags(home.html, 'a').some((attributes) => attributes.href === '/insurance/'),
+  'Home insurance question must link directly to the plan-by-plan insurance page',
 );
 const globalCss = readFileSync(join(root, 'src', 'styles', 'global.css'), 'utf8');
 const pageDecorSource = readFileSync(

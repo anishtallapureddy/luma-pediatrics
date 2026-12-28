@@ -9,7 +9,7 @@ const posts = (await getCollection('blog', ({ data }) => isBlogPostPublished(dat
   .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 
 const description =
-  'Pediatric information and parent guides from Luma Pediatrics in McKinney, Texas.';
+  'Parent guides from a McKinney, TX pediatrician on fevers, colds, newborn care, vaccines, picky eating, bedtime, and when to call the doctor.';
 const intro = 'Start with our published guides below.';
 ---
 <BaseLayout
