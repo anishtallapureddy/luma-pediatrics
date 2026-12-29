@@ -23,7 +23,7 @@
     "@astrojs/sitemap": "3.7.4",
     "@fontsource/cormorant-garamond": "^5.1.0",
     "@fontsource/plus-jakarta-sans": "^5.1.0",
-    "@iconify-json/lucide": "^1.2.18",
+    "@iconify-json/lucide": "^1.2.169",
     "@tailwindcss/oxide": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.7",
