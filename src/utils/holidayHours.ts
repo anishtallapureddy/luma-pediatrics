@@ -31,7 +31,7 @@ const holidaysIn = (year: number) => [
 const ONE_OFF_CLOSURES = ['2026-12-28', '2026-12-29'].map((date) => Date.parse(date));
 
 /** One-day changes to the usual hours, as YYYY-MM-DD. Shown under the office hours; past dates drop off. */
-const ONE_OFF_HOURS = [{ date: Date.parse('2026-12-30'), time: '7:30 am – 4:30 pm' }];
+const ONE_OFF_HOURS: { date: number; time: string }[] = [];
 
 const formatDate = (date: number) => new Date(date).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', timeZone: 'UTC',

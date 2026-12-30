@@ -42,9 +42,7 @@ test('Christmas Eve and Christmas share one notice', () => {
   );
 });
 
-test('a one-day hours change shows through that day and then disappears', () => {
-  const hours = (iso: string) => getSpecialHours(Date.parse(iso));
-  assert.equal(hours('2026-12-28T10:00:00-06:00'), 'Wednesday, Dec 30: 7:30 am – 4:30 pm');
-  assert.equal(hours('2026-12-30T23:59:00-06:00'), 'Wednesday, Dec 30: 7:30 am – 4:30 pm');
-  assert.equal(hours('2026-12-31T00:00:00-06:00'), null);
+test('Wednesday, December 30 keeps the usual hours', () => {
+  assert.equal(getSpecialHours(Date.parse('2026-12-29T22:00:00-06:00')), null);
+  assert.equal(getSpecialHours(Date.parse('2026-12-30T12:00:00-06:00')), null);
 });
