@@ -1939,7 +1939,7 @@ const faqSchema = jsonLdObjects(faqPage.html, faqPage.fileLabel)
 const renderedFaqs = [...faqPage.html.matchAll(/<details\b[^>]*data-faq-answer[^>]*>([\s\S]*?)<\/details>/g)]
   .map((match) => ({
     question: normalizedText(match[1].match(/<h3\b[^>]*>[\s\S]*?<\/h3>/)?.[0] ?? ''),
-    answer: normalizedText(match[1].match(/<p\b[^>]*>[\s\S]*?<\/p>/)?.[0] ?? ''),
+    answer: [...match[1].matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)].map(([p]) => normalizedText(p)).join(' '),
   }));
 const faqGroupHeadings = [...faqPage.html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => normalizedText(match[1]));
 for (const group of ['Getting started', 'Insurance & cost', 'Visits & services', 'Our office']) {
@@ -1964,9 +1964,17 @@ for (const { question, answer } of renderedFaqs) {
   );
 }
 expect(
-  renderedFaqs.find(({ question }) => question === 'Is Luma open on Saturdays?')
-    ?.answer === 'Yes. Saturday hours are 8:30 am – 12:30 pm.',
-  'Saturday FAQ must state the published Saturday hours',
+  SITE.hours.filter(({ opens }) => opens).every(({ schemaDays, time }) =>
+    renderedFaqs.find(({ question }) => question === 'What are your hours, and are you open on Saturdays?')
+      ?.answer.includes(`${schemaDays.at(-1)}, ${time}`)),
+  'Hours FAQ must state every published opening time',
+);
+const vaccinePolicy = renderedFaqs.find(({ question }) => question === 'What is Luma’s vaccine policy?')?.answer ?? '';
+expect(
+  vaccinePolicy.includes('follow the American Academy of Pediatrics’ immunization schedule') &&
+    vaccinePolicy.includes('another pediatric practice may be a better fit') &&
+    vaccinesHtml.includes('href="/faq/#vaccine-policy"') && faqPage.html.includes('id="vaccine-policy"'),
+  'The vaccine policy must state the approved position and be linked from the vaccine schedule',
 );
 expect(
   renderedFaqs.find(({ question }) => question === 'Does Luma see newborns in the hospital?')
